@@ -1,0 +1,1846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Java interview tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: light;
+  --bg:#F4F5F8; --surface:#FFFFFF; --ink:#1B2130; --muted:#5F6878; --line:#DFE3EA; --hover:#EEF1F6;
+  --accent:#3D63DD; --p0:#B4410F; --p1:#1D4ED8; --p2:#6D28D9; --star:#D99A00;
+  --t0:#7D838E; --t1:#2E9E46; --t2:#0F9C98; --t3:#3D63DD; --t4:#9B3FC4; --t5:#DB8400; --t6:#E0383B;
+  --display:"Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --body:"Manrope", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme: dark;
+    --bg:#12151C; --surface:#1A1E27; --ink:#E7E9EE; --muted:#9AA2B1; --line:#2B313D; --hover:#222834;
+    --accent:#7C9BFF; --p0:#FB923C; --p1:#7AA2FF; --p2:#B794F6; --star:#F5C04A;
+    --t0:#A0A6B0; --t1:#4CC266; --t2:#2CC4BF; --t3:#7C9BFF; --t4:#C57AE8; --t5:#F2A32E; --t6:#FF6467;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg); color:var(--ink); font-family:var(--body); font-size:15px; line-height:1.5;
+  padding-bottom:env(safe-area-inset-bottom,0px)}
+button,input,select{font:inherit; color:inherit}
+:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:4px}
+
+.wrap{max-width:1120px; margin:0 auto; padding:0 20px}
+
+/* Hero: the rank is the one bold element */
+.hero{padding:calc(36px + env(safe-area-inset-top,0px)) 0 24px}
+.hero h1{font-family:var(--display); font-weight:600; font-size:17px; margin:0 0 18px; color:var(--muted)}
+.rank-row{display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:16px 32px}
+.rank{font-family:var(--display); font-weight:700; font-size:clamp(40px,7vw,68px); line-height:1; letter-spacing:-0.02em;
+  color:var(--tier); transition:color .4s}
+.rank-sub{color:var(--muted); margin-top:10px}
+.rank-sub strong{color:var(--ink); font-weight:700}
+.stats{display:flex; gap:22px; flex-wrap:wrap}
+.stat{min-width:64px}
+.stat b{display:block; font-family:var(--display); font-size:20px; font-weight:600}
+.stat span{font-size:13px; color:var(--muted)}
+
+.track{position:relative; height:10px; background:var(--line); border-radius:5px; margin-top:22px; overflow:hidden}
+.track .fill{position:absolute; inset:0 auto 0 0; width:0; background:var(--tier); border-radius:5px; transition:width .35s, background .4s}
+.track .tick{position:absolute; top:0; bottom:0; width:2px; background:var(--bg)}
+.tiers{position:relative; height:18px; font-size:12px; color:var(--muted); margin-top:6px}
+.tiers span{position:absolute; transform:translateX(-50%); white-space:nowrap}
+@media (max-width:640px){ .tiers{display:none} }
+
+/* Toolbar */
+.toolbar{position:sticky; top:0; z-index:5; background:var(--bg); border-bottom:1px solid var(--line);
+  padding-top:env(safe-area-inset-top,0px)}
+.toolbar .wrap{display:flex; flex-wrap:wrap; gap:10px; padding-top:12px; padding-bottom:12px; align-items:center}
+.search{flex:1 1 220px; min-width:180px; padding:9px 12px; border:1px solid var(--line); border-radius:8px; background:var(--surface)}
+select{padding:8px 10px; border:1px solid var(--line); border-radius:8px; background:var(--surface)}
+.btn{padding:8px 12px; border:1px solid var(--line); border-radius:8px; background:var(--surface); cursor:pointer}
+.btn:hover{background:var(--hover)}
+.btn.danger{color:var(--p0)}
+.sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0)}
+
+/* Layout */
+.layout{display:grid; grid-template-columns:230px 1fr; gap:32px; padding-top:24px; padding-bottom:64px}
+.toc{position:sticky; top:76px; align-self:start; max-height:calc(100vh - 96px); overflow:auto}
+.toc a{display:flex; justify-content:space-between; gap:8px; padding:6px 10px; border-radius:6px; color:var(--muted);
+  text-decoration:none; font-size:13.5px}
+.toc a:hover{background:var(--hover); color:var(--ink)}
+.toc a.complete{color:var(--t1)}
+.toc .n{font-variant-numeric:tabular-nums}
+.toc h3{font-family:var(--display); font-size:13px; font-weight:600; color:var(--muted); margin:16px 10px 6px}
+.toc h3:first-child{margin-top:0}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr; gap:12px}
+  .toc{position:static; max-height:none; display:flex; overflow-x:auto; gap:4px; padding-bottom:6px}
+  .toc h3{display:none}
+  .toc a{flex:0 0 auto; border:1px solid var(--line); background:var(--surface)}
+}
+
+/* Sections */
+section{background:var(--surface); border:1px solid var(--line); border-radius:12px; margin-bottom:18px; scroll-margin-top:80px}
+section.gap{border-left:4px solid var(--accent)}
+.sec-head{display:flex; align-items:center; gap:12px; padding:14px 18px}
+.toggle{flex:1; display:flex; align-items:center; gap:10px; background:none; border:0; padding:0; text-align:left; cursor:pointer}
+.toggle h2{font-family:var(--display); font-size:18px; font-weight:600; margin:0; line-height:1.3}
+.chev{width:10px; height:10px; border-right:2px solid var(--muted); border-bottom:2px solid var(--muted);
+  transform:rotate(45deg); transition:transform .2s; flex:0 0 auto; margin:0 4px 4px 2px}
+section.collapsed .chev{transform:rotate(-45deg); margin-bottom:0}
+.pill{font-size:12px; font-weight:700; padding:2px 8px; border-radius:20px; border:1px solid currentColor; white-space:nowrap}
+.pill.P0{color:var(--p0)} .pill.P1{color:var(--p1)} .pill.P2{color:var(--p2)} .pill.Mixed{color:var(--muted)} .pill.X{color:var(--muted)}
+li .pill{margin-left:auto; font-size:11px; padding:1px 7px}
+.count{font-variant-numeric:tabular-nums; color:var(--muted); font-size:14px; white-space:nowrap}
+.sec-bar{height:3px; background:var(--line); margin:0 18px}
+.sec-bar i{display:block; height:100%; width:0; background:var(--t1); transition:width .3s}
+.note{color:var(--muted); font-size:13.5px; margin:10px 18px 0}
+ul{list-style:none; margin:0; padding:8px 8px 12px}
+section.collapsed:not(.force-open) ul, section.collapsed:not(.force-open) .note{display:none}
+li{display:flex; align-items:center; gap:4px; border-radius:8px}
+li:hover{background:var(--hover)}
+li label{flex:1; display:flex; align-items:center; gap:12px; padding:8px 10px; cursor:pointer}
+li input{width:18px; height:18px; accent-color:var(--t1); flex:0 0 auto; cursor:pointer}
+li.done .name{color:var(--muted); text-decoration:line-through; text-decoration-color:var(--line); text-decoration-thickness:1.5px}
+.flag{background:none; border:0; cursor:pointer; font-size:17px; color:var(--line); padding:6px 10px; line-height:1}
+.flag:hover{color:var(--star)}
+.flag[aria-pressed="true"]{color:var(--star)}
+[hidden]{display:none !important}
+.empty{text-align:center; color:var(--muted); padding:48px 16px}
+.legend{color:var(--muted); font-size:13.5px; margin:0 0 14px}
+@media (prefers-reduced-motion: reduce){ *{transition:none !important} }
+</style>
+</head>
+<body>
+
+<header class="hero wrap">
+  <h1>Java interview tracker</h1>
+  <div class="rank-row">
+    <div>
+      <div class="rank" id="rank">Newbie</div>
+      <div class="rank-sub" id="rankSub"></div>
+    </div>
+    <div class="stats" id="stats"></div>
+  </div>
+  <div class="track" id="track"><div class="fill" id="fill"></div></div>
+  <div class="tiers" id="tiers"></div>
+</header>
+
+<div class="toolbar">
+  <div class="wrap">
+    <label class="sr" for="q">Search questions</label>
+    <input id="q" class="search" type="search" placeholder="Search questions, e.g. HashMap">
+    <label class="sr" for="show">Show</label>
+    <select id="show">
+      <option value="all">All questions</option>
+      <option value="remaining">Remaining</option>
+      <option value="done">Completed</option>
+      <option value="flagged">Flagged for revision</option>
+    </select>
+    <label class="sr" for="pri">Priority</label>
+    <select id="pri">
+      <option value="all">All priorities</option>
+      <option value="P0">P1 only</option>
+      <option value="P1">P2 only</option>
+      <option value="P2">P3 only</option>
+      <option value="X">Drills only</option>
+    </select>
+    <button class="btn" id="expandAll">Expand all</button>
+    <button class="btn" id="collapseAll">Collapse all</button>
+    <button class="btn" id="exportBtn">Export progress</button>
+    <button class="btn" id="importBtn">Import progress</button>
+    <input type="file" id="importFile" accept="application/json,.json" hidden>
+    <button class="btn danger" id="resetBtn">Reset</button>
+  </div>
+</div>
+
+<div class="layout wrap">
+  <nav class="toc" id="toc" aria-label="Sections"></nav>
+  <main>
+    <p class="legend">P1 = asked in almost every interview, P2 = common in deeper SDE-II rounds, P3 = differentiator for senior panels, Drill = hands-on coding practice. For each question, prepare a one-line definition, how it works internally, a short code example and one real use from your own work. Use ☆ to flag a question for revision.</p>
+    <div id="sections"></div>
+    <div class="empty" id="empty" hidden>No questions match. Clear the search or change the filters.</div>
+  </main>
+</div>
+
+<script>
+const SECTIONS = [
+ {
+  "id": "s1",
+  "title": "1. Core Java and OOP",
+  "pri": "Mixed",
+  "items": [
+   {
+    "n": "What are JDK, JRE and JVM, and how do they differ?",
+    "p": "P0"
+   },
+   {
+    "n": "Why is Java platform-independent? Is the JVM platform-independent?",
+    "p": "P0"
+   },
+   {
+    "n": "Explain the four OOP pillars with real examples.",
+    "p": "P0"
+   },
+   {
+    "n": "Abstract class vs interface — when do you pick each, especially after Java 8 default methods?",
+    "p": "P0"
+   },
+   {
+    "n": "Method overloading vs overriding; rules for return types, exceptions and access modifiers when overriding.",
+    "p": "P0"
+   },
+   {
+    "n": "Is Java pass-by-value or pass-by-reference? Prove it with an object example.",
+    "p": "P0"
+   },
+   {
+    "n": "final vs finally vs finalize().",
+    "p": "P0"
+   },
+   {
+    "n": "What does static mean for variables, methods, blocks and nested classes? Can you override a static method?",
+    "p": "P0"
+   },
+   {
+    "n": "Composition vs inheritance — why \"favour composition\"?",
+    "p": "P1"
+   },
+   {
+    "n": "Why doesn't Java support multiple inheritance of classes? How do default methods resolve the diamond problem?",
+    "p": "P1"
+   },
+   {
+    "n": "Can a constructor be private, final, static or synchronized? What is constructor chaining?",
+    "p": "P1"
+   },
+   {
+    "n": "Static vs instance initialization blocks — order of execution with inheritance.",
+    "p": "P1"
+   },
+   {
+    "n": "Types of nested classes: static nested, inner, local, anonymous. Memory-leak risk of inner classes.",
+    "p": "P1"
+   },
+   {
+    "n": "Covariant return types.",
+    "p": "P1"
+   },
+   {
+    "n": "Shallow copy vs deep copy; problems with Cloneable.",
+    "p": "P1"
+   },
+   {
+    "n": "instanceof, pattern matching for instanceof (Java 16).",
+    "p": "P1"
+   },
+   {
+    "n": "Marker interfaces vs annotations.",
+    "p": "P2"
+   },
+   {
+    "n": "What is the strictfp and transient keyword? What does native do?",
+    "p": "P2"
+   }
+  ]
+ },
+ {
+  "id": "s2",
+  "title": "2. Strings and equals/hashCode",
+  "pri": "Mixed",
+  "items": [
+   {
+    "n": "Why is String immutable? Give security, caching and thread-safety reasons.",
+    "p": "P0"
+   },
+   {
+    "n": "What is the String constant pool? How many objects does new String(\"abc\") create?",
+    "p": "P0"
+   },
+   {
+    "n": "== vs equals() for strings and objects.",
+    "p": "P0"
+   },
+   {
+    "n": "String vs StringBuilder vs StringBuffer — performance and thread safety.",
+    "p": "P0"
+   },
+   {
+    "n": "The equals() and hashCode() contract. What breaks in a HashMap if you override only one?",
+    "p": "P0"
+   },
+   {
+    "n": "How do you write an immutable class? What about mutable fields like Date or List?",
+    "p": "P0"
+   },
+   {
+    "n": "Why is char[] preferred over String for passwords?",
+    "p": "P1"
+   },
+   {
+    "n": "Autoboxing and unboxing; NullPointerException from unboxing.",
+    "p": "P1"
+   },
+   {
+    "n": "Integer cache: why is Integer a=127, b=127; a==b true but false for 128?",
+    "p": "P1"
+   },
+   {
+    "n": "What does String.intern() do? Where does the pool live since Java 7?",
+    "p": "P1"
+   },
+   {
+    "n": "Compact Strings (Java 9) and string concatenation with invokedynamic.",
+    "p": "P1"
+   },
+   {
+    "n": "BigDecimal vs double for money; why new BigDecimal(0.1) is wrong. (Relevant to currency-conversion work.)",
+    "p": "P2"
+   },
+   {
+    "n": "Text blocks and useful newer String methods: isBlank(), strip(), repeat(), lines().",
+    "p": "P2"
+   }
+  ]
+ },
+ {
+  "id": "s3",
+  "title": "3. Exceptions",
+  "pri": "Mixed",
+  "items": [
+   {
+    "n": "Draw the exception hierarchy. Checked vs unchecked exceptions, with examples.",
+    "p": "P0"
+   },
+   {
+    "n": "throw vs throws.",
+    "p": "P0"
+   },
+   {
+    "n": "Does finally always run? Cases where it doesn't (System.exit, JVM crash, infinite loop).",
+    "p": "P0"
+   },
+   {
+    "n": "What happens if both try and finally have a return?",
+    "p": "P0"
+   },
+   {
+    "n": "Try-with-resources and AutoCloseable; what are suppressed exceptions?",
+    "p": "P0"
+   },
+   {
+    "n": "How do you design custom exceptions? Checked or unchecked for business errors?",
+    "p": "P0"
+   },
+   {
+    "n": "Rules for exceptions when overriding a method.",
+    "p": "P1"
+   },
+   {
+    "n": "ClassNotFoundException vs NoClassDefFoundError.",
+    "p": "P1"
+   },
+   {
+    "n": "OutOfMemoryError vs StackOverflowError — causes and how you would debug each.",
+    "p": "P1"
+   },
+   {
+    "n": "Multi-catch and exception chaining (getCause()).",
+    "p": "P1"
+   },
+   {
+    "n": "How do you handle checked exceptions inside a lambda or stream?",
+    "p": "P1"
+   },
+   {
+    "n": "Global exception handling in Spring (@ControllerAdvice) — see Spring section.",
+    "p": "P1"
+   },
+   {
+    "n": "Cost of exceptions; why not use them for control flow.",
+    "p": "P2"
+   }
+  ]
+ },
+ {
+  "id": "s4",
+  "title": "4. Collections",
+  "pri": "Mixed",
+  "items": [
+   {
+    "n": "How does HashMap work internally: hashing, bucket index, collisions, put() and get() step by step.",
+    "p": "P0"
+   },
+   {
+    "n": "What changed in Java 8 HashMap: treeification at 8 nodes per bucket (table size ≥ 64), back to list at 6.",
+    "p": "P0"
+   },
+   {
+    "n": "Load factor, initial capacity, rehashing/resizing; why capacity is a power of two.",
+    "p": "P0"
+   },
+   {
+    "n": "What happens if a mutable key's hashCode changes after insertion?",
+    "p": "P0"
+   },
+   {
+    "n": "HashMap vs Hashtable vs ConcurrentHashMap vs Collections.synchronizedMap.",
+    "p": "P0"
+   },
+   {
+    "n": "How does ConcurrentHashMap work (Java 7 segments vs Java 8 CAS + synchronized bins)? Why no null keys/values?",
+    "p": "P0"
+   },
+   {
+    "n": "ArrayList vs LinkedList; how ArrayList grows (1.5x).",
+    "p": "P0"
+   },
+   {
+    "n": "Fail-fast vs fail-safe iterators; ConcurrentModificationException and how to remove safely while iterating.",
+    "p": "P0"
+   },
+   {
+    "n": "Comparable vs Comparator; sorting with Comparator.comparing().thenComparing().",
+    "p": "P0"
+   },
+   {
+    "n": "How does HashSet ensure uniqueness?",
+    "p": "P0"
+   },
+   {
+    "n": "TreeMap internals; NavigableMap methods (floorKey, ceilingKey, headMap).",
+    "p": "P1"
+   },
+   {
+    "n": "Build an LRU cache with LinkedHashMap (accessOrder=true, removeEldestEntry).",
+    "p": "P1"
+   },
+   {
+    "n": "IdentityHashMap, WeakHashMap, EnumMap — when to use each.",
+    "p": "P1"
+   },
+   {
+    "n": "CopyOnWriteArrayList — when is it a good fit?",
+    "p": "P1"
+   },
+   {
+    "n": "Iterator vs ListIterator vs Enumeration.",
+    "p": "P1"
+   },
+   {
+    "n": "Arrays.asList() vs List.of() vs Collections.unmodifiableList() — mutability differences.",
+    "p": "P1"
+   },
+   {
+    "n": "BlockingQueue implementations: ArrayBlockingQueue, LinkedBlockingQueue, PriorityBlockingQueue, DelayQueue, SynchronousQueue.",
+    "p": "P1"
+   },
+   {
+    "n": "ConcurrentSkipListMap; Sequenced Collections (Java 21: getFirst(), reversed()).",
+    "p": "P2"
+   }
+  ]
+ },
+ {
+  "id": "s5",
+  "title": "5. Generics",
+  "pri": "Mixed",
+  "items": [
+   {
+    "n": "Why generics? Type safety and avoiding casts.",
+    "p": "P0"
+   },
+   {
+    "n": "What is type erasure, and what can't you do because of it (new T(), T[], instanceof List<String>)?",
+    "p": "P0"
+   },
+   {
+    "n": "Bounded types: <T extends Number>; wildcards ?, ? extends T, ? super T.",
+    "p": "P0"
+   },
+   {
+    "n": "PECS rule (Producer Extends, Consumer Super) with Collections.copy as example.",
+    "p": "P1"
+   },
+   {
+    "n": "Why is List<Integer> not a subtype of List<Number>? Arrays are covariant — what problem does that cause?",
+    "p": "P1"
+   },
+   {
+    "n": "Generic methods vs generic classes; bridge methods.",
+    "p": "P1"
+   },
+   {
+    "n": "Raw types and heap pollution; @SafeVarargs.",
+    "p": "P2"
+   }
+  ]
+ },
+ {
+  "id": "s6",
+  "title": "6. Java 8 to 21+",
+  "pri": "Mixed",
+  "items": [
+   {
+    "n": "What is a functional interface? Name the core ones: Function, Predicate, Consumer, Supplier, BiFunction, UnaryOperator.",
+    "p": "P0"
+   },
+   {
+    "n": "Lambda vs anonymous class (scope of this, effectively final variables, bytecode).",
+    "p": "P0"
+   },
+   {
+    "n": "Four kinds of method references.",
+    "p": "P0"
+   },
+   {
+    "n": "Stream pipeline: source, intermediate, terminal operations; laziness and short-circuiting.",
+    "p": "P0"
+   },
+   {
+    "n": "map vs flatMap; findFirst vs findAny; reduce.",
+    "p": "P0"
+   },
+   {
+    "n": "Collectors: groupingBy, partitioningBy, toMap (and its duplicate-key exception), joining, counting.",
+    "p": "P0"
+   },
+   {
+    "n": "Optional — correct use, orElse vs orElseGet, why not to use it for fields or parameters.",
+    "p": "P0"
+   },
+   {
+    "n": "Default methods — why were they added? Conflict resolution between two interfaces.",
+    "p": "P0"
+   },
+   {
+    "n": "Parallel streams — how they use ForkJoinPool, and when they hurt performance.",
+    "p": "P1"
+   },
+   {
+    "n": "Can a stream be reused? Stateful vs stateless intermediate operations.",
+    "p": "P1"
+   },
+   {
+    "n": "java.time: LocalDate, LocalDateTime, ZonedDateTime, Instant, Duration vs Period. Why was java.util.Date replaced?",
+    "p": "P1"
+   },
+   {
+    "n": "Records: what they generate, compact constructors, can they be extended or hold mutable fields?",
+    "p": "P1"
+   },
+   {
+    "n": "Sealed classes and permits; how they combine with pattern-matching switch.",
+    "p": "P1"
+   },
+   {
+    "n": "var — where it is and isn't allowed.",
+    "p": "P1"
+   },
+   {
+    "n": "Switch expressions and yield.",
+    "p": "P1"
+   },
+   {
+    "n": "Virtual threads (Project Loom): how they differ from platform threads, carrier threads, pinning, when not to use them.",
+    "p": "P1"
+   },
+   {
+    "n": "Java Platform Module System basics (module-info.java).",
+    "p": "P2"
+   },
+   {
+    "n": "Structured concurrency and scoped values (preview features in recent releases).",
+    "p": "P2"
+   },
+   {
+    "n": "Which Java version do you use at work, and what did you gain when upgrading?",
+    "p": "P2"
+   }
+  ]
+ },
+ {
+  "id": "s7",
+  "title": "6. Java 8 to 21+: Stream coding drills",
+  "pri": "Mixed",
+  "items": [
+   {
+    "n": "Find duplicates in a list; frequency of each character in a string.",
+    "p": "X"
+   },
+   {
+    "n": "Second-highest salary from a list of employees.",
+    "p": "X"
+   },
+   {
+    "n": "Group employees by department and get the average salary / highest-paid per department.",
+    "p": "X"
+   },
+   {
+    "n": "First non-repeated character in a string.",
+    "p": "X"
+   },
+   {
+    "n": "Sort a map by value; flatten a list of lists; partition numbers into even and odd.",
+    "p": "X"
+   },
+   {
+    "n": "Join a list of strings with a prefix, suffix and delimiter.",
+    "p": "X"
+   }
+  ]
+ },
+ {
+  "id": "s9",
+  "title": "7. Concurrency: Basics",
+  "pri": "Mixed",
+  "items": [
+   {
+    "n": "Process vs thread. Ways to create a thread: Thread, Runnable, Callable, executors.",
+    "p": "P0"
+   },
+   {
+    "n": "Runnable vs Callable; start() vs run().",
+    "p": "P0"
+   },
+   {
+    "n": "Thread lifecycle and states (NEW, RUNNABLE, BLOCKED, WAITING, TIMED_WAITING, TERMINATED).",
+    "p": "P0"
+   },
+   {
+    "n": "sleep() vs wait(); wait()/notify()/notifyAll() and why they must be called inside synchronized.",
+    "p": "P0"
+   },
+   {
+    "n": "join(), yield(), daemon threads, thread priority, interrupting a thread properly.",
+    "p": "P0"
+   }
+  ]
+ },
+ {
+  "id": "s10",
+  "title": "7. Concurrency: Synchronization and the memory model",
+  "pri": "Mixed",
+  "items": [
+   {
+    "n": "synchronized method vs block; object lock vs class lock.",
+    "p": "P0"
+   },
+   {
+    "n": "volatile — visibility vs atomicity. Why is count++ not thread-safe even if volatile?",
+    "p": "P0"
+   },
+   {
+    "n": "Java Memory Model and the happens-before relationship.",
+    "p": "P0"
+   },
+   {
+    "n": "Race condition, deadlock, livelock, starvation. Write code that deadlocks, then fix it.",
+    "p": "P0"
+   },
+   {
+    "n": "ReentrantLock vs synchronized: tryLock, fairness, Condition, interruptibility.",
+    "p": "P0"
+   },
+   {
+    "n": "ReadWriteLock, StampedLock.",
+    "p": "P1"
+   },
+   {
+    "n": "Atomic classes and CAS (compare-and-swap); the ABA problem; LongAdder vs AtomicLong.",
+    "p": "P1"
+   },
+   {
+    "n": "ThreadLocal — use cases and memory leaks in thread pools.",
+    "p": "P1"
+   },
+   {
+    "n": "Double-checked locking singleton — why volatile is required.",
+    "p": "P1"
+   }
+  ]
+ },
+ {
+  "id": "s11",
+  "title": "7. Concurrency: Executors and async",
+  "pri": "Mixed",
+  "items": [
+   {
+    "n": "Executor framework: FixedThreadPool, CachedThreadPool, SingleThreadExecutor, ScheduledThreadPool.",
+    "p": "P0"
+   },
+   {
+    "n": "ThreadPoolExecutor parameters: core size, max size, keep-alive, work queue, rejection policies. How do you size a pool for CPU-bound vs I/O-bound work?",
+    "p": "P0"
+   },
+   {
+    "n": "Future vs CompletableFuture; thenApply, thenCompose, thenCombine, allOf, exceptionally, handle.",
+    "p": "P0"
+   },
+   {
+    "n": "shutdown() vs shutdownNow(); submit() vs execute() (exception handling differs).",
+    "p": "P0"
+   },
+   {
+    "n": "ForkJoinPool and work stealing; RecursiveTask.",
+    "p": "P1"
+   },
+   {
+    "n": "Synchronizers: CountDownLatch, CyclicBarrier, Semaphore, Phaser, Exchanger.",
+    "p": "P1"
+   },
+   {
+    "n": "Why is Executors.newFixedThreadPool risky in production (unbounded queue)?",
+    "p": "P1"
+   },
+   {
+    "n": "Virtual threads vs reactive programming (WebFlux) for I/O-heavy services.",
+    "p": "P2"
+   }
+  ]
+ },
+ {
+  "id": "s12",
+  "title": "7. Concurrency: Coding problems to practise",
+  "pri": "Mixed",
+  "items": [
+   {
+    "n": "Producer-consumer with wait/notify, then with BlockingQueue.",
+    "p": "X"
+   },
+   {
+    "n": "Print odd and even numbers alternately with two threads; print 1-2-3 in sequence with three threads.",
+    "p": "X"
+   },
+   {
+    "n": "Thread-safe singleton (all approaches, including enum and holder class).",
+    "p": "X"
+   },
+   {
+    "n": "Implement a simple thread pool, a rate limiter, or a bounded blocking queue.",
+    "p": "X"
+   },
+   {
+    "n": "Run N API calls in parallel with CompletableFuture and combine results with a timeout.",
+    "p": "X"
+   }
+  ]
+ },
+ {
+  "id": "s13",
+  "title": "8. JVM and GC",
+  "pri": "Mixed",
+  "items": [
+   {
+    "n": "JVM architecture: class loader subsystem, runtime data areas, execution engine (interpreter, JIT, GC).",
+    "p": "P0"
+   },
+   {
+    "n": "Heap vs stack — what lives where; escape analysis.",
+    "p": "P0"
+   },
+   {
+    "n": "How does garbage collection work? GC roots, mark-sweep-compact, generational hypothesis, minor vs major vs full GC.",
+    "p": "P0"
+   },
+   {
+    "n": "PermGen vs Metaspace.",
+    "p": "P0"
+   },
+   {
+    "n": "Can Java have memory leaks? Common causes: static collections, unclosed resources, listeners, ThreadLocal, caches without eviction.",
+    "p": "P0"
+   },
+   {
+    "n": "Garbage collectors: Serial, Parallel, G1 (default since Java 9), ZGC, Shenandoah — trade-offs between throughput and pause time.",
+    "p": "P1"
+   },
+   {
+    "n": "Strong, soft, weak and phantom references.",
+    "p": "P1"
+   },
+   {
+    "n": "Class loading: Bootstrap, Platform (Extension), Application class loaders; parent delegation model; loading → linking → initialization.",
+    "p": "P1"
+   },
+   {
+    "n": "JIT compilation, C1/C2 compilers, hot spots.",
+    "p": "P1"
+   },
+   {
+    "n": "Key JVM flags: -Xms, -Xmx, -Xss, -XX:+UseG1GC, -XX:MaxMetaspaceSize, -XX:+HeapDumpOnOutOfMemoryError.",
+    "p": "P1"
+   },
+   {
+    "n": "How do you debug high CPU, high memory or a slow service in production? Tools: jstack, jmap, jcmd, jstat, VisualVM, JFR, heap dump analysis (Eclipse MAT), plus APM tools like Datadog.",
+    "p": "P1"
+   },
+   {
+    "n": "Object header, compressed oops, and how to estimate object size.",
+    "p": "P2"
+   },
+   {
+    "n": "Is System.gc() guaranteed to run GC? Why is finalize() deprecated, and what replaces it (Cleaner)?",
+    "p": "P2"
+   },
+   {
+    "n": "Bytecode basics (javap -c), GraalVM and native images.",
+    "p": "P2"
+   }
+  ]
+ },
+ {
+  "id": "s14",
+  "title": "9. Design patterns and SOLID",
+  "pri": "Mixed",
+  "items": [
+   {
+    "n": "Explain each SOLID principle with a code example of a violation and the fix.",
+    "p": "P0"
+   },
+   {
+    "n": "Singleton: eager, lazy, synchronized, double-checked locking, Bill Pugh holder, enum. How can it be broken (reflection, serialization, cloning) and how do you prevent it?",
+    "p": "P0"
+   },
+   {
+    "n": "Factory vs Abstract Factory vs Builder — when to use each.",
+    "p": "P0"
+   },
+   {
+    "n": "Strategy pattern (e.g. payment methods, currency-conversion providers).",
+    "p": "P0"
+   },
+   {
+    "n": "Observer pattern and its relation to event-driven systems.",
+    "p": "P0"
+   },
+   {
+    "n": "Decorator vs Proxy vs Adapter — with Java I/O streams and Spring AOP as examples.",
+    "p": "P1"
+   },
+   {
+    "n": "Template Method, Chain of Responsibility (servlet filters, Spring Security), Command, State.",
+    "p": "P1"
+   },
+   {
+    "n": "Which patterns does Spring use internally (Singleton, Factory, Proxy, Template, Front Controller)?",
+    "p": "P1"
+   },
+   {
+    "n": "DRY, KISS, YAGNI; composition over inheritance; Law of Demeter.",
+    "p": "P1"
+   },
+   {
+    "n": "Microservice patterns: Saga, CQRS, Circuit Breaker, API Gateway, Strangler Fig, Outbox (see Microservices section).",
+    "p": "P2"
+   }
+  ]
+ },
+ {
+  "id": "s16",
+  "title": "10. Spring: Core Spring",
+  "pri": "Mixed",
+  "items": [
+   {
+    "n": "What are IoC and Dependency Injection? Constructor vs setter vs field injection — which is preferred and why?",
+    "p": "P0"
+   },
+   {
+    "n": "BeanFactory vs ApplicationContext.",
+    "p": "P0"
+   },
+   {
+    "n": "Bean scopes: singleton, prototype, request, session, application. Injecting a prototype into a singleton.",
+    "p": "P0"
+   },
+   {
+    "n": "Bean lifecycle: instantiation, populate properties, BeanPostProcessor, @PostConstruct, @PreDestroy.",
+    "p": "P0"
+   },
+   {
+    "n": "@Component vs @Service vs @Repository vs @Controller vs @RestController.",
+    "p": "P0"
+   },
+   {
+    "n": "@Autowired, @Qualifier, @Primary; resolving multiple beans of the same type.",
+    "p": "P0"
+   },
+   {
+    "n": "@Bean vs @Component; @Configuration and proxying of @Bean methods.",
+    "p": "P0"
+   },
+   {
+    "n": "Circular dependencies — how Spring handles them and why Spring Boot 2.6+ forbids them by default.",
+    "p": "P1"
+   },
+   {
+    "n": "Spring AOP: aspect, advice, pointcut, join point; JDK dynamic proxy vs CGLIB.",
+    "p": "P1"
+   },
+   {
+    "n": "@Lazy, @Profile, @Conditional, @Value vs @ConfigurationProperties.",
+    "p": "P1"
+   }
+  ]
+ },
+ {
+  "id": "s17",
+  "title": "10. Spring: Spring Boot",
+  "pri": "Mixed",
+  "items": [
+   {
+    "n": "What does Spring Boot add over Spring? Starters, auto-configuration, embedded server, Actuator.",
+    "p": "P0"
+   },
+   {
+    "n": "What does @SpringBootApplication combine? How does auto-configuration work (@EnableAutoConfiguration, AutoConfiguration.imports, @ConditionalOnClass)?",
+    "p": "P0"
+   },
+   {
+    "n": "application.properties/.yml, profiles, externalized config precedence.",
+    "p": "P0"
+   },
+   {
+    "n": "What happens when a Spring Boot app starts? (SpringApplication.run flow.)",
+    "p": "P0"
+   },
+   {
+    "n": "Actuator endpoints for health and metrics; Micrometer.",
+    "p": "P1"
+   },
+   {
+    "n": "How do you exclude an auto-configuration or replace the embedded Tomcat?",
+    "p": "P1"
+   }
+  ]
+ },
+ {
+  "id": "s18",
+  "title": "10. Spring: Spring MVC and REST",
+  "pri": "Mixed",
+  "items": [
+   {
+    "n": "Request flow through DispatcherServlet → HandlerMapping → Controller → ViewResolver / message converters.",
+    "p": "P0"
+   },
+   {
+    "n": "@RequestParam vs @PathVariable vs @RequestBody; ResponseEntity.",
+    "p": "P0"
+   },
+   {
+    "n": "Global exception handling with @ControllerAdvice and @ExceptionHandler.",
+    "p": "P0"
+   },
+   {
+    "n": "Validation with @Valid and Bean Validation annotations.",
+    "p": "P0"
+   },
+   {
+    "n": "Filters vs interceptors vs AOP.",
+    "p": "P1"
+   },
+   {
+    "n": "RestTemplate vs WebClient vs RestClient; Feign clients.",
+    "p": "P1"
+   },
+   {
+    "n": "Spring WebFlux and reactive streams (Mono, Flux) — when is it worth it?",
+    "p": "P2"
+   }
+  ]
+ },
+ {
+  "id": "s19",
+  "title": "10. Spring: Transactions",
+  "pri": "Mixed",
+  "items": [
+   {
+    "n": "How does @Transactional work (proxy-based)? Why doesn't it work on self-invocation or private methods?",
+    "p": "P0"
+   },
+   {
+    "n": "Propagation types: REQUIRED, REQUIRES_NEW, NESTED, SUPPORTS, MANDATORY, NEVER.",
+    "p": "P0"
+   },
+   {
+    "n": "Isolation levels and the problems each prevents (dirty read, non-repeatable read, phantom read).",
+    "p": "P0"
+   },
+   {
+    "n": "Rollback rules: checked exceptions don't roll back by default; rollbackFor.",
+    "p": "P1"
+   }
+  ]
+ },
+ {
+  "id": "s20",
+  "title": "10. Spring: Security",
+  "pri": "Mixed",
+  "items": [
+   {
+    "n": "Spring Security filter chain; authentication vs authorization.",
+    "p": "P1"
+   },
+   {
+    "n": "JWT-based stateless auth; OAuth2 basics; where do you validate tokens?",
+    "p": "P1"
+   },
+   {
+    "n": "CSRF, CORS, method security with @PreAuthorize.",
+    "p": "P2"
+   }
+  ]
+ },
+ {
+  "id": "s21",
+  "title": "10. Spring: Scenario questions",
+  "pri": "Mixed",
+  "items": [
+   {
+    "n": "Your API is slow — how do you find the bottleneck in a Spring Boot service?",
+    "p": "P1"
+   },
+   {
+    "n": "How do you add caching (@Cacheable with Redis/Caffeine) and handle cache invalidation?",
+    "p": "P1"
+   },
+   {
+    "n": "How do you run scheduled jobs (@Scheduled) safely across multiple instances (ShedLock)?",
+    "p": "P1"
+   },
+   {
+    "n": "How would you make a method async with @Async, and what are the pitfalls?",
+    "p": "P1"
+   }
+  ]
+ },
+ {
+  "id": "s23",
+  "title": "11. Persistence: JPA / Hibernate",
+  "pri": "Mixed",
+  "items": [
+   {
+    "n": "JPA vs Hibernate vs Spring Data JPA.",
+    "p": "P0"
+   },
+   {
+    "n": "Entity lifecycle states: transient, managed (persistent), detached, removed.",
+    "p": "P0"
+   },
+   {
+    "n": "The N+1 query problem — how to detect and fix it (JOIN FETCH, @EntityGraph, batch size).",
+    "p": "P0"
+   },
+   {
+    "n": "Lazy vs eager loading; LazyInitializationException and how to avoid it.",
+    "p": "P0"
+   },
+   {
+    "n": "@OneToMany, @ManyToOne, @ManyToMany; owning side, mappedBy, cascade types, orphanRemoval.",
+    "p": "P0"
+   },
+   {
+    "n": "save() vs saveAndFlush(); persist() vs merge(); get() vs load() / findById() vs getReferenceById().",
+    "p": "P0"
+   },
+   {
+    "n": "First-level vs second-level cache; query cache.",
+    "p": "P1"
+   },
+   {
+    "n": "Optimistic locking (@Version) vs pessimistic locking.",
+    "p": "P1"
+   },
+   {
+    "n": "Derived query methods, @Query (JPQL vs native), pagination with Pageable, projections.",
+    "p": "P1"
+   },
+   {
+    "n": "Dirty checking and flush modes.",
+    "p": "P1"
+   },
+   {
+    "n": "ID generation strategies (IDENTITY, SEQUENCE, TABLE, UUID) and their effect on batch inserts.",
+    "p": "P2"
+   }
+  ]
+ },
+ {
+  "id": "s24",
+  "title": "11. Persistence: JDBC",
+  "pri": "Mixed",
+  "items": [
+   {
+    "n": "Statement vs PreparedStatement vs CallableStatement; how PreparedStatement prevents SQL injection.",
+    "p": "P1"
+   },
+   {
+    "n": "Connection pooling with HikariCP — key settings and how you size the pool.",
+    "p": "P1"
+   },
+   {
+    "n": "Batch inserts/updates for large data loads.",
+    "p": "P1"
+   }
+  ]
+ },
+ {
+  "id": "s25",
+  "title": "11. Persistence: SQL and database concepts",
+  "pri": "Mixed",
+  "items": [
+   {
+    "n": "ACID properties; isolation levels.",
+    "p": "P0"
+   },
+   {
+    "n": "Indexes: B-tree, composite index and column order, covering index, when an index is not used.",
+    "p": "P0"
+   },
+   {
+    "n": "Joins, GROUP BY/HAVING, window functions (ROW_NUMBER, RANK, DENSE_RANK).",
+    "p": "P0"
+   },
+   {
+    "n": "SQL drills: Nth highest salary, duplicate rows, employees earning more than their manager, department-wise top-N.",
+    "p": "P0"
+   },
+   {
+    "n": "Normalization vs denormalization; when to denormalize.",
+    "p": "P1"
+   },
+   {
+    "n": "SQL vs NoSQL; OLTP vs OLAP; row vs columnar stores (connect to your ClickHouse experience).",
+    "p": "P1"
+   },
+   {
+    "n": "Sharding, partitioning, replication, read replicas; CAP theorem.",
+    "p": "P1"
+   },
+   {
+    "n": "How do you optimize a slow query? (EXPLAIN, indexes, avoiding SELECT *, pagination by keyset instead of offset.)",
+    "p": "P1"
+   },
+   {
+    "n": "Database migrations with Flyway or Liquibase.",
+    "p": "P2"
+   }
+  ]
+ },
+ {
+  "id": "s27",
+  "title": "12. Microservices: REST API design",
+  "pri": "Mixed",
+  "items": [
+   {
+    "n": "REST principles; HTTP methods and which are idempotent and safe; PUT vs PATCH vs POST.",
+    "p": "P0"
+   },
+   {
+    "n": "Status codes you must know: 200, 201, 204, 400, 401, 403, 404, 409, 422, 429, 500, 502, 503.",
+    "p": "P0"
+   },
+   {
+    "n": "API versioning strategies; pagination, filtering and sorting.",
+    "p": "P0"
+   },
+   {
+    "n": "How do you make a POST idempotent (idempotency keys)?",
+    "p": "P1"
+   },
+   {
+    "n": "REST vs gRPC vs GraphQL.",
+    "p": "P1"
+   }
+  ]
+ },
+ {
+  "id": "s28",
+  "title": "12. Microservices: Microservices",
+  "pri": "Mixed",
+  "items": [
+   {
+    "n": "Monolith vs microservices — benefits, costs, and when not to split.",
+    "p": "P0"
+   },
+   {
+    "n": "Service discovery, API gateway, load balancing, centralized config.",
+    "p": "P0"
+   },
+   {
+    "n": "Inter-service communication: synchronous (REST/Feign) vs asynchronous (Kafka/RabbitMQ/SQS).",
+    "p": "P0"
+   },
+   {
+    "n": "Fault tolerance: circuit breaker, retries with backoff, timeouts, bulkhead, fallback (Resilience4j).",
+    "p": "P0"
+   },
+   {
+    "n": "Distributed transactions: 2PC vs Saga (choreography vs orchestration); Transactional Outbox.",
+    "p": "P0"
+   },
+   {
+    "n": "Observability: centralized logging, metrics, distributed tracing (correlation IDs, OpenTelemetry).",
+    "p": "P1"
+   },
+   {
+    "n": "Rate limiting algorithms: token bucket, leaky bucket, fixed/sliding window.",
+    "p": "P1"
+   },
+   {
+    "n": "Securing service-to-service calls; JWT propagation.",
+    "p": "P1"
+   },
+   {
+    "n": "Docker basics, Kubernetes concepts (pod, deployment, service, HPA, readiness/liveness probes).",
+    "p": "P1"
+   },
+   {
+    "n": "Deployment strategies: blue-green, canary, rolling.",
+    "p": "P1"
+   }
+  ]
+ },
+ {
+  "id": "s29",
+  "title": "12. Microservices: Messaging (Kafka focus)",
+  "pri": "Mixed",
+  "items": [
+   {
+    "n": "Kafka architecture: broker, topic, partition, offset, consumer group, replication, ISR.",
+    "p": "P0"
+   },
+   {
+    "n": "How is ordering guaranteed? (Per partition, via message key.)",
+    "p": "P0"
+   },
+   {
+    "n": "Delivery semantics: at-most-once, at-least-once, exactly-once; idempotent consumers.",
+    "p": "P0"
+   },
+   {
+    "n": "Consumer rebalancing, lag, retries and dead-letter topics.",
+    "p": "P1"
+   },
+   {
+    "n": "Kafka vs RabbitMQ vs SQS.",
+    "p": "P1"
+   }
+  ]
+ },
+ {
+  "id": "s30",
+  "title": "12. Microservices: Caching",
+  "pri": "Mixed",
+  "items": [
+   {
+    "n": "Cache-aside, write-through, write-behind; TTL and eviction (LRU, LFU).",
+    "p": "P0"
+   },
+   {
+    "n": "Cache stampede, cache penetration, hot keys; distributed cache with Redis.",
+    "p": "P1"
+   }
+  ]
+ },
+ {
+  "id": "s32",
+  "title": "13. Testing and tooling: Testing",
+  "pri": "Mixed",
+  "items": [
+   {
+    "n": "Unit vs integration vs end-to-end tests; the test pyramid.",
+    "p": "P0"
+   },
+   {
+    "n": "JUnit 5 annotations: @Test, @BeforeEach, @ParameterizedTest, @Nested; assertions.",
+    "p": "P0"
+   },
+   {
+    "n": "Mockito: @Mock vs @Spy vs @InjectMocks; when/thenReturn, verify, argument captors.",
+    "p": "P0"
+   },
+   {
+    "n": "@SpringBootTest vs @WebMvcTest vs @DataJpaTest; @MockBean/@MockitoBean.",
+    "p": "P1"
+   },
+   {
+    "n": "Testcontainers for database and Kafka integration tests.",
+    "p": "P1"
+   },
+   {
+    "n": "TDD, code coverage (JaCoCo), mutation testing.",
+    "p": "P2"
+   }
+  ]
+ },
+ {
+  "id": "s33",
+  "title": "13. Testing and tooling: Build and tooling",
+  "pri": "Mixed",
+  "items": [
+   {
+    "n": "Maven lifecycle (clean, compile, test, package, install, deploy); dependency scopes; resolving version conflicts.",
+    "p": "P1"
+   },
+   {
+    "n": "Maven vs Gradle.",
+    "p": "P1"
+   },
+   {
+    "n": "Git workflows: rebase vs merge, cherry-pick, resolving conflicts.",
+    "p": "P1"
+   },
+   {
+    "n": "CI/CD pipeline for a Java service.",
+    "p": "P2"
+   }
+  ]
+ },
+ {
+  "id": "s34",
+  "title": "13. Testing and tooling: I/O, serialization and reflection",
+  "pri": "Mixed",
+  "items": [
+   {
+    "n": "Serialization and serialVersionUID; transient; Serializable vs Externalizable.",
+    "p": "P1"
+   },
+   {
+    "n": "Jackson: @JsonIgnore, @JsonProperty, handling unknown properties, custom serializers.",
+    "p": "P1"
+   },
+   {
+    "n": "Java I/O vs NIO (buffers, channels, selectors); byte vs character streams.",
+    "p": "P1"
+   },
+   {
+    "n": "Reflection API — uses (frameworks, DI) and costs; how annotations are processed at runtime.",
+    "p": "P1"
+   },
+   {
+    "n": "Custom annotations with @Retention and @Target.",
+    "p": "P2"
+   }
+  ]
+ },
+ {
+  "id": "s35",
+  "title": "13. Testing and tooling: Security and good practice",
+  "pri": "Mixed",
+  "items": [
+   {
+    "n": "SQL injection, XSS, secrets management, input validation.",
+    "p": "P1"
+   },
+   {
+    "n": "Logging best practices (SLF4J + Logback, log levels, MDC for request IDs, not logging PII).",
+    "p": "P1"
+   },
+   {
+    "n": "Clean code and code-review habits; how you handle tech debt.",
+    "p": "P2"
+   }
+  ]
+ },
+ {
+  "id": "s37",
+  "title": "14. Coding: Output-prediction traps",
+  "pri": "Mixed",
+  "items": [
+   {
+    "n": "try returns a value, finally modifies it — what is returned for a primitive vs an object?",
+    "p": "X"
+   },
+   {
+    "n": "Integer cache comparisons with == (127 vs 128).",
+    "p": "X"
+   },
+   {
+    "n": "String concatenation and ==: \"a\" + \"b\" == \"ab\" vs with a variable.",
+    "p": "X"
+   },
+   {
+    "n": "Static and instance block execution order with a parent and child class.",
+    "p": "X"
+   },
+   {
+    "n": "Overloading resolution with null argument, widening vs boxing vs varargs.",
+    "p": "X"
+   },
+   {
+    "n": "Calling an overridden method from a parent constructor.",
+    "p": "X"
+   },
+   {
+    "n": "char + int arithmetic, integer overflow, Math.round(-1.5).",
+    "p": "X"
+   },
+   {
+    "n": "Modifying a list inside a for-each loop.",
+    "p": "X"
+   },
+   {
+    "n": "Static method \"overriding\" (method hiding) called through a parent reference.",
+    "p": "X"
+   }
+  ]
+ },
+ {
+  "id": "s38",
+  "title": "14. Coding: DSA problems in Java",
+  "pri": "Mixed",
+  "items": [
+   {
+    "n": "Arrays/strings: two sum, longest substring without repeating characters, anagram grouping, merge intervals, Kadane's algorithm.",
+    "p": "X"
+   },
+   {
+    "n": "Linked lists: reverse, detect cycle, merge two sorted lists, find middle.",
+    "p": "X"
+   },
+   {
+    "n": "Stacks/queues: valid parentheses, next greater element, min stack.",
+    "p": "X"
+   },
+   {
+    "n": "Hashing: top-K frequent elements, subarray sum equals K.",
+    "p": "X"
+   },
+   {
+    "n": "Trees: traversals, level order, LCA, validate BST, diameter.",
+    "p": "X"
+   },
+   {
+    "n": "Graphs: BFS/DFS, number of islands, topological sort, Dijkstra.",
+    "p": "X"
+   },
+   {
+    "n": "DP: climbing stairs, coin change, LIS, LCS, knapsack.",
+    "p": "X"
+   },
+   {
+    "n": "Sliding window, two pointers, binary search on answer, heaps.",
+    "p": "X"
+   }
+  ]
+ },
+ {
+  "id": "s39",
+  "title": "14. Coding: Java-specific implementation tasks",
+  "pri": "Mixed",
+  "items": [
+   {
+    "n": "Implement your own HashMap (put, get, resize).",
+    "p": "X"
+   },
+   {
+    "n": "Implement an LRU cache (with and without LinkedHashMap).",
+    "p": "X"
+   },
+   {
+    "n": "Write an immutable class and a thread-safe singleton.",
+    "p": "X"
+   },
+   {
+    "n": "Write a custom ArrayList with generics and an iterator.",
+    "p": "X"
+   },
+   {
+    "n": "Write a Comparator chain to sort employees by department, then salary descending, then name.",
+    "p": "X"
+   },
+   {
+    "n": "Convert a nested loop solution into a Stream-based one and discuss readability vs performance.",
+    "p": "X"
+   }
+  ]
+ },
+ {
+  "id": "s41",
+  "title": "15. System design: Low-level design",
+  "pri": "Mixed",
+  "items": [
+   {
+    "n": "Parking lot",
+    "p": "X"
+   },
+   {
+    "n": "Elevator system",
+    "p": "X"
+   },
+   {
+    "n": "Splitwise / expense sharing",
+    "p": "X"
+   },
+   {
+    "n": "BookMyShow / movie ticket booking (with seat-locking concurrency)",
+    "p": "X"
+   },
+   {
+    "n": "Rate limiter (token bucket, thread-safe)",
+    "p": "X"
+   },
+   {
+    "n": "In-memory key-value store with TTL; LRU/LFU cache",
+    "p": "X"
+   },
+   {
+    "n": "Logger framework (Chain of Responsibility); notification service (Strategy + Observer)",
+    "p": "X"
+   },
+   {
+    "n": "Snake and ladder, tic-tac-toe, chess",
+    "p": "X"
+   },
+   {
+    "n": "Vending machine (State pattern); ATM",
+    "p": "X"
+   },
+   {
+    "n": "Task scheduler / job queue with retries",
+    "p": "X"
+   }
+  ]
+ },
+ {
+  "id": "s42",
+  "title": "15. System design: High-level design",
+  "pri": "Mixed",
+  "items": [
+   {
+    "n": "URL shortener",
+    "p": "X"
+   },
+   {
+    "n": "Rate limiter as a distributed service",
+    "p": "X"
+   },
+   {
+    "n": "Notification system (email/SMS/push at scale)",
+    "p": "X"
+   },
+   {
+    "n": "E-commerce order and inventory system (fits Pattern's domain)",
+    "p": "X"
+   },
+   {
+    "n": "Payment system with idempotency and reconciliation",
+    "p": "X"
+   },
+   {
+    "n": "Currency-conversion service with rate caching and staleness handling",
+    "p": "X"
+   },
+   {
+    "n": "Analytics/metrics pipeline (ingestion → Kafka → ClickHouse → query API)",
+    "p": "X"
+   },
+   {
+    "n": "News feed, chat system, distributed cache, search autocomplete",
+    "p": "X"
+   }
+  ]
+ },
+ {
+  "id": "s43",
+  "title": "15. System design: Concepts to explain clearly",
+  "pri": "Mixed",
+  "items": [
+   {
+    "n": "Scaling vertically vs horizontally; stateless services; load balancers.",
+    "p": "P0"
+   },
+   {
+    "n": "Caching layers, CDN, database replication and sharding, consistent hashing.",
+    "p": "P0"
+   },
+   {
+    "n": "Consistency models, CAP and PACELC; idempotency; back-of-envelope estimates.",
+    "p": "P0"
+   },
+   {
+    "n": "Async processing with queues; back-pressure; batch vs stream processing.",
+    "p": "P1"
+   }
+  ]
+ },
+ {
+  "id": "s45",
+  "title": "16. Project and behavioural: Project deep-dive",
+  "pri": "Mixed",
+  "items": [
+   {
+    "n": "Walk me through your current project's architecture. Why was it built this way?",
+    "p": "X"
+   },
+   {
+    "n": "The hardest bug or production incident you solved — how you found the root cause.",
+    "p": "X"
+   },
+   {
+    "n": "A performance improvement you made, with before/after numbers (latency, cost, query time).",
+    "p": "X"
+   },
+   {
+    "n": "A design decision you disagreed with and how you handled it.",
+    "p": "X"
+   },
+   {
+    "n": "How do you ensure code quality, testing and safe deployments on your team?",
+    "p": "X"
+   },
+   {
+    "n": "What would you change if this system had 10x the traffic?",
+    "p": "X"
+   },
+   {
+    "n": "Why are you looking for a change? Where do you see yourself in 3 years?",
+    "p": "X"
+   }
+  ]
+ }
+];
+
+const TIERS = [
+  {name:"Newbie", at:0, c:"--t0"},
+  {name:"Pupil", at:15, c:"--t1"},
+  {name:"Specialist", at:30, c:"--t2"},
+  {name:"Expert", at:50, c:"--t3"},
+  {name:"Candidate Master", at:70, c:"--t4"},
+  {name:"Master", at:85, c:"--t5"},
+  {name:"Grandmaster", at:100, c:"--t6"}
+];
+
+const KEY = "java-tracker-v1";
+const slug = s => s.replace(/\+/g," plus ").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+SECTIONS.forEach(s => s.items = s.items.map(x => ({name: x.n, pri: x.p, id: s.id + ":" + slug(x.n)})));
+const TOTAL = SECTIONS.reduce((n,s)=>n+s.items.length,0);
+
+let state = {done:{}, flag:{}, collapsed:{}};
+function load(){
+  try{
+    const raw = localStorage.getItem(KEY);
+    if(raw){ const p = JSON.parse(raw); state = {done:p.done||{}, flag:p.flag||{}, collapsed:p.collapsed||{}}; }
+  }catch(e){ /* storage unavailable; start fresh */ }
+}
+function save(){
+  try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){ /* ignore */ }
+}
+
+const $ = id => document.getElementById(id);
+const secEls = {}, itemEls = {}, tocEls = {};
+
+function render(){
+  const root = $("sections"), toc = $("toc");
+  root.innerHTML = ""; toc.innerHTML = "";
+  let addedGapHeading = false;
+  const h = document.createElement("h3"); h.textContent = "Sections"; toc.appendChild(h);
+
+  SECTIONS.forEach(s => {
+    if(s.gap && !addedGapHeading){
+      const g = document.createElement("h3"); g.textContent = "Gaps"; toc.appendChild(g); addedGapHeading = true;
+    }
+    const a = document.createElement("a");
+    a.href = "#sec-" + s.id;
+    const t = document.createElement("span"); t.textContent = s.title;
+    const n = document.createElement("span"); n.className = "n";
+    a.append(t, n); toc.appendChild(a); tocEls[s.id] = {a, n};
+
+    const sec = document.createElement("section");
+    sec.id = "sec-" + s.id;
+    if(s.gap) sec.classList.add("gap");
+    if(state.collapsed[s.id]) sec.classList.add("collapsed");
+
+    const head = document.createElement("div"); head.className = "sec-head";
+    const tog = document.createElement("button"); tog.className = "toggle";
+    tog.setAttribute("aria-expanded", String(!state.collapsed[s.id]));
+    const chev = document.createElement("span"); chev.className = "chev";
+    const h2 = document.createElement("h2"); h2.textContent = s.title;
+    tog.append(chev, h2);
+    tog.addEventListener("click", () => {
+      state.collapsed[s.id] = !state.collapsed[s.id];
+      sec.classList.toggle("collapsed", !!state.collapsed[s.id]);
+      tog.setAttribute("aria-expanded", String(!state.collapsed[s.id]));
+      save();
+    });
+    const pill = document.createElement("span"); pill.className = "pill " + s.pri; pill.textContent = ({P0:"Easy",P1:"Medium",P2:"Hard"})[s.pri] || s.pri;
+    const count = document.createElement("span"); count.className = "count";
+    head.append(tog, count);
+
+    const bar = document.createElement("div"); bar.className = "sec-bar";
+    const fill = document.createElement("i"); bar.appendChild(fill);
+    sec.append(head, bar);
+
+    if(s.note){ const p = document.createElement("p"); p.className = "note"; p.textContent = s.note; sec.appendChild(p); }
+
+    const ul = document.createElement("ul");
+    s.items.forEach(it => {
+      const li = document.createElement("li");
+      const label = document.createElement("label");
+      const cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = !!state.done[it.id];
+      const name = document.createElement("span"); name.className = "name"; name.textContent = it.name;
+      const ip = document.createElement("span"); ip.className = "pill " + it.pri; ip.textContent = ({P0:"P1",P1:"P2",P2:"P3",X:"Drill"})[it.pri];
+      label.append(cb, name, ip);
+      const fl = document.createElement("button"); fl.className = "flag"; fl.type = "button";
+      fl.setAttribute("aria-label", "Flag “" + it.name + "” for revision");
+      li.append(label, fl);
+      li.classList.toggle("done", cb.checked);
+      setFlag(fl, !!state.flag[it.id]);
+
+      cb.addEventListener("change", () => {
+        if(cb.checked) state.done[it.id] = true; else delete state.done[it.id];
+        li.classList.toggle("done", cb.checked);
+        save(); update(); applyFilters();
+      });
+      fl.addEventListener("click", () => {
+        const on = !state.flag[it.id];
+        if(on) state.flag[it.id] = true; else delete state.flag[it.id];
+        setFlag(fl, on); save(); update(); applyFilters();
+      });
+      ul.appendChild(li);
+      itemEls[it.id] = {li, cb, name: it.name.toLowerCase(), sec: s};
+    });
+    sec.appendChild(ul);
+    root.appendChild(sec);
+    secEls[s.id] = {sec, count, fill};
+  });
+
+  // tier ticks and labels
+  const track = $("track"), tiers = $("tiers");
+  track.querySelectorAll(".tick").forEach(t => t.remove());
+  tiers.innerHTML = "";
+  TIERS.slice(1, -1).forEach(t => {
+    const tick = document.createElement("div"); tick.className = "tick"; tick.style.left = t.at + "%"; track.appendChild(tick);
+    const lab = document.createElement("span"); lab.style.left = t.at + "%"; lab.textContent = t.name; tiers.appendChild(lab);
+  });
+}
+
+function setFlag(btn, on){
+  btn.textContent = on ? "★" : "☆";
+  btn.setAttribute("aria-pressed", String(on));
+  btn.title = on ? "Flagged for revision" : "Flag for revision";
+}
+
+function update(){
+  let done = 0; const byPri = {P0:[0,0], P1:[0,0], P2:[0,0], X:[0,0]};
+  SECTIONS.forEach(s => {
+    let d = 0;
+    s.items.forEach(it => { const k = state.done[it.id] ? 1 : 0; d += k; byPri[it.pri][0] += k; byPri[it.pri][1]++; });
+    done += d;
+    
+    const e = secEls[s.id];
+    e.count.textContent = d + " / " + s.items.length;
+    e.fill.style.width = (100 * d / s.items.length) + "%";
+    tocEls[s.id].n.textContent = d + "/" + s.items.length;
+    tocEls[s.id].a.classList.toggle("complete", d === s.items.length);
+  });
+  const pct = TOTAL ? Math.floor(100 * done / TOTAL) : 0;
+  let tier = TIERS[0], next = null;
+  for(let i = 0; i < TIERS.length; i++){
+    const reached = TIERS[i].at === 100 ? done === TOTAL : pct >= TIERS[i].at;
+    if(reached){ tier = TIERS[i]; next = TIERS[i+1] || null; }
+  }
+  document.documentElement.style.setProperty("--tier", "var(" + tier.c + ")");
+  $("rank").textContent = tier.name;
+  $("fill").style.width = (100 * done / TOTAL) + "%";
+  let sub = "<strong>" + done + "</strong> of " + TOTAL + " questions done (" + pct + "%).";
+  if(next){
+    const need = next.at === 100 ? TOTAL - done : Math.max(1, Math.ceil(next.at * TOTAL / 100) - done);
+    sub += " " + need + " more to reach " + next.name + ".";
+  } else {
+    sub += " Everything is ticked.";
+  }
+  $("rankSub").innerHTML = sub;
+
+  const flagged = Object.keys(state.flag).length;
+  const stats = $("stats"); stats.innerHTML = "";
+  [["P1", byPri.P0], ["P2", byPri.P1], ["P3", byPri.P2], ["Drills", byPri.X]].forEach(([k, v]) => {
+    const d = document.createElement("div"); d.className = "stat";
+    const b = document.createElement("b"); b.textContent = v[0] + "/" + v[1];
+    const sp = document.createElement("span"); sp.textContent = k + " done";
+    d.append(b, sp); stats.appendChild(d);
+  });
+  const f = document.createElement("div"); f.className = "stat";
+  const fb = document.createElement("b"); fb.textContent = flagged;
+  const fs = document.createElement("span"); fs.textContent = "Flagged";
+  f.append(fb, fs); stats.appendChild(f);
+}
+
+function applyFilters(){
+  const q = $("q").value.trim().toLowerCase();
+  const show = $("show").value, pri = $("pri").value;
+  let anyVisible = false;
+  SECTIONS.forEach(s => {
+    
+    let vis = 0;
+    s.items.forEach(it => {
+      const e = itemEls[it.id];
+      const d = !!state.done[it.id], fl = !!state.flag[it.id];
+      const ok = (pri === "all" || it.pri === pri) && (!q || e.name.includes(q)) &&
+        (show === "all" || (show === "remaining" && !d) || (show === "done" && d) || (show === "flagged" && fl));
+      e.li.hidden = !ok; if(ok) vis++;
+    });
+    const se = secEls[s.id].sec;
+    se.hidden = vis === 0;
+    se.classList.toggle("force-open", !!q || show !== "all");
+    tocEls[s.id].a.hidden = vis === 0;
+    if(vis) anyVisible = true;
+  });
+  $("empty").hidden = anyVisible;
+}
+
+function setAllCollapsed(v){
+  SECTIONS.forEach(s => {
+    if(v) state.collapsed[s.id] = true; else delete state.collapsed[s.id];
+    const se = secEls[s.id].sec;
+    se.classList.toggle("collapsed", v);
+    se.querySelector(".toggle").setAttribute("aria-expanded", String(!v));
+  });
+  save();
+}
+
+$("q").addEventListener("input", applyFilters);
+$("show").addEventListener("change", applyFilters);
+$("pri").addEventListener("change", applyFilters);
+$("expandAll").addEventListener("click", () => setAllCollapsed(false));
+$("collapseAll").addEventListener("click", () => setAllCollapsed(true));
+
+$("exportBtn").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify({version:1, exported:new Date().toISOString(), ...state}, null, 2)], {type:"application/json"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "dsa-progress-" + new Date().toISOString().slice(0,10) + ".json";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
+$("importBtn").addEventListener("click", () => $("importFile").click());
+$("importFile").addEventListener("change", e => {
+  const file = e.target.files[0]; if(!file) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try{
+      const p = JSON.parse(r.result);
+      if(typeof p !== "object" || !p.done) throw new Error("bad file");
+      if(!confirm("Replace your current progress with the imported file?")) return;
+      state = {done:p.done||{}, flag:p.flag||{}, collapsed:p.collapsed||{}};
+      save(); render(); update(); applyFilters();
+    }catch(err){
+      alert("That file isn’t a progress export from this tracker. Choose a .json file made with Export progress.");
+    }
+    e.target.value = "";
+  };
+  r.readAsText(file);
+});
+$("resetBtn").addEventListener("click", () => {
+  if(!confirm("Clear all ticks and flags? Export first if you want a backup.")) return;
+  state = {done:{}, flag:{}, collapsed:{}};
+  save(); render(); update(); applyFilters();
+});
+
+load(); render(); update(); applyFilters();
+</script>
+</body>
+</html>
