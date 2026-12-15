@@ -1,0 +1,2464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HLD prep tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: light;
+  --bg:#F4F5F8; --surface:#FFFFFF; --ink:#1B2130; --muted:#5F6878; --line:#DFE3EA; --hover:#EEF1F6;
+  --accent:#3D63DD; --p0:#B4410F; --p1:#1D4ED8; --p2:#6D28D9; --star:#D99A00;
+  --t0:#7D838E; --t1:#2E9E46; --t2:#0F9C98; --t3:#3D63DD; --t4:#9B3FC4; --t5:#DB8400; --t6:#E0383B;
+  --display:"Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --body:"Manrope", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme: dark;
+    --bg:#12151C; --surface:#1A1E27; --ink:#E7E9EE; --muted:#9AA2B1; --line:#2B313D; --hover:#222834;
+    --accent:#7C9BFF; --p0:#FB923C; --p1:#7AA2FF; --p2:#B794F6; --star:#F5C04A;
+    --t0:#A0A6B0; --t1:#4CC266; --t2:#2CC4BF; --t3:#7C9BFF; --t4:#C57AE8; --t5:#F2A32E; --t6:#FF6467;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg); color:var(--ink); font-family:var(--body); font-size:15px; line-height:1.5;
+  padding-bottom:env(safe-area-inset-bottom,0px)}
+button,input,select{font:inherit; color:inherit}
+:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:4px}
+
+.wrap{max-width:1120px; margin:0 auto; padding:0 20px}
+
+/* Hero: the rank is the one bold element */
+.hero{padding:calc(36px + env(safe-area-inset-top,0px)) 0 24px}
+.hero h1{font-family:var(--display); font-weight:600; font-size:17px; margin:0 0 18px; color:var(--muted)}
+.rank-row{display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:16px 32px}
+.rank{font-family:var(--display); font-weight:700; font-size:clamp(40px,7vw,68px); line-height:1; letter-spacing:-0.02em;
+  color:var(--tier); transition:color .4s}
+.rank-sub{color:var(--muted); margin-top:10px}
+.rank-sub strong{color:var(--ink); font-weight:700}
+.stats{display:flex; gap:22px; flex-wrap:wrap}
+.stat{min-width:64px}
+.stat b{display:block; font-family:var(--display); font-size:20px; font-weight:600}
+.stat span{font-size:13px; color:var(--muted)}
+
+.track{position:relative; height:10px; background:var(--line); border-radius:5px; margin-top:22px; overflow:hidden}
+.track .fill{position:absolute; inset:0 auto 0 0; width:0; background:var(--tier); border-radius:5px; transition:width .35s, background .4s}
+.track .tick{position:absolute; top:0; bottom:0; width:2px; background:var(--bg)}
+.tiers{position:relative; height:18px; font-size:12px; color:var(--muted); margin-top:6px}
+.tiers span{position:absolute; transform:translateX(-50%); white-space:nowrap}
+@media (max-width:640px){ .tiers{display:none} }
+
+/* Toolbar */
+.toolbar{position:sticky; top:0; z-index:5; background:var(--bg); border-bottom:1px solid var(--line);
+  padding-top:env(safe-area-inset-top,0px)}
+.toolbar .wrap{display:flex; flex-wrap:wrap; gap:10px; padding-top:12px; padding-bottom:12px; align-items:center}
+.search{flex:1 1 220px; min-width:180px; padding:9px 12px; border:1px solid var(--line); border-radius:8px; background:var(--surface)}
+select{padding:8px 10px; border:1px solid var(--line); border-radius:8px; background:var(--surface)}
+.btn{padding:8px 12px; border:1px solid var(--line); border-radius:8px; background:var(--surface); cursor:pointer}
+.btn:hover{background:var(--hover)}
+.btn.danger{color:var(--p0)}
+.sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0)}
+
+/* Layout */
+.layout{display:grid; grid-template-columns:230px 1fr; gap:32px; padding-top:24px; padding-bottom:64px}
+.toc{position:sticky; top:76px; align-self:start; max-height:calc(100vh - 96px); overflow:auto}
+.toc a{display:flex; justify-content:space-between; gap:8px; padding:6px 10px; border-radius:6px; color:var(--muted);
+  text-decoration:none; font-size:13.5px}
+.toc a:hover{background:var(--hover); color:var(--ink)}
+.toc a.complete{color:var(--t1)}
+.toc .n{font-variant-numeric:tabular-nums}
+.toc h3{font-family:var(--display); font-size:13px; font-weight:600; color:var(--muted); margin:16px 10px 6px}
+.toc h3:first-child{margin-top:0}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr; gap:12px}
+  .toc{position:static; max-height:none; display:flex; overflow-x:auto; gap:4px; padding-bottom:6px}
+  .toc h3{display:none}
+  .toc a{flex:0 0 auto; border:1px solid var(--line); background:var(--surface)}
+}
+
+/* Sections */
+section{background:var(--surface); border:1px solid var(--line); border-radius:12px; margin-bottom:18px; scroll-margin-top:80px}
+section.gap{border-left:4px solid var(--accent)}
+.sec-head{display:flex; align-items:center; gap:12px; padding:14px 18px}
+.toggle{flex:1; display:flex; align-items:center; gap:10px; background:none; border:0; padding:0; text-align:left; cursor:pointer}
+.toggle h2{font-family:var(--display); font-size:18px; font-weight:600; margin:0; line-height:1.3}
+.chev{width:10px; height:10px; border-right:2px solid var(--muted); border-bottom:2px solid var(--muted);
+  transform:rotate(45deg); transition:transform .2s; flex:0 0 auto; margin:0 4px 4px 2px}
+section.collapsed .chev{transform:rotate(-45deg); margin-bottom:0}
+.pill{font-size:12px; font-weight:700; padding:2px 8px; border-radius:20px; border:1px solid currentColor; white-space:nowrap}
+.pill.P0{color:var(--p0)} .pill.P1{color:var(--p1)} .pill.P2{color:var(--p2)} .pill.Mixed{color:var(--muted)} .pill.X{color:var(--muted)}
+.hint{display:block; color:var(--muted); font-size:13px; line-height:1.45; margin-top:2px}
+li .pill.X{display:none}
+li .pill{margin-left:auto; font-size:11px; padding:1px 7px}
+.count{font-variant-numeric:tabular-nums; color:var(--muted); font-size:14px; white-space:nowrap}
+.sec-bar{height:3px; background:var(--line); margin:0 18px}
+.sec-bar i{display:block; height:100%; width:0; background:var(--t1); transition:width .3s}
+.note{color:var(--muted); font-size:13.5px; margin:10px 18px 0}
+ul{list-style:none; margin:0; padding:8px 8px 12px}
+section.collapsed:not(.force-open) ul, section.collapsed:not(.force-open) .note{display:none}
+li{display:flex; align-items:center; gap:4px; border-radius:8px}
+li:hover{background:var(--hover)}
+li label{flex:1; display:flex; align-items:center; gap:12px; padding:8px 10px; cursor:pointer}
+li input{width:18px; height:18px; accent-color:var(--t1); flex:0 0 auto; cursor:pointer}
+li.done .name{color:var(--muted); text-decoration:line-through; text-decoration-color:var(--line); text-decoration-thickness:1.5px}
+.flag{background:none; border:0; cursor:pointer; font-size:17px; color:var(--line); padding:6px 10px; line-height:1}
+.flag:hover{color:var(--star)}
+.flag[aria-pressed="true"]{color:var(--star)}
+[hidden]{display:none !important}
+.empty{text-align:center; color:var(--muted); padding:48px 16px}
+.legend{color:var(--muted); font-size:13.5px; margin:0 0 14px}
+@media (prefers-reduced-motion: reduce){ *{transition:none !important} }
+</style>
+</head>
+<body>
+
+<header class="hero wrap">
+  <h1>HLD prep tracker</h1>
+  <div class="rank-row">
+    <div>
+      <div class="rank" id="rank">Newbie</div>
+      <div class="rank-sub" id="rankSub"></div>
+    </div>
+    <div class="stats" id="stats"></div>
+  </div>
+  <div class="track" id="track"><div class="fill" id="fill"></div></div>
+  <div class="tiers" id="tiers"></div>
+</header>
+
+<div class="toolbar">
+  <div class="wrap">
+    <label class="sr" for="q">Search questions</label>
+    <input id="q" class="search" type="search" placeholder="Search, e.g. Kafka or URL Shortener">
+    <label class="sr" for="show">Show</label>
+    <select id="show">
+      <option value="all">All items</option>
+      <option value="remaining">Remaining</option>
+      <option value="done">Completed</option>
+      <option value="flagged">Flagged for revision</option>
+    </select>
+    <label class="sr" for="pri">Priority</label>
+    <select id="pri">
+      <option value="all">Concepts and questions</option>
+      <option value="P0">Tier 1 questions</option>
+      <option value="P1">Tier 2 questions</option>
+      <option value="P2">Tier 3 questions</option>
+      <option value="X">Concepts only</option>
+    </select>
+    <button class="btn" id="expandAll">Expand all</button>
+    <button class="btn" id="collapseAll">Collapse all</button>
+    <button class="btn" id="exportBtn">Export progress</button>
+    <button class="btn" id="importBtn">Import progress</button>
+    <input type="file" id="importFile" accept="application/json,.json" hidden>
+    <button class="btn danger" id="resetBtn">Reset</button>
+  </div>
+</div>
+
+<div class="layout wrap">
+  <nav class="toc" id="toc" aria-label="Sections"></nav>
+  <main>
+    <p class="legend">Work through the concepts first, then the design questions. Tier 1 = asked very often, Tier 2 = asked regularly, Tier 3 = good to know. Tick a question once you can run the full round on it: requirements, estimates, API, data model, high-level diagram, a deep dive and the trade-offs. Use ☆ to flag an item for revision.</p>
+    <div id="sections"></div>
+    <div class="empty" id="empty" hidden>Nothing matches. Clear the search or change the filters.</div>
+  </main>
+</div>
+
+<script>
+const SECTIONS = [
+ {
+  "id": "c1",
+  "title": "1. Fundamentals",
+  "items": [
+   {
+    "n": "Functional vs non-functional requirements",
+    "p": "X"
+   },
+   {
+    "n": "Scalability: vertical (scale up) vs horizontal (scale out)",
+    "p": "X"
+   },
+   {
+    "n": "Latency vs throughput, bandwidth",
+    "p": "X"
+   },
+   {
+    "n": "Performance vs scalability",
+    "p": "X"
+   },
+   {
+    "n": "Availability, reliability, durability, fault tolerance (and how they differ)",
+    "p": "X"
+   },
+   {
+    "n": "Nines of availability, uptime math, availability of components in series vs parallel",
+    "p": "X"
+   },
+   {
+    "n": "SLA / SLO / SLI, error budgets",
+    "p": "X"
+   },
+   {
+    "n": "Single point of failure (SPOF), redundancy",
+    "p": "X"
+   },
+   {
+    "n": "Stateless vs stateful services",
+    "p": "X"
+   },
+   {
+    "n": "Read-heavy vs write-heavy systems",
+    "p": "X"
+   },
+   {
+    "n": "Trade-off thinking: consistency vs availability, latency vs consistency, cost vs performance",
+    "p": "X"
+   }
+  ]
+ },
+ {
+  "id": "c2",
+  "title": "2. Estimation (back-of-the-envelope)",
+  "items": [
+   {
+    "n": "DAU / MAU → QPS, peak QPS",
+    "p": "X"
+   },
+   {
+    "n": "Storage per day/year, with replication factor",
+    "p": "X"
+   },
+   {
+    "n": "Bandwidth (ingress / egress)",
+    "p": "X"
+   },
+   {
+    "n": "Memory for cache (the 80/20 rule)",
+    "p": "X"
+   },
+   {
+    "n": "Number of servers needed",
+    "p": "X"
+   },
+   {
+    "n": "Powers of two, data size units",
+    "p": "X"
+   },
+   {
+    "n": "Latency numbers: L1/L2 cache, RAM, SSD, HDD, network within a datacenter vs across regions",
+    "p": "X"
+   }
+  ]
+ },
+ {
+  "id": "c3",
+  "title": "3. Networking",
+  "items": [
+   {
+    "n": "OSI model and the TCP/IP model",
+    "p": "X"
+   },
+   {
+    "n": "IP addressing, IPv4 vs IPv6, subnets, CIDR, NAT",
+    "p": "X"
+   },
+   {
+    "n": "Public vs private IP, VPC",
+    "p": "X"
+   },
+   {
+    "n": "TCP: 3-way handshake, 4-way termination, flow control, congestion control, retransmission",
+    "p": "X"
+   },
+   {
+    "n": "UDP and when to use it",
+    "p": "X"
+   },
+   {
+    "n": "Ports and sockets",
+    "p": "X"
+   },
+   {
+    "n": "DNS: resolution flow, recursive vs iterative, record types (A, AAAA, CNAME, MX, NS, TXT), TTL, DNS caching, GeoDNS, DNS load balancing",
+    "p": "X"
+   },
+   {
+    "n": "HTTP methods, status codes, headers",
+    "p": "X"
+   },
+   {
+    "n": "HTTP/1.0 vs 1.1 (keep-alive, pipelining) vs HTTP/2 (multiplexing, header compression, server push) vs HTTP/3 (QUIC)",
+    "p": "X"
+   },
+   {
+    "n": "HTTPS, TLS handshake, certificates, SSL termination",
+    "p": "X"
+   },
+   {
+    "n": "Cookies, sessions, CORS",
+    "p": "X"
+   },
+   {
+    "n": "Anycast vs unicast vs multicast vs broadcast",
+    "p": "X"
+   },
+   {
+    "n": "What happens when you type a URL into a browser",
+    "p": "X"
+   }
+  ]
+ },
+ {
+  "id": "c4",
+  "title": "4. APIs and communication",
+  "items": [
+   {
+    "n": "REST: resources, statelessness, HATEOAS, idempotent methods",
+    "p": "X"
+   },
+   {
+    "n": "RPC, gRPC, Protocol Buffers",
+    "p": "X"
+   },
+   {
+    "n": "GraphQL: queries, mutations, over-fetching and under-fetching, the N+1 problem",
+    "p": "X"
+   },
+   {
+    "n": "SOAP (awareness only)",
+    "p": "X"
+   },
+   {
+    "n": "Synchronous vs asynchronous communication",
+    "p": "X"
+   },
+   {
+    "n": "Polling, long polling, Server-Sent Events, WebSockets, WebRTC",
+    "p": "X"
+   },
+   {
+    "n": "Webhooks",
+    "p": "X"
+   },
+   {
+    "n": "API design: naming, versioning (URI, header, query param), pagination (offset, cursor, keyset), filtering, sorting",
+    "p": "X"
+   },
+   {
+    "n": "Idempotency keys",
+    "p": "X"
+   },
+   {
+    "n": "API rate limiting and quotas",
+    "p": "X"
+   },
+   {
+    "n": "Request/response compression",
+    "p": "X"
+   },
+   {
+    "n": "Serialisation formats: JSON, XML, Protobuf, Avro, Thrift, MessagePack",
+    "p": "X"
+   },
+   {
+    "n": "Backward and forward compatibility, schema evolution",
+    "p": "X"
+   }
+  ]
+ },
+ {
+  "id": "c5",
+  "title": "5. Proxies, load balancing and CDN",
+  "items": [
+   {
+    "n": "Forward proxy vs reverse proxy",
+    "p": "X"
+   },
+   {
+    "n": "API gateway responsibilities: routing, auth, rate limiting, aggregation, transformation",
+    "p": "X"
+   },
+   {
+    "n": "Load balancer placement: client side vs server side",
+    "p": "X"
+   },
+   {
+    "n": "L4 (transport) vs L7 (application) load balancing",
+    "p": "X"
+   },
+   {
+    "n": "Algorithms: round robin, weighted round robin, least connections, least response time, IP hash, random, resource-based",
+    "p": "X"
+   },
+   {
+    "n": "Health checks: active vs passive",
+    "p": "X"
+   },
+   {
+    "n": "Sticky sessions (session affinity)",
+    "p": "X"
+   },
+   {
+    "n": "Load balancer redundancy: active-passive, active-active, floating IP",
+    "p": "X"
+   },
+   {
+    "n": "DNS load balancing vs hardware vs software load balancers (Nginx, HAProxy, Envoy, AWS ALB/NLB)",
+    "p": "X"
+   },
+   {
+    "n": "Global server load balancing (GSLB)",
+    "p": "X"
+   },
+   {
+    "n": "CDN: push vs pull, edge locations, origin shielding, cache-control headers, invalidation, signed URLs",
+    "p": "X"
+   },
+   {
+    "n": "Edge computing",
+    "p": "X"
+   }
+  ]
+ },
+ {
+  "id": "c6",
+  "title": "6. Caching",
+  "items": [
+   {
+    "n": "Cache layers: browser, CDN, reverse proxy, application (in-process), distributed cache, database buffer cache",
+    "p": "X"
+   },
+   {
+    "n": "Read patterns: cache-aside (lazy loading), read-through",
+    "p": "X"
+   },
+   {
+    "n": "Write patterns: write-through, write-back (write-behind), write-around",
+    "p": "X"
+   },
+   {
+    "n": "Refresh-ahead",
+    "p": "X"
+   },
+   {
+    "n": "Eviction policies: LRU, LFU, FIFO, MRU, Random, TTL-based, ARC",
+    "p": "X"
+   },
+   {
+    "n": "Cache invalidation strategies",
+    "p": "X"
+   },
+   {
+    "n": "Cache consistency with the database",
+    "p": "X"
+   },
+   {
+    "n": "Cache stampede / thundering herd / dog-piling; fixes: locking, request coalescing, probabilistic early expiry",
+    "p": "X"
+   },
+   {
+    "n": "Cache penetration (keys that don't exist): Bloom filter, caching nulls",
+    "p": "X"
+   },
+   {
+    "n": "Cache avalanche (many keys expiring at once): jittered TTLs",
+    "p": "X"
+   },
+   {
+    "n": "Hot keys: replication, local caching, key splitting",
+    "p": "X"
+   },
+   {
+    "n": "Cache warming",
+    "p": "X"
+   },
+   {
+    "n": "Distributed cache partitioning: consistent hashing",
+    "p": "X"
+   },
+   {
+    "n": "Redis: data structures (strings, hashes, lists, sets, sorted sets, streams, HyperLogLog, bitmaps, geo), persistence (RDB vs AOF), replication, Sentinel, Cluster, pub/sub, Lua scripts, pipelining",
+    "p": "X"
+   },
+   {
+    "n": "Memcached vs Redis",
+    "p": "X"
+   }
+  ]
+ },
+ {
+  "id": "c7",
+  "title": "7. Database fundamentals",
+  "items": [
+   {
+    "n": "RDBMS vs NoSQL and when to choose which",
+    "p": "X"
+   },
+   {
+    "n": "Data models: relational, document, key-value, wide-column, graph, time-series, vector",
+    "p": "X"
+   },
+   {
+    "n": "Schema-on-write vs schema-on-read",
+    "p": "X"
+   },
+   {
+    "n": "Normalisation: 1NF, 2NF, 3NF, BCNF (4NF and 5NF for awareness)",
+    "p": "X"
+   },
+   {
+    "n": "Denormalisation and when to do it",
+    "p": "X"
+   },
+   {
+    "n": "Primary key, foreign key, candidate key, surrogate vs natural key, composite key",
+    "p": "X"
+   },
+   {
+    "n": "Joins: inner, left, right, full, cross, self; join algorithms (nested loop, hash join, merge join)",
+    "p": "X"
+   },
+   {
+    "n": "Views vs materialized views",
+    "p": "X"
+   },
+   {
+    "n": "Stored procedures, triggers",
+    "p": "X"
+   },
+   {
+    "n": "Connection pooling",
+    "p": "X"
+   },
+   {
+    "n": "Query optimisation, execution plans, EXPLAIN",
+    "p": "X"
+   },
+   {
+    "n": "The N+1 query problem",
+    "p": "X"
+   },
+   {
+    "n": "Pagination performance (offset vs keyset)",
+    "p": "X"
+   },
+   {
+    "n": "Soft delete vs hard delete",
+    "p": "X"
+   },
+   {
+    "n": "Database per service vs shared database",
+    "p": "X"
+   }
+  ]
+ },
+ {
+  "id": "c8",
+  "title": "8. Indexing (in full)",
+  "items": [
+   {
+    "n": "What an index is and why it speeds up reads but slows down writes",
+    "p": "X"
+   },
+   {
+    "n": "Dense index: an index entry for every record",
+    "p": "X"
+   },
+   {
+    "n": "Sparse index: an entry for only some records or blocks, which requires sorted data",
+    "p": "X"
+   },
+   {
+    "n": "Primary index: on the ordered key field",
+    "p": "X"
+   },
+   {
+    "n": "Clustered index: table rows physically stored in index order; only one per table",
+    "p": "X"
+   },
+   {
+    "n": "Non-clustered (secondary) index: a separate structure that points to rows",
+    "p": "X"
+   },
+   {
+    "n": "Unique index",
+    "p": "X"
+   },
+   {
+    "n": "Composite (multi-column) index and the leftmost-prefix rule",
+    "p": "X"
+   },
+   {
+    "n": "Covering index (index-only scan)",
+    "p": "X"
+   },
+   {
+    "n": "Partial / filtered index",
+    "p": "X"
+   },
+   {
+    "n": "Functional / expression index",
+    "p": "X"
+   },
+   {
+    "n": "Multi-level index",
+    "p": "X"
+   },
+   {
+    "n": "Hash index: O(1) lookups, no range queries",
+    "p": "X"
+   },
+   {
+    "n": "Bitmap index: low-cardinality columns, analytics",
+    "p": "X"
+   },
+   {
+    "n": "Inverted index: full-text search",
+    "p": "X"
+   },
+   {
+    "n": "Spatial indexes: R-tree, quadtree, geohash, k-d tree",
+    "p": "X"
+   },
+   {
+    "n": "Full-text index",
+    "p": "X"
+   },
+   {
+    "n": "Postgres index types: GIN, GiST, BRIN",
+    "p": "X"
+   },
+   {
+    "n": "ClickHouse sparse primary index, granules, skip indexes (relevant to your work)",
+    "p": "X"
+   },
+   {
+    "n": "Index data structures: B-tree vs B+ tree (why databases use B+ trees), skip list, LSM tree",
+    "p": "X"
+   },
+   {
+    "n": "Index selectivity and cardinality",
+    "p": "X"
+   },
+   {
+    "n": "When not to index",
+    "p": "X"
+   },
+   {
+    "n": "Index maintenance cost, fragmentation",
+    "p": "X"
+   }
+  ]
+ },
+ {
+  "id": "c9",
+  "title": "9. Storage engines",
+  "items": [
+   {
+    "n": "Page-oriented (B-tree) storage vs log-structured (LSM tree) storage",
+    "p": "X"
+   },
+   {
+    "n": "LSM internals: memtable, SSTable, WAL, compaction (size-tiered, leveled), tombstones",
+    "p": "X"
+   },
+   {
+    "n": "Write amplification, read amplification, space amplification",
+    "p": "X"
+   },
+   {
+    "n": "Write-ahead log (WAL), redo and undo logs",
+    "p": "X"
+   },
+   {
+    "n": "Buffer pool / page cache",
+    "p": "X"
+   },
+   {
+    "n": "Row-oriented vs column-oriented storage",
+    "p": "X"
+   },
+   {
+    "n": "Compression: dictionary, run-length, delta encoding",
+    "p": "X"
+   },
+   {
+    "n": "InnoDB vs RocksDB vs LevelDB (awareness)",
+    "p": "X"
+   }
+  ]
+ },
+ {
+  "id": "c10",
+  "title": "10. Transactions and concurrency control",
+  "items": [
+   {
+    "n": "ACID, each property in detail",
+    "p": "X"
+   },
+   {
+    "n": "BASE",
+    "p": "X"
+   },
+   {
+    "n": "Isolation levels: read uncommitted, read committed, repeatable read, serializable, snapshot isolation",
+    "p": "X"
+   },
+   {
+    "n": "Anomalies: dirty read, dirty write, non-repeatable read, phantom read, lost update, write skew, read skew",
+    "p": "X"
+   },
+   {
+    "n": "Locking: shared vs exclusive, row vs table locks, intention locks, gap locks",
+    "p": "X"
+   },
+   {
+    "n": "Two-phase locking (2PL), strict 2PL",
+    "p": "X"
+   },
+   {
+    "n": "MVCC (multi-version concurrency control)",
+    "p": "X"
+   },
+   {
+    "n": "Optimistic vs pessimistic locking, version columns, compare-and-swap",
+    "p": "X"
+   },
+   {
+    "n": "SELECT ... FOR UPDATE",
+    "p": "X"
+   },
+   {
+    "n": "Deadlocks: detection, prevention, timeouts",
+    "p": "X"
+   },
+   {
+    "n": "Savepoints",
+    "p": "X"
+   }
+  ]
+ },
+ {
+  "id": "c11",
+  "title": "11. Replication",
+  "items": [
+   {
+    "n": "Why replicate: availability, read scaling, latency, durability",
+    "p": "X"
+   },
+   {
+    "n": "Single-leader (master–slave / primary–replica)",
+    "p": "X"
+   },
+   {
+    "n": "Multi-leader (master–master)",
+    "p": "X"
+   },
+   {
+    "n": "Leaderless (Dynamo-style)",
+    "p": "X"
+   },
+   {
+    "n": "Synchronous vs asynchronous vs semi-synchronous replication",
+    "p": "X"
+   },
+   {
+    "n": "Replication lag and its effects: read-your-writes, monotonic reads, consistent prefix reads",
+    "p": "X"
+   },
+   {
+    "n": "Failover: automatic vs manual, promoting a replica",
+    "p": "X"
+   },
+   {
+    "n": "Split brain",
+    "p": "X"
+   },
+   {
+    "n": "Conflict resolution: last-write-wins, version vectors, CRDTs, application-level merge",
+    "p": "X"
+   },
+   {
+    "n": "Quorum reads and writes (R + W > N), sloppy quorum, hinted handoff",
+    "p": "X"
+   },
+   {
+    "n": "Read repair, anti-entropy with Merkle trees",
+    "p": "X"
+   },
+   {
+    "n": "Replication methods: statement-based, WAL shipping, logical (row-based)",
+    "p": "X"
+   }
+  ]
+ },
+ {
+  "id": "c12",
+  "title": "12. Partitioning / sharding",
+  "items": [
+   {
+    "n": "Vertical vs horizontal partitioning",
+    "p": "X"
+   },
+   {
+    "n": "Range-based sharding",
+    "p": "X"
+   },
+   {
+    "n": "Hash-based sharding",
+    "p": "X"
+   },
+   {
+    "n": "Consistent hashing, virtual nodes",
+    "p": "X"
+   },
+   {
+    "n": "Directory / lookup-based sharding",
+    "p": "X"
+   },
+   {
+    "n": "Geo-based sharding",
+    "p": "X"
+   },
+   {
+    "n": "Choosing a shard key, high vs low cardinality",
+    "p": "X"
+   },
+   {
+    "n": "Hotspots, celebrity problem, key salting",
+    "p": "X"
+   },
+   {
+    "n": "Rebalancing / resharding strategies",
+    "p": "X"
+   },
+   {
+    "n": "Cross-shard queries and joins",
+    "p": "X"
+   },
+   {
+    "n": "Secondary indexes on partitioned data: local (document-partitioned) vs global (term-partitioned)",
+    "p": "X"
+   },
+   {
+    "n": "Request routing: client-aware, proxy, coordinator (ZooKeeper)",
+    "p": "X"
+   },
+   {
+    "n": "Database federation",
+    "p": "X"
+   }
+  ]
+ },
+ {
+  "id": "c13",
+  "title": "13. NoSQL systems (know one example of each well)",
+  "items": [
+   {
+    "n": "Key-value: Redis, DynamoDB, Riak",
+    "p": "X"
+   },
+   {
+    "n": "Document: MongoDB, Couchbase",
+    "p": "X"
+   },
+   {
+    "n": "Wide-column: Cassandra, HBase, Bigtable (partition key, clustering key, tunable consistency)",
+    "p": "X"
+   },
+   {
+    "n": "Graph: Neo4j, Amazon Neptune",
+    "p": "X"
+   },
+   {
+    "n": "Time-series: InfluxDB, TimescaleDB, Prometheus TSDB",
+    "p": "X"
+   },
+   {
+    "n": "Search: Elasticsearch, OpenSearch, Solr",
+    "p": "X"
+   },
+   {
+    "n": "Columnar OLAP: ClickHouse, Druid, Pinot, BigQuery, Snowflake, Redshift",
+    "p": "X"
+   },
+   {
+    "n": "NewSQL: Spanner, CockroachDB, TiDB, YugabyteDB",
+    "p": "X"
+   },
+   {
+    "n": "Vector databases: Pinecone, Milvus, pgvector (embeddings, ANN search, HNSW)",
+    "p": "X"
+   }
+  ]
+ },
+ {
+  "id": "c14",
+  "title": "14. Data modelling",
+  "items": [
+   {
+    "n": "Entity-relationship design",
+    "p": "X"
+   },
+   {
+    "n": "One-to-one, one-to-many, many-to-many",
+    "p": "X"
+   },
+   {
+    "n": "Modelling for access patterns (NoSQL-first design)",
+    "p": "X"
+   },
+   {
+    "n": "Single-table design (DynamoDB)",
+    "p": "X"
+   },
+   {
+    "n": "Embedding vs referencing (MongoDB)",
+    "p": "X"
+   },
+   {
+    "n": "Star schema vs snowflake schema, fact and dimension tables",
+    "p": "X"
+   },
+   {
+    "n": "Slowly changing dimensions",
+    "p": "X"
+   },
+   {
+    "n": "Time-bucketing",
+    "p": "X"
+   },
+   {
+    "n": "Storing hierarchies: adjacency list, nested sets, materialized path, closure table",
+    "p": "X"
+   }
+  ]
+ },
+ {
+  "id": "c15",
+  "title": "15. Distributed systems theory",
+  "items": [
+   {
+    "n": "Fallacies of distributed computing",
+    "p": "X"
+   },
+   {
+    "n": "CAP theorem, and what it actually means in practice",
+    "p": "X"
+   },
+   {
+    "n": "PACELC",
+    "p": "X"
+   },
+   {
+    "n": "Consistency models: strong / linearizable, sequential, causal, eventual, read-your-writes, monotonic reads, session consistency, bounded staleness",
+    "p": "X"
+   },
+   {
+    "n": "Linearizability vs serializability",
+    "p": "X"
+   },
+   {
+    "n": "Failure models: crash, omission, Byzantine",
+    "p": "X"
+   },
+   {
+    "n": "Network partitions",
+    "p": "X"
+   },
+   {
+    "n": "Time: physical clocks, NTP, clock skew, logical (Lamport) clocks, vector clocks, hybrid logical clocks, TrueTime",
+    "p": "X"
+   },
+   {
+    "n": "Happens-before relationship",
+    "p": "X"
+   },
+   {
+    "n": "Idempotency and exactly-once semantics",
+    "p": "X"
+   },
+   {
+    "n": "Heartbeats, failure detection, phi accrual detector",
+    "p": "X"
+   },
+   {
+    "n": "Gossip protocols",
+    "p": "X"
+   },
+   {
+    "n": "Membership protocols (SWIM)",
+    "p": "X"
+   }
+  ]
+ },
+ {
+  "id": "c16",
+  "title": "16. Consensus and coordination",
+  "items": [
+   {
+    "n": "The consensus problem, FLP impossibility (awareness)",
+    "p": "X"
+   },
+   {
+    "n": "Paxos (high level)",
+    "p": "X"
+   },
+   {
+    "n": "Raft: leader election, log replication, terms, safety",
+    "p": "X"
+   },
+   {
+    "n": "ZAB (ZooKeeper)",
+    "p": "X"
+   },
+   {
+    "n": "Leader election patterns",
+    "p": "X"
+   },
+   {
+    "n": "Distributed locks: Redis (Redlock and its criticism), ZooKeeper, etcd",
+    "p": "X"
+   },
+   {
+    "n": "Fencing tokens",
+    "p": "X"
+   },
+   {
+    "n": "Leases",
+    "p": "X"
+   },
+   {
+    "n": "Coordination services: ZooKeeper, etcd, Consul",
+    "p": "X"
+   },
+   {
+    "n": "Byzantine fault tolerance, PBFT (awareness)",
+    "p": "X"
+   }
+  ]
+ },
+ {
+  "id": "c17",
+  "title": "17. Distributed transactions",
+  "items": [
+   {
+    "n": "Two-phase commit (2PC) and its blocking problem",
+    "p": "X"
+   },
+   {
+    "n": "Three-phase commit (3PC)",
+    "p": "X"
+   },
+   {
+    "n": "Saga pattern: choreography vs orchestration, compensating transactions",
+    "p": "X"
+   },
+   {
+    "n": "Transactional outbox pattern",
+    "p": "X"
+   },
+   {
+    "n": "Inbox pattern / deduplication",
+    "p": "X"
+   },
+   {
+    "n": "Change data capture (CDC): Debezium",
+    "p": "X"
+   },
+   {
+    "n": "TCC (Try-Confirm-Cancel)",
+    "p": "X"
+   },
+   {
+    "n": "Distributed idempotency",
+    "p": "X"
+   }
+  ]
+ },
+ {
+  "id": "c18",
+  "title": "18. Probabilistic data structures and algorithms",
+  "items": [
+   {
+    "n": "Bloom filter, counting Bloom filter, cuckoo filter",
+    "p": "X"
+   },
+   {
+    "n": "HyperLogLog (cardinality)",
+    "p": "X"
+   },
+   {
+    "n": "Count-min sketch (frequency)",
+    "p": "X"
+   },
+   {
+    "n": "Top-K / heavy hitters (Space-Saving, Misra-Gries)",
+    "p": "X"
+   },
+   {
+    "n": "Merkle trees",
+    "p": "X"
+   },
+   {
+    "n": "Skip list",
+    "p": "X"
+   },
+   {
+    "n": "Quadtree, geohash, S2 cells, H3",
+    "p": "X"
+   },
+   {
+    "n": "Trie (prefix tree)",
+    "p": "X"
+   },
+   {
+    "n": "Consistent hashing, rendezvous hashing",
+    "p": "X"
+   },
+   {
+    "n": "Reservoir sampling",
+    "p": "X"
+   },
+   {
+    "n": "Rate-limiting algorithms: token bucket, leaky bucket, fixed window, sliding window log, sliding window counter",
+    "p": "X"
+   }
+  ]
+ },
+ {
+  "id": "c19",
+  "title": "19. Messaging and event-driven systems",
+  "items": [
+   {
+    "n": "Message queue vs pub-sub vs event stream",
+    "p": "X"
+   },
+   {
+    "n": "Point-to-point vs fan-out",
+    "p": "X"
+   },
+   {
+    "n": "Push vs pull consumers",
+    "p": "X"
+   },
+   {
+    "n": "Delivery guarantees: at-most-once, at-least-once, exactly-once",
+    "p": "X"
+   },
+   {
+    "n": "Ordering guarantees: global vs per-partition",
+    "p": "X"
+   },
+   {
+    "n": "Consumer groups, rebalancing",
+    "p": "X"
+   },
+   {
+    "n": "Offsets, commit strategies",
+    "p": "X"
+   },
+   {
+    "n": "Acknowledgements, visibility timeout",
+    "p": "X"
+   },
+   {
+    "n": "Dead-letter queues, poison messages",
+    "p": "X"
+   },
+   {
+    "n": "Retries with backoff",
+    "p": "X"
+   },
+   {
+    "n": "Backpressure",
+    "p": "X"
+   },
+   {
+    "n": "Message deduplication",
+    "p": "X"
+   },
+   {
+    "n": "Kafka in depth: topics, partitions, brokers, replication factor, ISR, leader/follower, producer acks, idempotent producer, transactions, log compaction, retention, ZooKeeper vs KRaft",
+    "p": "X"
+   },
+   {
+    "n": "RabbitMQ: exchanges (direct, topic, fanout, headers), queues, bindings",
+    "p": "X"
+   },
+   {
+    "n": "AWS SQS / SNS, Google Pub/Sub",
+    "p": "X"
+   },
+   {
+    "n": "Event-driven architecture",
+    "p": "X"
+   },
+   {
+    "n": "Event sourcing",
+    "p": "X"
+   },
+   {
+    "n": "CQRS",
+    "p": "X"
+   },
+   {
+    "n": "Event schema registry",
+    "p": "X"
+   }
+  ]
+ },
+ {
+  "id": "c20",
+  "title": "20. Batch and stream processing",
+  "items": [
+   {
+    "n": "Batch vs stream vs micro-batch",
+    "p": "X"
+   },
+   {
+    "n": "MapReduce",
+    "p": "X"
+   },
+   {
+    "n": "Spark (RDDs, DataFrames, lazy evaluation)",
+    "p": "X"
+   },
+   {
+    "n": "Stream processing: Flink, Kafka Streams, Spark Streaming",
+    "p": "X"
+   },
+   {
+    "n": "Windowing: tumbling, sliding, session",
+    "p": "X"
+   },
+   {
+    "n": "Event time vs processing time, watermarks, late data",
+    "p": "X"
+   },
+   {
+    "n": "Stateful stream processing, checkpointing",
+    "p": "X"
+   },
+   {
+    "n": "Lambda architecture vs Kappa architecture",
+    "p": "X"
+   },
+   {
+    "n": "ETL vs ELT",
+    "p": "X"
+   },
+   {
+    "n": "Data pipelines and orchestration (Airflow)",
+    "p": "X"
+   },
+   {
+    "n": "Data lake, data warehouse, lakehouse (Delta Lake, Iceberg, Hudi)",
+    "p": "X"
+   },
+   {
+    "n": "File formats: Parquet, ORC, Avro, CSV, JSON",
+    "p": "X"
+   },
+   {
+    "n": "Pre-aggregation, rollups, materialized views for analytics",
+    "p": "X"
+   }
+  ]
+ },
+ {
+  "id": "c21",
+  "title": "21. Storage systems",
+  "items": [
+   {
+    "n": "Block vs file vs object storage",
+    "p": "X"
+   },
+   {
+    "n": "Object storage (S3): buckets, keys, multipart upload, pre-signed URLs, storage classes, lifecycle policies",
+    "p": "X"
+   },
+   {
+    "n": "Distributed file systems: GFS, HDFS",
+    "p": "X"
+   },
+   {
+    "n": "RAID levels (awareness)",
+    "p": "X"
+   },
+   {
+    "n": "Erasure coding vs replication",
+    "p": "X"
+   },
+   {
+    "n": "Data deduplication, chunking (fixed vs content-defined)",
+    "p": "X"
+   },
+   {
+    "n": "Hot / warm / cold storage tiers",
+    "p": "X"
+   },
+   {
+    "n": "Metadata service + blob store pattern",
+    "p": "X"
+   },
+   {
+    "n": "Backups: full, incremental, differential; snapshots",
+    "p": "X"
+   }
+  ]
+ },
+ {
+  "id": "c22",
+  "title": "22. Search systems",
+  "items": [
+   {
+    "n": "Inverted index construction",
+    "p": "X"
+   },
+   {
+    "n": "Tokenisation, stemming, lemmatisation, stop words",
+    "p": "X"
+   },
+   {
+    "n": "Ranking: TF-IDF, BM25",
+    "p": "X"
+   },
+   {
+    "n": "Elasticsearch: index, shard, replica, segment, near-real-time refresh",
+    "p": "X"
+   },
+   {
+    "n": "Fuzzy search, n-grams",
+    "p": "X"
+   },
+   {
+    "n": "Typeahead / autocomplete",
+    "p": "X"
+   },
+   {
+    "n": "Search relevance and personalisation (awareness)",
+    "p": "X"
+   },
+   {
+    "n": "Keeping search in sync with the primary DB (CDC, dual writes)",
+    "p": "X"
+   }
+  ]
+ },
+ {
+  "id": "c23",
+  "title": "23. Geospatial",
+  "items": [
+   {
+    "n": "Geohash",
+    "p": "X"
+   },
+   {
+    "n": "Quadtree",
+    "p": "X"
+   },
+   {
+    "n": "R-tree",
+    "p": "X"
+   },
+   {
+    "n": "Google S2, Uber H3",
+    "p": "X"
+   },
+   {
+    "n": "Proximity / radius search",
+    "p": "X"
+   },
+   {
+    "n": "Real-time location updates at scale",
+    "p": "X"
+   },
+   {
+    "n": "Map tiling",
+    "p": "X"
+   },
+   {
+    "n": "Routing algorithms: Dijkstra, A*, contraction hierarchies",
+    "p": "X"
+   }
+  ]
+ },
+ {
+  "id": "c24",
+  "title": "24. Real-time systems",
+  "items": [
+   {
+    "n": "WebSocket connection management at scale",
+    "p": "X"
+   },
+   {
+    "n": "Connection servers / gateways, sticky routing",
+    "p": "X"
+   },
+   {
+    "n": "Presence (online/offline)",
+    "p": "X"
+   },
+   {
+    "n": "Fan-out to many connections",
+    "p": "X"
+   },
+   {
+    "n": "Pub/sub backbone for real-time messaging",
+    "p": "X"
+   },
+   {
+    "n": "Live streaming protocols: RTMP, HLS, DASH, WebRTC",
+    "p": "X"
+   },
+   {
+    "n": "Collaborative editing: operational transformation (OT) vs CRDT",
+    "p": "X"
+   }
+  ]
+ },
+ {
+  "id": "c25",
+  "title": "25. Media handling",
+  "items": [
+   {
+    "n": "Upload flow: direct-to-S3, resumable / chunked upload",
+    "p": "X"
+   },
+   {
+    "n": "Video transcoding pipeline, DAG of tasks",
+    "p": "X"
+   },
+   {
+    "n": "Adaptive bitrate streaming (HLS / DASH)",
+    "p": "X"
+   },
+   {
+    "n": "Thumbnails, image resizing on the fly",
+    "p": "X"
+   },
+   {
+    "n": "Media CDN",
+    "p": "X"
+   }
+  ]
+ },
+ {
+  "id": "c26",
+  "title": "26. Architecture styles",
+  "items": [
+   {
+    "n": "Monolith, modular monolith",
+    "p": "X"
+   },
+   {
+    "n": "Service-oriented architecture (SOA)",
+    "p": "X"
+   },
+   {
+    "n": "Microservices: benefits, costs, when not to use them",
+    "p": "X"
+   },
+   {
+    "n": "Domain-driven design: bounded contexts, aggregates",
+    "p": "X"
+   },
+   {
+    "n": "Event-driven architecture",
+    "p": "X"
+   },
+   {
+    "n": "Serverless (FaaS): cold starts, limits",
+    "p": "X"
+   },
+   {
+    "n": "Layered / hexagonal (ports and adapters) / clean architecture",
+    "p": "X"
+   },
+   {
+    "n": "Peer-to-peer",
+    "p": "X"
+   },
+   {
+    "n": "Client-server, n-tier",
+    "p": "X"
+   },
+   {
+    "n": "Multi-tenant architecture: shared vs isolated (database per tenant, schema per tenant, shared schema)",
+    "p": "X"
+   },
+   {
+    "n": "Cell-based architecture",
+    "p": "X"
+   }
+  ]
+ },
+ {
+  "id": "c27",
+  "title": "27. Microservice patterns",
+  "items": [
+   {
+    "n": "Service discovery: client-side vs server-side, service registry",
+    "p": "X"
+   },
+   {
+    "n": "API gateway, backend-for-frontend (BFF)",
+    "p": "X"
+   },
+   {
+    "n": "Service mesh (Istio, Linkerd), sidecar pattern",
+    "p": "X"
+   },
+   {
+    "n": "Inter-service communication: sync vs async",
+    "p": "X"
+   },
+   {
+    "n": "Strangler fig pattern (migration)",
+    "p": "X"
+   },
+   {
+    "n": "Anti-corruption layer",
+    "p": "X"
+   },
+   {
+    "n": "Database per service, shared database anti-pattern",
+    "p": "X"
+   },
+   {
+    "n": "API composition, CQRS for queries across services",
+    "p": "X"
+   },
+   {
+    "n": "Distributed tracing",
+    "p": "X"
+   },
+   {
+    "n": "Configuration management, externalised config",
+    "p": "X"
+   },
+   {
+    "n": "Ambassador pattern",
+    "p": "X"
+   }
+  ]
+ },
+ {
+  "id": "c28",
+  "title": "28. Reliability and resilience",
+  "items": [
+   {
+    "n": "Timeouts",
+    "p": "X"
+   },
+   {
+    "n": "Retries with exponential backoff and jitter",
+    "p": "X"
+   },
+   {
+    "n": "Circuit breaker (closed, open, half-open)",
+    "p": "X"
+   },
+   {
+    "n": "Bulkhead pattern",
+    "p": "X"
+   },
+   {
+    "n": "Rate limiting and throttling (per user, per IP, global, distributed)",
+    "p": "X"
+   },
+   {
+    "n": "Load shedding",
+    "p": "X"
+   },
+   {
+    "n": "Graceful degradation, fallbacks",
+    "p": "X"
+   },
+   {
+    "n": "Backpressure",
+    "p": "X"
+   },
+   {
+    "n": "Idempotent operations",
+    "p": "X"
+   },
+   {
+    "n": "Health checks: liveness vs readiness",
+    "p": "X"
+   },
+   {
+    "n": "Redundancy and failover: active-active, active-passive",
+    "p": "X"
+   },
+   {
+    "n": "Multi-AZ, multi-region deployment",
+    "p": "X"
+   },
+   {
+    "n": "Disaster recovery: RPO, RTO; backup and restore, pilot light, warm standby, multi-site",
+    "p": "X"
+   },
+   {
+    "n": "Chaos engineering",
+    "p": "X"
+   },
+   {
+    "n": "Retry storms, cascading failures, metastable failures",
+    "p": "X"
+   }
+  ]
+ },
+ {
+  "id": "c29",
+  "title": "29. Scalability patterns",
+  "items": [
+   {
+    "n": "Horizontal scaling of stateless services",
+    "p": "X"
+   },
+   {
+    "n": "Autoscaling: reactive vs predictive, scaling metrics",
+    "p": "X"
+   },
+   {
+    "n": "Read replicas",
+    "p": "X"
+   },
+   {
+    "n": "Caching at every layer",
+    "p": "X"
+   },
+   {
+    "n": "Async processing with queues",
+    "p": "X"
+   },
+   {
+    "n": "Sharding",
+    "p": "X"
+   },
+   {
+    "n": "CDN offloading",
+    "p": "X"
+   },
+   {
+    "n": "Precomputation (for example, fan-out on write)",
+    "p": "X"
+   },
+   {
+    "n": "Fan-out on write vs fan-out on read (hybrid)",
+    "p": "X"
+   },
+   {
+    "n": "Batching and buffering writes",
+    "p": "X"
+   },
+   {
+    "n": "Denormalised read models",
+    "p": "X"
+   },
+   {
+    "n": "Connection pooling, keep-alive",
+    "p": "X"
+   }
+  ]
+ },
+ {
+  "id": "c30",
+  "title": "30. Observability",
+  "items": [
+   {
+    "n": "Logging: structured logs, log levels, centralised logging (ELK, Loki)",
+    "p": "X"
+   },
+   {
+    "n": "Metrics: counters, gauges, histograms, percentiles (p50, p95, p99), RED and USE methods",
+    "p": "X"
+   },
+   {
+    "n": "Distributed tracing: spans, trace IDs, OpenTelemetry, Jaeger, Zipkin",
+    "p": "X"
+   },
+   {
+    "n": "Monitoring and alerting, on-call, runbooks",
+    "p": "X"
+   },
+   {
+    "n": "Dashboards",
+    "p": "X"
+   },
+   {
+    "n": "Golden signals: latency, traffic, errors, saturation",
+    "p": "X"
+   },
+   {
+    "n": "Anomaly detection",
+    "p": "X"
+   }
+  ]
+ },
+ {
+  "id": "c31",
+  "title": "31. Deployment and infrastructure",
+  "items": [
+   {
+    "n": "Containers (Docker) and orchestration (Kubernetes): pods, deployments, services, ingress, HPA",
+    "p": "X"
+   },
+   {
+    "n": "Infrastructure as code (Terraform)",
+    "p": "X"
+   },
+   {
+    "n": "CI/CD pipelines",
+    "p": "X"
+   },
+   {
+    "n": "Deployment strategies: rolling, blue-green, canary, A/B testing, shadow traffic",
+    "p": "X"
+   },
+   {
+    "n": "Feature flags",
+    "p": "X"
+   },
+   {
+    "n": "Database migrations without downtime (expand-contract)",
+    "p": "X"
+   },
+   {
+    "n": "Configuration and secrets management",
+    "p": "X"
+   },
+   {
+    "n": "Cloud basics: regions, availability zones, VPC, managed services",
+    "p": "X"
+   }
+  ]
+ },
+ {
+  "id": "c32",
+  "title": "32. Security",
+  "items": [
+   {
+    "n": "Authentication: sessions, tokens, JWT (structure, signing, expiry, refresh tokens)",
+    "p": "X"
+   },
+   {
+    "n": "OAuth 2.0 flows, OpenID Connect, SSO, SAML (awareness)",
+    "p": "X"
+   },
+   {
+    "n": "API keys, HMAC request signing",
+    "p": "X"
+   },
+   {
+    "n": "Authorisation: RBAC, ABAC, ACLs",
+    "p": "X"
+   },
+   {
+    "n": "Encryption in transit (TLS) and at rest (KMS, envelope encryption)",
+    "p": "X"
+   },
+   {
+    "n": "Hashing passwords: bcrypt, scrypt, Argon2, salting",
+    "p": "X"
+   },
+   {
+    "n": "Common attacks: SQL injection, XSS, CSRF, SSRF, replay attacks, DDoS",
+    "p": "X"
+   },
+   {
+    "n": "WAF, DDoS protection",
+    "p": "X"
+   },
+   {
+    "n": "Zero-trust networking, mTLS",
+    "p": "X"
+   },
+   {
+    "n": "Secrets management (Vault)",
+    "p": "X"
+   },
+   {
+    "n": "PII handling, data privacy, compliance (GDPR, PCI-DSS awareness)",
+    "p": "X"
+   },
+   {
+    "n": "Audit logging",
+    "p": "X"
+   }
+  ]
+ },
+ {
+  "id": "c33",
+  "title": "33. Concurrency at system level",
+  "items": [
+   {
+    "n": "Race conditions across services",
+    "p": "X"
+   },
+   {
+    "n": "Distributed locking vs optimistic concurrency",
+    "p": "X"
+   },
+   {
+    "n": "Double-booking and overselling prevention",
+    "p": "X"
+   },
+   {
+    "n": "Inventory reservation with TTL",
+    "p": "X"
+   },
+   {
+    "n": "Idempotent consumers",
+    "p": "X"
+   },
+   {
+    "n": "Ordering guarantees in distributed systems",
+    "p": "X"
+   }
+  ]
+ },
+ {
+  "id": "c34",
+  "title": "34. Interview framework and soft skills",
+  "items": [
+   {
+    "n": "Clarifying requirements and scope",
+    "p": "X"
+   },
+   {
+    "n": "Defining the API first",
+    "p": "X"
+   },
+   {
+    "n": "Data model and schema",
+    "p": "X"
+   },
+   {
+    "n": "High-level diagram",
+    "p": "X"
+   },
+   {
+    "n": "Deep dive into one or two components",
+    "p": "X"
+   },
+   {
+    "n": "Identifying bottlenecks and single points of failure",
+    "p": "X"
+   },
+   {
+    "n": "Discussing trade-offs explicitly",
+    "p": "X"
+   },
+   {
+    "n": "Scaling the design step by step (1 user → 1M → 100M)",
+    "p": "X"
+   },
+   {
+    "n": "Time management in a 45–60 minute round",
+    "p": "X"
+   }
+  ]
+ },
+ {
+  "id": "q35",
+  "title": "Questions: Core building blocks",
+  "items": [
+   {
+    "n": "URL Shortener (TinyURL / bit.ly)",
+    "p": "P0",
+    "h": "Tests: ID generation, base62, read-heavy caching, redirects (301 vs 302), analytics. Also covers: Pastebin."
+   },
+   {
+    "n": "Distributed Rate Limiter",
+    "p": "P0",
+    "h": "Tests: Token bucket, sliding window, Redis + Lua, distributed counters. Also covers: API throttling."
+   },
+   {
+    "n": "Distributed Cache (Redis / Memcached)",
+    "p": "P0",
+    "h": "Tests: Consistent hashing, eviction, replication, hot keys. Also covers: CDN edge cache."
+   },
+   {
+    "n": "Distributed Key-Value Store (DynamoDB / Cassandra)",
+    "p": "P0",
+    "h": "Tests: Partitioning, quorum, vector clocks, gossip, Merkle trees, hinted handoff. Also covers: Riak."
+   },
+   {
+    "n": "Unique ID Generator (Snowflake)",
+    "p": "P1",
+    "h": "Tests: Clock skew, coordination-free IDs, ordering. Also covers: Ticket server."
+   },
+   {
+    "n": "Distributed Counter (likes / views)",
+    "p": "P1",
+    "h": "Tests: Sharded counters, eventual consistency, batching writes. Also covers: YouTube view count."
+   },
+   {
+    "n": "Distributed Lock Service",
+    "p": "P2",
+    "h": "Tests: ZooKeeper / etcd, leases, fencing tokens. Also covers: Chubby."
+   },
+   {
+    "n": "Configuration / Feature Flag Service",
+    "p": "P2",
+    "h": "Tests: Push vs pull config, consistency, caching. Also covers: LaunchDarkly."
+   }
+  ]
+ },
+ {
+  "id": "q36",
+  "title": "Questions: Social and communication",
+  "items": [
+   {
+    "n": "Twitter / News Feed",
+    "p": "P0",
+    "h": "Tests: Fan-out on write vs read, celebrity problem, timeline cache. Also covers: Facebook feed, LinkedIn feed."
+   },
+   {
+    "n": "Instagram (photo sharing)",
+    "p": "P0",
+    "h": "Tests: Blob storage, CDN, feed generation, image processing. Also covers: Pinterest, Flickr."
+   },
+   {
+    "n": "Chat System (WhatsApp / Messenger)",
+    "p": "P0",
+    "h": "Tests: WebSockets, presence, message ordering, delivery receipts, group chat, offline sync. Also covers: Slack, Discord."
+   },
+   {
+    "n": "Notification System",
+    "p": "P0",
+    "h": "Tests: Multi-channel (push / SMS / email), queues, retries, preferences, templates. Also covers: Alert system."
+   },
+   {
+    "n": "Search Autocomplete (Typeahead)",
+    "p": "P0",
+    "h": "Tests: Trie, top-K suggestions, prefix caching, offline aggregation. Also covers: Google suggestions."
+   },
+   {
+    "n": "Email Service (Gmail)",
+    "p": "P2",
+    "h": "Tests: SMTP, storage, search, spam filtering. Also covers: Outlook."
+   },
+   {
+    "n": "Reddit / Quora / Stack Overflow",
+    "p": "P2",
+    "h": "Tests: Voting, ranking algorithms, nested comments. Also covers: Hacker News."
+   },
+   {
+    "n": "Social Graph (LinkedIn connections)",
+    "p": "P2",
+    "h": "Tests: Graph storage, degrees of separation, friend suggestions. Also covers: Facebook friends."
+   },
+   {
+    "n": "Dating App (Tinder)",
+    "p": "P2",
+    "h": "Tests: Geo-matching, swipe storage, recommendation queue. Also covers: Bumble."
+   }
+  ]
+ },
+ {
+  "id": "q37",
+  "title": "Questions: Media and content",
+  "items": [
+   {
+    "n": "YouTube / Netflix",
+    "p": "P0",
+    "h": "Tests: Upload pipeline, transcoding, adaptive bitrate streaming, CDN. Also covers: Hotstar, Prime Video."
+   },
+   {
+    "n": "Google Drive / Dropbox",
+    "p": "P0",
+    "h": "Tests: Chunking, dedup, sync, conflict resolution, metadata DB. Also covers: OneDrive, iCloud."
+   },
+   {
+    "n": "Google Docs (collaborative editing)",
+    "p": "P1",
+    "h": "Tests: OT vs CRDT, real-time sync, versioning. Also covers: Notion, Figma multiplayer."
+   },
+   {
+    "n": "Live Streaming / Live Comments",
+    "p": "P1",
+    "h": "Tests: Low-latency fan-out, RTMP / HLS, comment broadcast. Also covers: Twitch, YouTube Live."
+   },
+   {
+    "n": "Spotify (music streaming)",
+    "p": "P2",
+    "h": "Tests: Audio streaming, playlists, offline downloads. Also covers: Podcasts."
+   },
+   {
+    "n": "Video Conferencing (Zoom)",
+    "p": "P2",
+    "h": "Tests: WebRTC, SFU vs MCU, signalling. Also covers: Google Meet."
+   },
+   {
+    "n": "Image / Media Processing Service",
+    "p": "P2",
+    "h": "Tests: Async pipelines, on-the-fly resizing, caching. Also covers: Thumbnail service."
+   }
+  ]
+ },
+ {
+  "id": "q38",
+  "title": "Questions: Location-based",
+  "items": [
+   {
+    "n": "Uber / Ola",
+    "p": "P0",
+    "h": "Tests: Geohash / quadtree, live location updates, matching, surge, trip state. Also covers: Rapido, Lyft."
+   },
+   {
+    "n": "Food Delivery (Swiggy / Zomato)",
+    "p": "P0",
+    "h": "Tests: Order lifecycle, delivery-partner assignment, ETA, restaurant search. Also covers: Zepto, Blinkit."
+   },
+   {
+    "n": "Proximity Service (Yelp / nearby places)",
+    "p": "P1",
+    "h": "Tests: Geospatial index, radius search, read-heavy caching. Also covers: Google Places."
+   },
+   {
+    "n": "Nearby Friends",
+    "p": "P2",
+    "h": "Tests: Real-time location, pub/sub per user. Also covers: Snap Map."
+   },
+   {
+    "n": "Google Maps",
+    "p": "P2",
+    "h": "Tests: Graph routing, map tiles, traffic-aware ETA. Also covers: Route planner."
+   }
+  ]
+ },
+ {
+  "id": "q39",
+  "title": "Questions: E-commerce and booking",
+  "items": [
+   {
+    "n": "E-commerce Platform (Amazon / Flipkart)",
+    "p": "P0",
+    "h": "Tests: Catalog, search, cart, inventory, order service, microservices. Also covers: Myntra, Meesho."
+   },
+   {
+    "n": "Ticket Booking (BookMyShow / Ticketmaster)",
+    "p": "P0",
+    "h": "Tests: Seat locking, distributed locks, concurrency, high-demand drops. Also covers: IRCTC, flight booking."
+   },
+   {
+    "n": "Flash Sale (Big Billion Day)",
+    "p": "P1",
+    "h": "Tests: Inventory contention, queueing users, preventing overselling. Also covers: Limited drops."
+   },
+   {
+    "n": "Hotel Booking (Airbnb / OYO)",
+    "p": "P1",
+    "h": "Tests: Availability search, double-booking prevention. Also covers: MakeMyTrip."
+   },
+   {
+    "n": "Online Auction (eBay)",
+    "p": "P2",
+    "h": "Tests: Real-time bidding, consistency, auction close. Also covers: Bidding systems."
+   },
+   {
+    "n": "Price Tracker / Price Alerts",
+    "p": "P2",
+    "h": "Tests: Crawling, scheduling, notifications. Also covers: Keepa."
+   },
+   {
+    "n": "Recommendation System",
+    "p": "P2",
+    "h": "Tests: Offline + online pipelines, feature store, candidate ranking. Also covers: \"Customers also bought\"."
+   }
+  ]
+ },
+ {
+  "id": "q40",
+  "title": "Questions: Fintech",
+  "items": [
+   {
+    "n": "Payment System (Razorpay / Stripe)",
+    "p": "P0",
+    "h": "Tests: Idempotency, ledger, PSP integration, reconciliation, retries. Also covers: UPI flow, refunds."
+   },
+   {
+    "n": "Digital Wallet (Paytm / PhonePe)",
+    "p": "P1",
+    "h": "Tests: Double-entry ledger, Saga, balance consistency. Also covers: Bank transfers."
+   },
+   {
+    "n": "Stock Exchange / Trading Platform",
+    "p": "P1",
+    "h": "Tests: Order matching engine, low latency, sequencing, market data fan-out. Also covers: Zerodha, Robinhood, crypto exchange."
+   },
+   {
+    "n": "Splitwise at scale",
+    "p": "P2",
+    "h": "Tests: Ledger, balance simplification, eventual consistency. Also covers: Group payments."
+   }
+  ]
+ },
+ {
+  "id": "q41",
+  "title": "Questions: Developer platforms",
+  "items": [
+   {
+    "n": "Online Judge (LeetCode / Codeforces)",
+    "p": "P0",
+    "h": "Tests: Sandboxed code execution, submission queue, autoscaling workers, contests and leaderboard. Also covers: HackerRank, online code runner."
+   },
+   {
+    "n": "Code Deployment / CI-CD System",
+    "p": "P2",
+    "h": "Tests: Build pipelines, artifact storage, rollout strategies. Also covers: Jenkins, GitHub Actions."
+   },
+   {
+    "n": "GitHub (code hosting)",
+    "p": "P2",
+    "h": "Tests: Git storage, PRs, webhooks. Also covers: GitLab."
+   }
+  ]
+ },
+ {
+  "id": "q42",
+  "title": "Questions: Infrastructure and data platforms",
+  "items": [
+   {
+    "n": "Distributed Message Queue (Kafka)",
+    "p": "P0",
+    "h": "Tests: Partitions, replication, ISR, offsets, ordering, retention. Also covers: RabbitMQ, SQS."
+   },
+   {
+    "n": "Distributed Job Scheduler",
+    "p": "P0",
+    "h": "Tests: Cron at scale, leader election, exactly-once execution, retries. Also covers: Airflow, delayed jobs."
+   },
+   {
+    "n": "Metrics / Monitoring System",
+    "p": "P0",
+    "h": "Tests: Time-series DB, ingestion, downsampling, alerting. Also covers: Datadog, Prometheus."
+   },
+   {
+    "n": "Ad Click Aggregation / Real-time Analytics",
+    "p": "P0",
+    "h": "Tests: Stream processing, windowing, dedup, OLAP storage, reconciliation. Also covers: ClickHouse dashboards."
+   },
+   {
+    "n": "Web Crawler",
+    "p": "P0",
+    "h": "Tests: URL frontier, politeness, Bloom-filter dedup, distributed workers. Also covers: Search indexer."
+   },
+   {
+    "n": "Top-K / Trending (Heavy Hitters)",
+    "p": "P1",
+    "h": "Tests: Count-min sketch, sliding windows, streaming aggregation. Also covers: Trending hashtags."
+   },
+   {
+    "n": "Distributed Logging System",
+    "p": "P1",
+    "h": "Tests: Log ingestion, indexing, retention tiers. Also covers: ELK, Splunk."
+   },
+   {
+    "n": "Search Engine",
+    "p": "P1",
+    "h": "Tests: Inverted index, sharded index, ranking. Also covers: Google search, product search."
+   },
+   {
+    "n": "Object Storage (S3)",
+    "p": "P1",
+    "h": "Tests: Metadata service, data nodes, erasure coding, durability. Also covers: GFS, HDFS."
+   },
+   {
+    "n": "API Gateway",
+    "p": "P2",
+    "h": "Tests: Routing, auth, rate limiting, observability. Also covers: Kong, Envoy edge."
+   },
+   {
+    "n": "Distributed Tracing System",
+    "p": "P2",
+    "h": "Tests: Span collection, sampling, storage. Also covers: Jaeger, Zipkin."
+   },
+   {
+    "n": "Web Analytics (Google Analytics)",
+    "p": "P2",
+    "h": "Tests: Event ingestion, sessionisation, aggregation. Also covers: Mixpanel."
+   },
+   {
+    "n": "Data Pipeline / ETL Platform",
+    "p": "P2",
+    "h": "Tests: Batch vs stream, orchestration, schema evolution. Also covers: Data lake ingestion."
+   }
+  ]
+ },
+ {
+  "id": "q43",
+  "title": "Questions: Gaming and misc",
+  "items": [
+   {
+    "n": "Real-time Leaderboard",
+    "p": "P1",
+    "h": "Tests: Redis sorted sets, sharded ranking. Also covers: Gaming ranks."
+   },
+   {
+    "n": "Fantasy Sports (Dream11)",
+    "p": "P2",
+    "h": "Tests: Massive spikes at match start, live scoring, leaderboard. Also covers: MPL."
+   },
+   {
+    "n": "Multiplayer Game Matchmaking",
+    "p": "P2",
+    "h": "Tests: Skill-based matching, lobbies, low-latency state. Also covers: PUBG, Valorant."
+   },
+   {
+    "n": "Online Chess (chess.com)",
+    "p": "P2",
+    "h": "Tests: Real-time moves, game state, ratings. Also covers: Online board games."
+   }
+  ]
+ }
+];
+
+const TIERS = [
+  {name:"Newbie", at:0, c:"--t0"},
+  {name:"Pupil", at:15, c:"--t1"},
+  {name:"Specialist", at:30, c:"--t2"},
+  {name:"Expert", at:50, c:"--t3"},
+  {name:"Candidate Master", at:70, c:"--t4"},
+  {name:"Master", at:85, c:"--t5"},
+  {name:"Grandmaster", at:100, c:"--t6"}
+];
+
+const KEY = "hld-tracker-v1";
+const slug = s => s.replace(/\+/g," plus ").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+SECTIONS.forEach(s => s.items = s.items.map(x => ({name: x.n, pri: x.p, hint: x.h, id: s.id + ":" + slug(x.n)})));
+const TOTAL = SECTIONS.reduce((n,s)=>n+s.items.length,0);
+
+let state = {done:{}, flag:{}, collapsed:{}};
+function load(){
+  try{
+    const raw = localStorage.getItem(KEY);
+    if(raw){ const p = JSON.parse(raw); state = {done:p.done||{}, flag:p.flag||{}, collapsed:p.collapsed||{}}; }
+  }catch(e){ /* storage unavailable; start fresh */ }
+}
+function save(){
+  try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){ /* ignore */ }
+}
+
+const $ = id => document.getElementById(id);
+const secEls = {}, itemEls = {}, tocEls = {};
+
+function render(){
+  const root = $("sections"), toc = $("toc");
+  root.innerHTML = ""; toc.innerHTML = "";
+  let addedGapHeading = false;
+  const h = document.createElement("h3"); h.textContent = "Sections"; toc.appendChild(h);
+
+  SECTIONS.forEach(s => {
+    if(s.gap && !addedGapHeading){
+      const g = document.createElement("h3"); g.textContent = "Gaps"; toc.appendChild(g); addedGapHeading = true;
+    }
+    const a = document.createElement("a");
+    a.href = "#sec-" + s.id;
+    const t = document.createElement("span"); t.textContent = s.title;
+    const n = document.createElement("span"); n.className = "n";
+    a.append(t, n); toc.appendChild(a); tocEls[s.id] = {a, n};
+
+    const sec = document.createElement("section");
+    sec.id = "sec-" + s.id;
+    if(s.gap) sec.classList.add("gap");
+    if(state.collapsed[s.id]) sec.classList.add("collapsed");
+
+    const head = document.createElement("div"); head.className = "sec-head";
+    const tog = document.createElement("button"); tog.className = "toggle";
+    tog.setAttribute("aria-expanded", String(!state.collapsed[s.id]));
+    const chev = document.createElement("span"); chev.className = "chev";
+    const h2 = document.createElement("h2"); h2.textContent = s.title;
+    tog.append(chev, h2);
+    tog.addEventListener("click", () => {
+      state.collapsed[s.id] = !state.collapsed[s.id];
+      sec.classList.toggle("collapsed", !!state.collapsed[s.id]);
+      tog.setAttribute("aria-expanded", String(!state.collapsed[s.id]));
+      save();
+    });
+    const pill = document.createElement("span"); pill.className = "pill " + s.pri; pill.textContent = ({P0:"Easy",P1:"Medium",P2:"Hard"})[s.pri] || s.pri;
+    const count = document.createElement("span"); count.className = "count";
+    head.append(tog, count);
+
+    const bar = document.createElement("div"); bar.className = "sec-bar";
+    const fill = document.createElement("i"); bar.appendChild(fill);
+    sec.append(head, bar);
+
+    if(s.note){ const p = document.createElement("p"); p.className = "note"; p.textContent = s.note; sec.appendChild(p); }
+
+    const ul = document.createElement("ul");
+    s.items.forEach(it => {
+      const li = document.createElement("li");
+      const label = document.createElement("label");
+      const cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = !!state.done[it.id];
+      const name = document.createElement("span"); name.className = "name"; name.textContent = it.name;
+      if(it.hint){ const hh = document.createElement("small"); hh.className = "hint"; hh.textContent = it.hint; name.appendChild(hh); }
+      const ip = document.createElement("span"); ip.className = "pill " + it.pri; ip.textContent = ({P0:"Tier 1",P1:"Tier 2",P2:"Tier 3",X:""})[it.pri];
+      label.append(cb, name, ip);
+      const fl = document.createElement("button"); fl.className = "flag"; fl.type = "button";
+      fl.setAttribute("aria-label", "Flag “" + it.name + "” for revision");
+      li.append(label, fl);
+      li.classList.toggle("done", cb.checked);
+      setFlag(fl, !!state.flag[it.id]);
+
+      cb.addEventListener("change", () => {
+        if(cb.checked) state.done[it.id] = true; else delete state.done[it.id];
+        li.classList.toggle("done", cb.checked);
+        save(); update(); applyFilters();
+      });
+      fl.addEventListener("click", () => {
+        const on = !state.flag[it.id];
+        if(on) state.flag[it.id] = true; else delete state.flag[it.id];
+        setFlag(fl, on); save(); update(); applyFilters();
+      });
+      ul.appendChild(li);
+      itemEls[it.id] = {li, cb, name: (it.name + " " + (it.hint || "")).toLowerCase(), sec: s};
+    });
+    sec.appendChild(ul);
+    root.appendChild(sec);
+    secEls[s.id] = {sec, count, fill};
+  });
+
+  // tier ticks and labels
+  const track = $("track"), tiers = $("tiers");
+  track.querySelectorAll(".tick").forEach(t => t.remove());
+  tiers.innerHTML = "";
+  TIERS.slice(1, -1).forEach(t => {
+    const tick = document.createElement("div"); tick.className = "tick"; tick.style.left = t.at + "%"; track.appendChild(tick);
+    const lab = document.createElement("span"); lab.style.left = t.at + "%"; lab.textContent = t.name; tiers.appendChild(lab);
+  });
+}
+
+function setFlag(btn, on){
+  btn.textContent = on ? "★" : "☆";
+  btn.setAttribute("aria-pressed", String(on));
+  btn.title = on ? "Flagged for revision" : "Flag for revision";
+}
+
+function update(){
+  let done = 0; const byPri = {P0:[0,0], P1:[0,0], P2:[0,0], X:[0,0]};
+  SECTIONS.forEach(s => {
+    let d = 0;
+    s.items.forEach(it => { const k = state.done[it.id] ? 1 : 0; d += k; byPri[it.pri][0] += k; byPri[it.pri][1]++; });
+    done += d;
+    
+    const e = secEls[s.id];
+    e.count.textContent = d + " / " + s.items.length;
+    e.fill.style.width = (100 * d / s.items.length) + "%";
+    tocEls[s.id].n.textContent = d + "/" + s.items.length;
+    tocEls[s.id].a.classList.toggle("complete", d === s.items.length);
+  });
+  const pct = TOTAL ? Math.floor(100 * done / TOTAL) : 0;
+  let tier = TIERS[0], next = null;
+  for(let i = 0; i < TIERS.length; i++){
+    const reached = TIERS[i].at === 100 ? done === TOTAL : pct >= TIERS[i].at;
+    if(reached){ tier = TIERS[i]; next = TIERS[i+1] || null; }
+  }
+  document.documentElement.style.setProperty("--tier", "var(" + tier.c + ")");
+  $("rank").textContent = tier.name;
+  $("fill").style.width = (100 * done / TOTAL) + "%";
+  let sub = "<strong>" + done + "</strong> of " + TOTAL + " items done (" + pct + "%).";
+  if(next){
+    const need = next.at === 100 ? TOTAL - done : Math.max(1, Math.ceil(next.at * TOTAL / 100) - done);
+    sub += " " + need + " more to reach " + next.name + ".";
+  } else {
+    sub += " Everything is ticked.";
+  }
+  $("rankSub").innerHTML = sub;
+
+  const flagged = Object.keys(state.flag).length;
+  const stats = $("stats"); stats.innerHTML = "";
+  [["Concepts", byPri.X], ["Tier 1", byPri.P0], ["Tier 2", byPri.P1], ["Tier 3", byPri.P2]].forEach(([k, v]) => {
+    const d = document.createElement("div"); d.className = "stat";
+    const b = document.createElement("b"); b.textContent = v[0] + "/" + v[1];
+    const sp = document.createElement("span"); sp.textContent = k + " done";
+    d.append(b, sp); stats.appendChild(d);
+  });
+  const f = document.createElement("div"); f.className = "stat";
+  const fb = document.createElement("b"); fb.textContent = flagged;
+  const fs = document.createElement("span"); fs.textContent = "Flagged";
+  f.append(fb, fs); stats.appendChild(f);
+}
+
+function applyFilters(){
+  const q = $("q").value.trim().toLowerCase();
+  const show = $("show").value, pri = $("pri").value;
+  let anyVisible = false;
+  SECTIONS.forEach(s => {
+    
+    let vis = 0;
+    s.items.forEach(it => {
+      const e = itemEls[it.id];
+      const d = !!state.done[it.id], fl = !!state.flag[it.id];
+      const ok = (pri === "all" || it.pri === pri) && (!q || e.name.includes(q)) &&
+        (show === "all" || (show === "remaining" && !d) || (show === "done" && d) || (show === "flagged" && fl));
+      e.li.hidden = !ok; if(ok) vis++;
+    });
+    const se = secEls[s.id].sec;
+    se.hidden = vis === 0;
+    se.classList.toggle("force-open", !!q || show !== "all");
+    tocEls[s.id].a.hidden = vis === 0;
+    if(vis) anyVisible = true;
+  });
+  $("empty").hidden = anyVisible;
+}
+
+function setAllCollapsed(v){
+  SECTIONS.forEach(s => {
+    if(v) state.collapsed[s.id] = true; else delete state.collapsed[s.id];
+    const se = secEls[s.id].sec;
+    se.classList.toggle("collapsed", v);
+    se.querySelector(".toggle").setAttribute("aria-expanded", String(!v));
+  });
+  save();
+}
+
+$("q").addEventListener("input", applyFilters);
+$("show").addEventListener("change", applyFilters);
+$("pri").addEventListener("change", applyFilters);
+$("expandAll").addEventListener("click", () => setAllCollapsed(false));
+$("collapseAll").addEventListener("click", () => setAllCollapsed(true));
+
+$("exportBtn").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify({version:1, exported:new Date().toISOString(), ...state}, null, 2)], {type:"application/json"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "dsa-progress-" + new Date().toISOString().slice(0,10) + ".json";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
+$("importBtn").addEventListener("click", () => $("importFile").click());
+$("importFile").addEventListener("change", e => {
+  const file = e.target.files[0]; if(!file) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try{
+      const p = JSON.parse(r.result);
+      if(typeof p !== "object" || !p.done) throw new Error("bad file");
+      if(!confirm("Replace your current progress with the imported file?")) return;
+      state = {done:p.done||{}, flag:p.flag||{}, collapsed:p.collapsed||{}};
+      save(); render(); update(); applyFilters();
+    }catch(err){
+      alert("That file isn’t a progress export from this tracker. Choose a .json file made with Export progress.");
+    }
+    e.target.value = "";
+  };
+  r.readAsText(file);
+});
+$("resetBtn").addEventListener("click", () => {
+  if(!confirm("Clear all ticks and flags? Export first if you want a backup.")) return;
+  state = {done:{}, flag:{}, collapsed:{}};
+  save(); render(); update(); applyFilters();
+});
+
+load(); render(); update(); applyFilters();
+</script>
+</body>
+</html>
