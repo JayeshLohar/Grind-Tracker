@@ -1,6 +1,6 @@
 # DSA Prep Trackers
 
-Four offline checklists for coding-interview, low-level design, Java backend and competitive programming preparation. Each is a single HTML file: no install, no server, no dependencies. Open it in a browser, tick items as you master them, and track your progress over time.
+Five offline checklists for coding-interview, low-level design, high-level system design, Java backend and competitive programming preparation. Each is a single HTML file: no install, no server, no dependencies. Open it in a browser, tick items as you master them, and track your progress over time.
 
 | File | What it tracks | Items |
 |---|---|---|
@@ -8,6 +8,7 @@ Four offline checklists for coding-interview, low-level design, Java backend and
 | `design-tracker.html` | Data-structure and low-level design questions, tagged Easy / Medium / Hard | 168 |
 | `java-tracker.html` | Java backend interview questions for SDE-II, tagged P1 / P2 / P3 / Drill | 294 |
 | `lld-tracker.html` | Low-level design: principles, design patterns and LLD problems | 84 |
+| `hld-tracker.html` | High-level system design: 34 concept sections and 60 design questions, tagged Tier 1 / 2 / 3 | 433 |
 
 ---
 
@@ -75,6 +76,15 @@ Follows a principles → patterns → problems learning path:
 - **Patterns (29):** creational, structural and behavioral GoF patterns, plus DI, Repository, Null Object, Object Pool, Producer-Consumer and Specification
 - **Problems (46):** games (Tic-Tac-Toe, Chess, Parking Lot), state machines (Vending Machine, ATM, Elevator), backend infra (LRU Cache, Rate Limiter, Pub-Sub), business domains (Splitwise, BookMyShow, Uber, Payment Gateway), social apps, security and concurrency
 
+### HLD tracker
+
+Concepts first, then practice questions:
+
+- **Concepts (373 items, 34 sections):** fundamentals and estimation, networking, APIs, load balancing and CDN, caching, databases, indexing, storage engines, transactions, replication, sharding, NoSQL, distributed systems theory, consensus, messaging, stream processing, search, geospatial, real-time systems, architecture and microservice patterns, reliability, scalability, observability, deployment, security, and the interview framework
+- **Design questions (60, in 9 groups):** each shows the concepts it tests and similar systems it covers, e.g. URL Shortener, Rate Limiter, Twitter feed, WhatsApp, YouTube, Uber, BookMyShow, Payment System, Online Judge, Kafka, Job Scheduler, Ad Click Aggregation
+
+**Tiers:** Tier 1 = asked very often (22), Tier 2 = asked regularly (14), Tier 3 = good to know (24).
+
 ---
 
 ## Getting started
@@ -100,6 +110,7 @@ Open any of the tracker HTML files in Chrome, Firefox, Edge or Safari.
    - For a DSA topic, you can explain it, recognize when to use it, implement it without help, and state its complexity.
    - For a design question, you can define the API, choose the data structures, justify each operation's complexity, and code it cleanly.
    - For a Java question, you can give a one-line definition, explain how it works internally, write a short code example, and relate it to your own work.
+   - For an HLD question, you can cover requirements, estimates, API, data model, a high-level diagram, a deep dive and the trade-offs.
    - For an LLD problem, you can list the requirements, design the models, services and strategies, and code a working version.
 2. **Flag with ☆** anything that needs another pass.
 3. **Filter by Remaining + the top priority** (P0, Easy or P1) to decide what to study next.
