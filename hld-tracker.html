@@ -110,6 +110,7 @@ li.done .name{color:var(--muted); text-decoration:line-through; text-decoration-
 .flag:hover{color:var(--star)}
 .flag[aria-pressed="true"]{color:var(--star)}
 [hidden]{display:none !important}
+.path{display:block; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11.5px; color:var(--muted); margin-top:2px; word-break:break-all}
 .empty{text-align:center; color:var(--muted); padding:48px 16px}
 .legend{color:var(--muted); font-size:13.5px; margin:0 0 14px}
 @media (prefers-reduced-motion: reduce){ *{transition:none !important} }
@@ -161,7 +162,7 @@ li.done .name{color:var(--muted); text-decoration:line-through; text-decoration-
 <div class="layout wrap">
   <nav class="toc" id="toc" aria-label="Sections"></nav>
   <main>
-    <p class="legend">Work through the concepts first, then the design questions. Tier 1 = asked very often, Tier 2 = asked regularly, Tier 3 = good to know. Tick a question once you can run the full round on it: requirements, estimates, API, data model, high-level diagram, a deep dive and the trade-offs. Use ☆ to flag an item for revision.</p>
+    <p class="legend">Work through the concepts first, then the design questions. Tier 1 = asked very often, Tier 2 = asked regularly, Tier 3 = good to know. Tick a question once you can run the full round on it: requirements, estimates, API, data model, high-level diagram, a deep dive and the trade-offs. Each concept item is one notes file that covers several related topics (listed under its name); the path shows where it lives. Use ☆ to flag an item for revision.</p>
     <div id="sections"></div>
     <div class="empty" id="empty" hidden>Nothing matches. Clear the search or change the filters.</div>
   </main>
@@ -172,2050 +173,1280 @@ const SECTIONS = [
  {
   "id": "c1",
   "title": "1. Fundamentals",
+  "dir": "concepts/foundations/fundamentals/",
   "items": [
    {
-    "n": "Functional vs non-functional requirements",
-    "p": "X"
+    "n": "Requirements and scaling",
+    "p": "X",
+    "h": "Covers: Functional vs non-functional requirements; Scalability; Latency vs throughput, bandwidth; Performance vs scalability.",
+    "d": "concepts/foundations/fundamentals/requirements-and-scaling.md"
    },
    {
-    "n": "Scalability: vertical (scale up) vs horizontal (scale out)",
-    "p": "X"
+    "n": "Availability and reliability",
+    "p": "X",
+    "h": "Covers: Availability, reliability, durability, fault tolerance (and how they differ); Nines of availability, uptime math, availability of components in series vs parallel; SLA / SLO / SLI, error budgets; Single point of failure (SPOF), redundancy.",
+    "d": "concepts/foundations/fundamentals/availability-and-reliability.md"
    },
    {
-    "n": "Latency vs throughput, bandwidth",
-    "p": "X"
-   },
-   {
-    "n": "Performance vs scalability",
-    "p": "X"
-   },
-   {
-    "n": "Availability, reliability, durability, fault tolerance (and how they differ)",
-    "p": "X"
-   },
-   {
-    "n": "Nines of availability, uptime math, availability of components in series vs parallel",
-    "p": "X"
-   },
-   {
-    "n": "SLA / SLO / SLI, error budgets",
-    "p": "X"
-   },
-   {
-    "n": "Single point of failure (SPOF), redundancy",
-    "p": "X"
-   },
-   {
-    "n": "Stateless vs stateful services",
-    "p": "X"
-   },
-   {
-    "n": "Read-heavy vs write-heavy systems",
-    "p": "X"
-   },
-   {
-    "n": "Trade-off thinking: consistency vs availability, latency vs consistency, cost vs performance",
-    "p": "X"
+    "n": "System traits and trade-offs",
+    "p": "X",
+    "h": "Covers: Stateless vs stateful services; Read-heavy vs write-heavy systems; Trade-off thinking.",
+    "d": "concepts/foundations/fundamentals/system-traits-and-trade-offs.md"
    }
   ]
  },
  {
   "id": "c2",
   "title": "2. Estimation (back-of-the-envelope)",
+  "dir": "concepts/foundations/estimation/",
   "items": [
    {
-    "n": "DAU / MAU → QPS, peak QPS",
-    "p": "X"
+    "n": "Traffic, storage and bandwidth",
+    "p": "X",
+    "h": "Covers: DAU / MAU → QPS, peak QPS; Storage per day/year, with replication factor; Bandwidth (ingress / egress).",
+    "d": "concepts/foundations/estimation/traffic-storage-and-bandwidth.md"
    },
    {
-    "n": "Storage per day/year, with replication factor",
-    "p": "X"
-   },
-   {
-    "n": "Bandwidth (ingress / egress)",
-    "p": "X"
-   },
-   {
-    "n": "Memory for cache (the 80/20 rule)",
-    "p": "X"
-   },
-   {
-    "n": "Number of servers needed",
-    "p": "X"
-   },
-   {
-    "n": "Powers of two, data size units",
-    "p": "X"
-   },
-   {
-    "n": "Latency numbers: L1/L2 cache, RAM, SSD, HDD, network within a datacenter vs across regions",
-    "p": "X"
+    "n": "Cache, servers and reference numbers",
+    "p": "X",
+    "h": "Covers: Memory for cache (the 80/20 rule); Number of servers needed; Powers of two, data size units; Latency numbers.",
+    "d": "concepts/foundations/estimation/cache-servers-and-reference-numbers.md"
    }
   ]
  },
  {
   "id": "c3",
   "title": "3. Networking",
+  "dir": "concepts/foundations/networking/",
   "items": [
    {
-    "n": "OSI model and the TCP/IP model",
-    "p": "X"
+    "n": "OSI, IP and addressing",
+    "p": "X",
+    "h": "Covers: OSI model and the TCP/IP model; IP addressing, IPv4 vs IPv6, subnets, CIDR, NAT; Public vs private IP, VPC; Anycast vs unicast vs multicast vs broadcast.",
+    "d": "concepts/foundations/networking/osi-ip-and-addressing.md"
    },
    {
-    "n": "IP addressing, IPv4 vs IPv6, subnets, CIDR, NAT",
-    "p": "X"
+    "n": "TCP, UDP and ports",
+    "p": "X",
+    "h": "Covers: TCP; UDP and when to use it; Ports and sockets.",
+    "d": "concepts/foundations/networking/tcp-udp-and-ports.md"
    },
    {
-    "n": "Public vs private IP, VPC",
-    "p": "X"
+    "n": "DNS and the URL lifecycle",
+    "p": "X",
+    "h": "Covers: DNS; What happens when you type a URL into a browser.",
+    "d": "concepts/foundations/networking/dns-and-url-lifecycle.md"
    },
    {
-    "n": "TCP: 3-way handshake, 4-way termination, flow control, congestion control, retransmission",
-    "p": "X"
-   },
-   {
-    "n": "UDP and when to use it",
-    "p": "X"
-   },
-   {
-    "n": "Ports and sockets",
-    "p": "X"
-   },
-   {
-    "n": "DNS: resolution flow, recursive vs iterative, record types (A, AAAA, CNAME, MX, NS, TXT), TTL, DNS caching, GeoDNS, DNS load balancing",
-    "p": "X"
-   },
-   {
-    "n": "HTTP methods, status codes, headers",
-    "p": "X"
-   },
-   {
-    "n": "HTTP/1.0 vs 1.1 (keep-alive, pipelining) vs HTTP/2 (multiplexing, header compression, server push) vs HTTP/3 (QUIC)",
-    "p": "X"
-   },
-   {
-    "n": "HTTPS, TLS handshake, certificates, SSL termination",
-    "p": "X"
-   },
-   {
-    "n": "Cookies, sessions, CORS",
-    "p": "X"
-   },
-   {
-    "n": "Anycast vs unicast vs multicast vs broadcast",
-    "p": "X"
-   },
-   {
-    "n": "What happens when you type a URL into a browser",
-    "p": "X"
+    "n": "HTTP, HTTPS and sessions",
+    "p": "X",
+    "h": "Covers: HTTP methods, status codes, headers; HTTP/1.0 vs 1.1 (keep-alive, pipelining) vs HTTP/2 (multiplexing, header compression, server push) vs HTTP/3 (QUIC); HTTPS, TLS handshake, certificates, SSL termination; Cookies, sessions, CORS.",
+    "d": "concepts/foundations/networking/http-https-and-sessions.md"
    }
   ]
  },
  {
   "id": "c4",
   "title": "4. APIs and communication",
+  "dir": "concepts/foundations/apis-and-communication/",
   "items": [
    {
-    "n": "REST: resources, statelessness, HATEOAS, idempotent methods",
-    "p": "X"
+    "n": "API styles",
+    "p": "X",
+    "h": "Covers: REST; RPC, gRPC, Protocol Buffers; GraphQL; SOAP (awareness only).",
+    "d": "concepts/foundations/apis-and-communication/api-styles.md"
    },
    {
-    "n": "RPC, gRPC, Protocol Buffers",
-    "p": "X"
+    "n": "Communication patterns",
+    "p": "X",
+    "h": "Covers: Synchronous vs asynchronous communication; Polling, long polling, Server-Sent Events, WebSockets, WebRTC; Webhooks.",
+    "d": "concepts/foundations/apis-and-communication/communication-patterns.md"
    },
    {
-    "n": "GraphQL: queries, mutations, over-fetching and under-fetching, the N+1 problem",
-    "p": "X"
+    "n": "API design practices",
+    "p": "X",
+    "h": "Covers: API design; Idempotency keys; API rate limiting and quotas; Request/response compression.",
+    "d": "concepts/foundations/apis-and-communication/api-design-practices.md"
    },
    {
-    "n": "SOAP (awareness only)",
-    "p": "X"
-   },
-   {
-    "n": "Synchronous vs asynchronous communication",
-    "p": "X"
-   },
-   {
-    "n": "Polling, long polling, Server-Sent Events, WebSockets, WebRTC",
-    "p": "X"
-   },
-   {
-    "n": "Webhooks",
-    "p": "X"
-   },
-   {
-    "n": "API design: naming, versioning (URI, header, query param), pagination (offset, cursor, keyset), filtering, sorting",
-    "p": "X"
-   },
-   {
-    "n": "Idempotency keys",
-    "p": "X"
-   },
-   {
-    "n": "API rate limiting and quotas",
-    "p": "X"
-   },
-   {
-    "n": "Request/response compression",
-    "p": "X"
-   },
-   {
-    "n": "Serialisation formats: JSON, XML, Protobuf, Avro, Thrift, MessagePack",
-    "p": "X"
-   },
-   {
-    "n": "Backward and forward compatibility, schema evolution",
-    "p": "X"
+    "n": "Serialisation and compatibility",
+    "p": "X",
+    "h": "Covers: Serialisation formats; Backward and forward compatibility, schema evolution.",
+    "d": "concepts/foundations/apis-and-communication/serialisation-and-compatibility.md"
    }
   ]
  },
  {
   "id": "c5",
   "title": "5. Proxies, load balancing and CDN",
+  "dir": "concepts/foundations/proxies-load-balancing-cdn/",
   "items": [
    {
-    "n": "Forward proxy vs reverse proxy",
-    "p": "X"
+    "n": "Proxies and gateways",
+    "p": "X",
+    "h": "Covers: Forward proxy vs reverse proxy; API gateway responsibilities.",
+    "d": "concepts/foundations/proxies-load-balancing-cdn/proxies-and-gateways.md"
    },
    {
-    "n": "API gateway responsibilities: routing, auth, rate limiting, aggregation, transformation",
-    "p": "X"
+    "n": "Load balancing",
+    "p": "X",
+    "h": "Covers: Load balancer placement; L4 (transport) vs L7 (application) load balancing; Algorithms; Health checks; Sticky sessions (session affinity); Load balancer redundancy; DNS load balancing vs hardware vs software load balancers (Nginx, HAProxy, Envoy, AWS ALB/NLB); Global server load balancing (GSLB).",
+    "d": "concepts/foundations/proxies-load-balancing-cdn/load-balancing.md"
    },
    {
-    "n": "Load balancer placement: client side vs server side",
-    "p": "X"
-   },
-   {
-    "n": "L4 (transport) vs L7 (application) load balancing",
-    "p": "X"
-   },
-   {
-    "n": "Algorithms: round robin, weighted round robin, least connections, least response time, IP hash, random, resource-based",
-    "p": "X"
-   },
-   {
-    "n": "Health checks: active vs passive",
-    "p": "X"
-   },
-   {
-    "n": "Sticky sessions (session affinity)",
-    "p": "X"
-   },
-   {
-    "n": "Load balancer redundancy: active-passive, active-active, floating IP",
-    "p": "X"
-   },
-   {
-    "n": "DNS load balancing vs hardware vs software load balancers (Nginx, HAProxy, Envoy, AWS ALB/NLB)",
-    "p": "X"
-   },
-   {
-    "n": "Global server load balancing (GSLB)",
-    "p": "X"
-   },
-   {
-    "n": "CDN: push vs pull, edge locations, origin shielding, cache-control headers, invalidation, signed URLs",
-    "p": "X"
-   },
-   {
-    "n": "Edge computing",
-    "p": "X"
+    "n": "CDN and edge",
+    "p": "X",
+    "h": "Covers: CDN; Edge computing.",
+    "d": "concepts/foundations/proxies-load-balancing-cdn/cdn-and-edge.md"
    }
   ]
  },
  {
   "id": "c6",
   "title": "6. Caching",
+  "dir": "concepts/data/caching/",
   "items": [
    {
-    "n": "Cache layers: browser, CDN, reverse proxy, application (in-process), distributed cache, database buffer cache",
-    "p": "X"
+    "n": "Cache layers and patterns",
+    "p": "X",
+    "h": "Covers: Cache layers; Read patterns; Write patterns; Refresh-ahead.",
+    "d": "concepts/data/caching/cache-layers-and-patterns.md"
    },
    {
-    "n": "Read patterns: cache-aside (lazy loading), read-through",
-    "p": "X"
+    "n": "Eviction, invalidation and consistency",
+    "p": "X",
+    "h": "Covers: Eviction policies; Cache invalidation strategies; Cache consistency with the database; Cache warming.",
+    "d": "concepts/data/caching/eviction-invalidation-consistency.md"
    },
    {
-    "n": "Write patterns: write-through, write-back (write-behind), write-around",
-    "p": "X"
+    "n": "Cache failure modes",
+    "p": "X",
+    "h": "Covers: Cache stampede / thundering herd / dog-piling; fixes; Cache penetration (keys that don't exist); Cache avalanche (many keys expiring at once); Hot keys.",
+    "d": "concepts/data/caching/cache-failure-modes.md"
    },
    {
-    "n": "Refresh-ahead",
-    "p": "X"
-   },
-   {
-    "n": "Eviction policies: LRU, LFU, FIFO, MRU, Random, TTL-based, ARC",
-    "p": "X"
-   },
-   {
-    "n": "Cache invalidation strategies",
-    "p": "X"
-   },
-   {
-    "n": "Cache consistency with the database",
-    "p": "X"
-   },
-   {
-    "n": "Cache stampede / thundering herd / dog-piling; fixes: locking, request coalescing, probabilistic early expiry",
-    "p": "X"
-   },
-   {
-    "n": "Cache penetration (keys that don't exist): Bloom filter, caching nulls",
-    "p": "X"
-   },
-   {
-    "n": "Cache avalanche (many keys expiring at once): jittered TTLs",
-    "p": "X"
-   },
-   {
-    "n": "Hot keys: replication, local caching, key splitting",
-    "p": "X"
-   },
-   {
-    "n": "Cache warming",
-    "p": "X"
-   },
-   {
-    "n": "Distributed cache partitioning: consistent hashing",
-    "p": "X"
-   },
-   {
-    "n": "Redis: data structures (strings, hashes, lists, sets, sorted sets, streams, HyperLogLog, bitmaps, geo), persistence (RDB vs AOF), replication, Sentinel, Cluster, pub/sub, Lua scripts, pipelining",
-    "p": "X"
-   },
-   {
-    "n": "Memcached vs Redis",
-    "p": "X"
+    "n": "Distributed cache and Redis",
+    "p": "X",
+    "h": "Covers: Distributed cache partitioning; Redis; Memcached vs Redis.",
+    "d": "concepts/data/caching/distributed-cache-and-redis.md"
    }
   ]
  },
  {
   "id": "c7",
   "title": "7. Database fundamentals",
+  "dir": "concepts/data/database-fundamentals/",
   "items": [
    {
-    "n": "RDBMS vs NoSQL and when to choose which",
-    "p": "X"
+    "n": "Database types and models",
+    "p": "X",
+    "h": "Covers: RDBMS vs NoSQL and when to choose which; Data models; Schema-on-write vs schema-on-read.",
+    "d": "concepts/data/database-fundamentals/database-types-and-models.md"
    },
    {
-    "n": "Data models: relational, document, key-value, wide-column, graph, time-series, vector",
-    "p": "X"
+    "n": "Schema design and keys",
+    "p": "X",
+    "h": "Covers: Normalisation; Denormalisation and when to do it; Primary key, foreign key, candidate key, surrogate vs natural key, composite key; Soft delete vs hard delete; Database per service vs shared database.",
+    "d": "concepts/data/database-fundamentals/schema-design-and-keys.md"
    },
    {
-    "n": "Schema-on-write vs schema-on-read",
-    "p": "X"
+    "n": "Queries and joins",
+    "p": "X",
+    "h": "Covers: Joins; Views vs materialized views; Stored procedures, triggers.",
+    "d": "concepts/data/database-fundamentals/queries-and-joins.md"
    },
    {
-    "n": "Normalisation: 1NF, 2NF, 3NF, BCNF (4NF and 5NF for awareness)",
-    "p": "X"
-   },
-   {
-    "n": "Denormalisation and when to do it",
-    "p": "X"
-   },
-   {
-    "n": "Primary key, foreign key, candidate key, surrogate vs natural key, composite key",
-    "p": "X"
-   },
-   {
-    "n": "Joins: inner, left, right, full, cross, self; join algorithms (nested loop, hash join, merge join)",
-    "p": "X"
-   },
-   {
-    "n": "Views vs materialized views",
-    "p": "X"
-   },
-   {
-    "n": "Stored procedures, triggers",
-    "p": "X"
-   },
-   {
-    "n": "Connection pooling",
-    "p": "X"
-   },
-   {
-    "n": "Query optimisation, execution plans, EXPLAIN",
-    "p": "X"
-   },
-   {
-    "n": "The N+1 query problem",
-    "p": "X"
-   },
-   {
-    "n": "Pagination performance (offset vs keyset)",
-    "p": "X"
-   },
-   {
-    "n": "Soft delete vs hard delete",
-    "p": "X"
-   },
-   {
-    "n": "Database per service vs shared database",
-    "p": "X"
+    "n": "Query performance",
+    "p": "X",
+    "h": "Covers: Connection pooling; Query optimisation, execution plans, EXPLAIN; The N+1 query problem; Pagination performance (offset vs keyset).",
+    "d": "concepts/data/database-fundamentals/query-performance.md"
    }
   ]
  },
  {
   "id": "c8",
   "title": "8. Indexing (in full)",
+  "dir": "concepts/data/indexing/",
   "items": [
    {
-    "n": "What an index is and why it speeds up reads but slows down writes",
-    "p": "X"
+    "n": "Index basics and core types",
+    "p": "X",
+    "h": "Covers: What an index is and why it speeds up reads but slows down writes; Dense index; Sparse index; Primary index; Clustered index; Non-clustered (secondary) index; Multi-level index.",
+    "d": "concepts/data/indexing/index-basics-and-core-types.md"
    },
    {
-    "n": "Dense index: an index entry for every record",
-    "p": "X"
+    "n": "Index variants",
+    "p": "X",
+    "h": "Covers: Unique index; Composite (multi-column) index and the leftmost-prefix rule; Covering index (index-only scan); Partial / filtered index; Functional / expression index.",
+    "d": "concepts/data/indexing/index-variants.md"
    },
    {
-    "n": "Sparse index: an entry for only some records or blocks, which requires sorted data",
-    "p": "X"
+    "n": "Specialised indexes",
+    "p": "X",
+    "h": "Covers: Hash index; Bitmap index; Inverted index; Spatial indexes; Full-text index; Postgres index types; ClickHouse sparse primary index, granules, skip indexes (relevant to your work).",
+    "d": "concepts/data/indexing/specialised-indexes.md"
    },
    {
-    "n": "Primary index: on the ordered key field",
-    "p": "X"
-   },
-   {
-    "n": "Clustered index: table rows physically stored in index order; only one per table",
-    "p": "X"
-   },
-   {
-    "n": "Non-clustered (secondary) index: a separate structure that points to rows",
-    "p": "X"
-   },
-   {
-    "n": "Unique index",
-    "p": "X"
-   },
-   {
-    "n": "Composite (multi-column) index and the leftmost-prefix rule",
-    "p": "X"
-   },
-   {
-    "n": "Covering index (index-only scan)",
-    "p": "X"
-   },
-   {
-    "n": "Partial / filtered index",
-    "p": "X"
-   },
-   {
-    "n": "Functional / expression index",
-    "p": "X"
-   },
-   {
-    "n": "Multi-level index",
-    "p": "X"
-   },
-   {
-    "n": "Hash index: O(1) lookups, no range queries",
-    "p": "X"
-   },
-   {
-    "n": "Bitmap index: low-cardinality columns, analytics",
-    "p": "X"
-   },
-   {
-    "n": "Inverted index: full-text search",
-    "p": "X"
-   },
-   {
-    "n": "Spatial indexes: R-tree, quadtree, geohash, k-d tree",
-    "p": "X"
-   },
-   {
-    "n": "Full-text index",
-    "p": "X"
-   },
-   {
-    "n": "Postgres index types: GIN, GiST, BRIN",
-    "p": "X"
-   },
-   {
-    "n": "ClickHouse sparse primary index, granules, skip indexes (relevant to your work)",
-    "p": "X"
-   },
-   {
-    "n": "Index data structures: B-tree vs B+ tree (why databases use B+ trees), skip list, LSM tree",
-    "p": "X"
-   },
-   {
-    "n": "Index selectivity and cardinality",
-    "p": "X"
-   },
-   {
-    "n": "When not to index",
-    "p": "X"
-   },
-   {
-    "n": "Index maintenance cost, fragmentation",
-    "p": "X"
+    "n": "Index structures and tuning",
+    "p": "X",
+    "h": "Covers: Index data structures; Index selectivity and cardinality; When not to index; Index maintenance cost, fragmentation.",
+    "d": "concepts/data/indexing/index-structures-and-tuning.md"
    }
   ]
  },
  {
   "id": "c9",
   "title": "9. Storage engines",
+  "dir": "concepts/data/storage-engines/",
   "items": [
    {
-    "n": "Page-oriented (B-tree) storage vs log-structured (LSM tree) storage",
-    "p": "X"
+    "n": "B-tree vs LSM storage",
+    "p": "X",
+    "h": "Covers: Page-oriented (B-tree) storage vs log-structured (LSM tree) storage; LSM internals; Write amplification, read amplification, space amplification; InnoDB vs RocksDB vs LevelDB (awareness).",
+    "d": "concepts/data/storage-engines/btree-vs-lsm.md"
    },
    {
-    "n": "LSM internals: memtable, SSTable, WAL, compaction (size-tiered, leveled), tombstones",
-    "p": "X"
-   },
-   {
-    "n": "Write amplification, read amplification, space amplification",
-    "p": "X"
-   },
-   {
-    "n": "Write-ahead log (WAL), redo and undo logs",
-    "p": "X"
-   },
-   {
-    "n": "Buffer pool / page cache",
-    "p": "X"
-   },
-   {
-    "n": "Row-oriented vs column-oriented storage",
-    "p": "X"
-   },
-   {
-    "n": "Compression: dictionary, run-length, delta encoding",
-    "p": "X"
-   },
-   {
-    "n": "InnoDB vs RocksDB vs LevelDB (awareness)",
-    "p": "X"
+    "n": "Durability, memory and layout",
+    "p": "X",
+    "h": "Covers: Write-ahead log (WAL), redo and undo logs; Buffer pool / page cache; Row-oriented vs column-oriented storage; Compression.",
+    "d": "concepts/data/storage-engines/durability-memory-and-layout.md"
    }
   ]
  },
  {
   "id": "c10",
   "title": "10. Transactions and concurrency control",
+  "dir": "concepts/data/transactions-concurrency-control/",
   "items": [
    {
-    "n": "ACID, each property in detail",
-    "p": "X"
+    "n": "ACID and BASE",
+    "p": "X",
+    "h": "Covers: ACID, each property in detail; BASE; Savepoints.",
+    "d": "concepts/data/transactions-concurrency-control/acid-and-base.md"
    },
    {
-    "n": "BASE",
-    "p": "X"
+    "n": "Isolation levels and anomalies",
+    "p": "X",
+    "h": "Covers: Isolation levels; Anomalies.",
+    "d": "concepts/data/transactions-concurrency-control/isolation-and-anomalies.md"
    },
    {
-    "n": "Isolation levels: read uncommitted, read committed, repeatable read, serializable, snapshot isolation",
-    "p": "X"
-   },
-   {
-    "n": "Anomalies: dirty read, dirty write, non-repeatable read, phantom read, lost update, write skew, read skew",
-    "p": "X"
-   },
-   {
-    "n": "Locking: shared vs exclusive, row vs table locks, intention locks, gap locks",
-    "p": "X"
-   },
-   {
-    "n": "Two-phase locking (2PL), strict 2PL",
-    "p": "X"
-   },
-   {
-    "n": "MVCC (multi-version concurrency control)",
-    "p": "X"
-   },
-   {
-    "n": "Optimistic vs pessimistic locking, version columns, compare-and-swap",
-    "p": "X"
-   },
-   {
-    "n": "SELECT ... FOR UPDATE",
-    "p": "X"
-   },
-   {
-    "n": "Deadlocks: detection, prevention, timeouts",
-    "p": "X"
-   },
-   {
-    "n": "Savepoints",
-    "p": "X"
+    "n": "Locking and MVCC",
+    "p": "X",
+    "h": "Covers: Locking; Two-phase locking (2PL), strict 2PL; MVCC (multi-version concurrency control); Optimistic vs pessimistic locking, version columns, compare-and-swap; SELECT ... FOR UPDATE; Deadlocks.",
+    "d": "concepts/data/transactions-concurrency-control/locking-and-mvcc.md"
    }
   ]
  },
  {
   "id": "c11",
   "title": "11. Replication",
+  "dir": "concepts/data/replication/",
   "items": [
    {
-    "n": "Why replicate: availability, read scaling, latency, durability",
-    "p": "X"
+    "n": "Replication topologies",
+    "p": "X",
+    "h": "Covers: Why replicate; Single-leader (master–slave / primary–replica); Multi-leader (master–master); Leaderless (Dynamo-style); Synchronous vs asynchronous vs semi-synchronous replication.",
+    "d": "concepts/data/replication/replication-topologies.md"
    },
    {
-    "n": "Single-leader (master–slave / primary–replica)",
-    "p": "X"
+    "n": "Lag, failover and conflicts",
+    "p": "X",
+    "h": "Covers: Replication lag and its effects; Failover; Split brain; Conflict resolution.",
+    "d": "concepts/data/replication/lag-failover-and-conflicts.md"
    },
    {
-    "n": "Multi-leader (master–master)",
-    "p": "X"
-   },
-   {
-    "n": "Leaderless (Dynamo-style)",
-    "p": "X"
-   },
-   {
-    "n": "Synchronous vs asynchronous vs semi-synchronous replication",
-    "p": "X"
-   },
-   {
-    "n": "Replication lag and its effects: read-your-writes, monotonic reads, consistent prefix reads",
-    "p": "X"
-   },
-   {
-    "n": "Failover: automatic vs manual, promoting a replica",
-    "p": "X"
-   },
-   {
-    "n": "Split brain",
-    "p": "X"
-   },
-   {
-    "n": "Conflict resolution: last-write-wins, version vectors, CRDTs, application-level merge",
-    "p": "X"
-   },
-   {
-    "n": "Quorum reads and writes (R + W > N), sloppy quorum, hinted handoff",
-    "p": "X"
-   },
-   {
-    "n": "Read repair, anti-entropy with Merkle trees",
-    "p": "X"
-   },
-   {
-    "n": "Replication methods: statement-based, WAL shipping, logical (row-based)",
-    "p": "X"
+    "n": "Quorums and repair",
+    "p": "X",
+    "h": "Covers: Quorum reads and writes (R + W > N), sloppy quorum, hinted handoff; Read repair, anti-entropy with Merkle trees; Replication methods.",
+    "d": "concepts/data/replication/quorums-and-repair.md"
    }
   ]
  },
  {
   "id": "c12",
   "title": "12. Partitioning / sharding",
+  "dir": "concepts/data/partitioning-sharding/",
   "items": [
    {
-    "n": "Vertical vs horizontal partitioning",
-    "p": "X"
+    "n": "Sharding strategies",
+    "p": "X",
+    "h": "Covers: Vertical vs horizontal partitioning; Range-based sharding; Hash-based sharding; Consistent hashing, virtual nodes; Directory / lookup-based sharding; Geo-based sharding.",
+    "d": "concepts/data/partitioning-sharding/sharding-strategies.md"
    },
    {
-    "n": "Range-based sharding",
-    "p": "X"
+    "n": "Shard keys and hotspots",
+    "p": "X",
+    "h": "Covers: Choosing a shard key, high vs low cardinality; Hotspots, celebrity problem, key salting; Rebalancing / resharding strategies.",
+    "d": "concepts/data/partitioning-sharding/shard-keys-and-hotspots.md"
    },
    {
-    "n": "Hash-based sharding",
-    "p": "X"
-   },
-   {
-    "n": "Consistent hashing, virtual nodes",
-    "p": "X"
-   },
-   {
-    "n": "Directory / lookup-based sharding",
-    "p": "X"
-   },
-   {
-    "n": "Geo-based sharding",
-    "p": "X"
-   },
-   {
-    "n": "Choosing a shard key, high vs low cardinality",
-    "p": "X"
-   },
-   {
-    "n": "Hotspots, celebrity problem, key salting",
-    "p": "X"
-   },
-   {
-    "n": "Rebalancing / resharding strategies",
-    "p": "X"
-   },
-   {
-    "n": "Cross-shard queries and joins",
-    "p": "X"
-   },
-   {
-    "n": "Secondary indexes on partitioned data: local (document-partitioned) vs global (term-partitioned)",
-    "p": "X"
-   },
-   {
-    "n": "Request routing: client-aware, proxy, coordinator (ZooKeeper)",
-    "p": "X"
-   },
-   {
-    "n": "Database federation",
-    "p": "X"
+    "n": "Querying and routing",
+    "p": "X",
+    "h": "Covers: Cross-shard queries and joins; Secondary indexes on partitioned data; Request routing; Database federation.",
+    "d": "concepts/data/partitioning-sharding/querying-and-routing.md"
    }
   ]
  },
  {
   "id": "c13",
   "title": "13. NoSQL systems (know one example of each well)",
+  "dir": "concepts/data/nosql-systems/",
   "items": [
    {
-    "n": "Key-value: Redis, DynamoDB, Riak",
-    "p": "X"
+    "n": "Key-value, document, wide-column",
+    "p": "X",
+    "h": "Covers: Key-value; Document; Wide-column.",
+    "d": "concepts/data/nosql-systems/key-value-document-wide-column.md"
    },
    {
-    "n": "Document: MongoDB, Couchbase",
-    "p": "X"
+    "n": "Graph, time-series, search",
+    "p": "X",
+    "h": "Covers: Graph; Time-series; Search.",
+    "d": "concepts/data/nosql-systems/graph-time-series-search.md"
    },
    {
-    "n": "Wide-column: Cassandra, HBase, Bigtable (partition key, clustering key, tunable consistency)",
-    "p": "X"
-   },
-   {
-    "n": "Graph: Neo4j, Amazon Neptune",
-    "p": "X"
-   },
-   {
-    "n": "Time-series: InfluxDB, TimescaleDB, Prometheus TSDB",
-    "p": "X"
-   },
-   {
-    "n": "Search: Elasticsearch, OpenSearch, Solr",
-    "p": "X"
-   },
-   {
-    "n": "Columnar OLAP: ClickHouse, Druid, Pinot, BigQuery, Snowflake, Redshift",
-    "p": "X"
-   },
-   {
-    "n": "NewSQL: Spanner, CockroachDB, TiDB, YugabyteDB",
-    "p": "X"
-   },
-   {
-    "n": "Vector databases: Pinecone, Milvus, pgvector (embeddings, ANN search, HNSW)",
-    "p": "X"
+    "n": "OLAP, NewSQL, vector",
+    "p": "X",
+    "h": "Covers: Columnar OLAP; NewSQL; Vector databases.",
+    "d": "concepts/data/nosql-systems/olap-newsql-vector.md"
    }
   ]
  },
  {
   "id": "c14",
   "title": "14. Data modelling",
+  "dir": "concepts/data/data-modelling/",
   "items": [
    {
-    "n": "Entity-relationship design",
-    "p": "X"
+    "n": "Relationships and access patterns",
+    "p": "X",
+    "h": "Covers: Entity-relationship design; One-to-one, one-to-many, many-to-many; Modelling for access patterns (NoSQL-first design); Single-table design (DynamoDB); Embedding vs referencing (MongoDB).",
+    "d": "concepts/data/data-modelling/relationships-and-access-patterns.md"
    },
    {
-    "n": "One-to-one, one-to-many, many-to-many",
-    "p": "X"
-   },
-   {
-    "n": "Modelling for access patterns (NoSQL-first design)",
-    "p": "X"
-   },
-   {
-    "n": "Single-table design (DynamoDB)",
-    "p": "X"
-   },
-   {
-    "n": "Embedding vs referencing (MongoDB)",
-    "p": "X"
-   },
-   {
-    "n": "Star schema vs snowflake schema, fact and dimension tables",
-    "p": "X"
-   },
-   {
-    "n": "Slowly changing dimensions",
-    "p": "X"
-   },
-   {
-    "n": "Time-bucketing",
-    "p": "X"
-   },
-   {
-    "n": "Storing hierarchies: adjacency list, nested sets, materialized path, closure table",
-    "p": "X"
+    "n": "Analytics schemas and hierarchies",
+    "p": "X",
+    "h": "Covers: Star schema vs snowflake schema, fact and dimension tables; Slowly changing dimensions; Time-bucketing; Storing hierarchies.",
+    "d": "concepts/data/data-modelling/analytics-and-hierarchies.md"
    }
   ]
  },
  {
   "id": "c15",
   "title": "15. Distributed systems theory",
+  "dir": "concepts/distributed-systems/distributed-theory/",
   "items": [
    {
-    "n": "Fallacies of distributed computing",
-    "p": "X"
+    "n": "CAP and consistency models",
+    "p": "X",
+    "h": "Covers: Fallacies of distributed computing; CAP theorem, and what it actually means in practice; PACELC; Consistency models; Linearizability vs serializability.",
+    "d": "concepts/distributed-systems/distributed-theory/cap-and-consistency.md"
    },
    {
-    "n": "CAP theorem, and what it actually means in practice",
-    "p": "X"
+    "n": "Failures and detection",
+    "p": "X",
+    "h": "Covers: Failure models; Network partitions; Heartbeats, failure detection, phi accrual detector; Gossip protocols; Membership protocols (SWIM).",
+    "d": "concepts/distributed-systems/distributed-theory/failures-and-detection.md"
    },
    {
-    "n": "PACELC",
-    "p": "X"
-   },
-   {
-    "n": "Consistency models: strong / linearizable, sequential, causal, eventual, read-your-writes, monotonic reads, session consistency, bounded staleness",
-    "p": "X"
-   },
-   {
-    "n": "Linearizability vs serializability",
-    "p": "X"
-   },
-   {
-    "n": "Failure models: crash, omission, Byzantine",
-    "p": "X"
-   },
-   {
-    "n": "Network partitions",
-    "p": "X"
-   },
-   {
-    "n": "Time: physical clocks, NTP, clock skew, logical (Lamport) clocks, vector clocks, hybrid logical clocks, TrueTime",
-    "p": "X"
-   },
-   {
-    "n": "Happens-before relationship",
-    "p": "X"
-   },
-   {
-    "n": "Idempotency and exactly-once semantics",
-    "p": "X"
-   },
-   {
-    "n": "Heartbeats, failure detection, phi accrual detector",
-    "p": "X"
-   },
-   {
-    "n": "Gossip protocols",
-    "p": "X"
-   },
-   {
-    "n": "Membership protocols (SWIM)",
-    "p": "X"
+    "n": "Time and ordering",
+    "p": "X",
+    "h": "Covers: Time; Happens-before relationship; Idempotency and exactly-once semantics.",
+    "d": "concepts/distributed-systems/distributed-theory/time-and-ordering.md"
    }
   ]
  },
  {
   "id": "c16",
   "title": "16. Consensus and coordination",
+  "dir": "concepts/distributed-systems/consensus-coordination/",
   "items": [
    {
-    "n": "The consensus problem, FLP impossibility (awareness)",
-    "p": "X"
+    "n": "Consensus algorithms",
+    "p": "X",
+    "h": "Covers: The consensus problem, FLP impossibility (awareness); Paxos (high level); Raft; ZAB (ZooKeeper); Byzantine fault tolerance, PBFT (awareness).",
+    "d": "concepts/distributed-systems/consensus-coordination/consensus-algorithms.md"
    },
    {
-    "n": "Paxos (high level)",
-    "p": "X"
-   },
-   {
-    "n": "Raft: leader election, log replication, terms, safety",
-    "p": "X"
-   },
-   {
-    "n": "ZAB (ZooKeeper)",
-    "p": "X"
-   },
-   {
-    "n": "Leader election patterns",
-    "p": "X"
-   },
-   {
-    "n": "Distributed locks: Redis (Redlock and its criticism), ZooKeeper, etcd",
-    "p": "X"
-   },
-   {
-    "n": "Fencing tokens",
-    "p": "X"
-   },
-   {
-    "n": "Leases",
-    "p": "X"
-   },
-   {
-    "n": "Coordination services: ZooKeeper, etcd, Consul",
-    "p": "X"
-   },
-   {
-    "n": "Byzantine fault tolerance, PBFT (awareness)",
-    "p": "X"
+    "n": "Locks, leases and coordination",
+    "p": "X",
+    "h": "Covers: Leader election patterns; Distributed locks; Fencing tokens; Leases; Coordination services.",
+    "d": "concepts/distributed-systems/consensus-coordination/locks-leases-and-coordination.md"
    }
   ]
  },
  {
   "id": "c17",
   "title": "17. Distributed transactions",
+  "dir": "concepts/distributed-systems/distributed-transactions/",
   "items": [
    {
-    "n": "Two-phase commit (2PC) and its blocking problem",
-    "p": "X"
+    "n": "2PC, 3PC, Saga and TCC",
+    "p": "X",
+    "h": "Covers: Two-phase commit (2PC) and its blocking problem; Three-phase commit (3PC); Saga pattern; TCC (Try-Confirm-Cancel).",
+    "d": "concepts/distributed-systems/distributed-transactions/2pc-3pc-saga-tcc.md"
    },
    {
-    "n": "Three-phase commit (3PC)",
-    "p": "X"
-   },
-   {
-    "n": "Saga pattern: choreography vs orchestration, compensating transactions",
-    "p": "X"
-   },
-   {
-    "n": "Transactional outbox pattern",
-    "p": "X"
-   },
-   {
-    "n": "Inbox pattern / deduplication",
-    "p": "X"
-   },
-   {
-    "n": "Change data capture (CDC): Debezium",
-    "p": "X"
-   },
-   {
-    "n": "TCC (Try-Confirm-Cancel)",
-    "p": "X"
-   },
-   {
-    "n": "Distributed idempotency",
-    "p": "X"
+    "n": "Outbox, inbox, CDC and idempotency",
+    "p": "X",
+    "h": "Covers: Transactional outbox pattern; Inbox pattern / deduplication; Change data capture (CDC); Distributed idempotency.",
+    "d": "concepts/distributed-systems/distributed-transactions/outbox-inbox-cdc-idempotency.md"
    }
   ]
  },
  {
   "id": "c18",
   "title": "18. Probabilistic data structures and algorithms",
+  "dir": "concepts/distributed-systems/probabilistic-data-structures/",
   "items": [
    {
-    "n": "Bloom filter, counting Bloom filter, cuckoo filter",
-    "p": "X"
+    "n": "Membership, counting and frequency",
+    "p": "X",
+    "h": "Covers: Bloom filter, counting Bloom filter, cuckoo filter; HyperLogLog (cardinality); Count-min sketch (frequency); Top-K / heavy hitters (Space-Saving, Misra-Gries); Reservoir sampling.",
+    "d": "concepts/distributed-systems/probabilistic-data-structures/membership-counting-and-frequency.md"
    },
    {
-    "n": "HyperLogLog (cardinality)",
-    "p": "X"
+    "n": "Hashing, Merkle trees and skip lists",
+    "p": "X",
+    "h": "Covers: Merkle trees; Skip list; Consistent hashing, rendezvous hashing.",
+    "d": "concepts/distributed-systems/probabilistic-data-structures/hashing-trees-and-skip-lists.md"
    },
    {
-    "n": "Count-min sketch (frequency)",
-    "p": "X"
-   },
-   {
-    "n": "Top-K / heavy hitters (Space-Saving, Misra-Gries)",
-    "p": "X"
-   },
-   {
-    "n": "Merkle trees",
-    "p": "X"
-   },
-   {
-    "n": "Skip list",
-    "p": "X"
-   },
-   {
-    "n": "Quadtree, geohash, S2 cells, H3",
-    "p": "X"
-   },
-   {
-    "n": "Trie (prefix tree)",
-    "p": "X"
-   },
-   {
-    "n": "Consistent hashing, rendezvous hashing",
-    "p": "X"
-   },
-   {
-    "n": "Reservoir sampling",
-    "p": "X"
-   },
-   {
-    "n": "Rate-limiting algorithms: token bucket, leaky bucket, fixed window, sliding window log, sliding window counter",
-    "p": "X"
+    "n": "Spatial, trie and rate-limiting algorithms",
+    "p": "X",
+    "h": "Covers: Quadtree, geohash, S2 cells, H3; Trie (prefix tree); Rate-limiting algorithms.",
+    "d": "concepts/distributed-systems/probabilistic-data-structures/spatial-trie-and-rate-limiting.md"
    }
   ]
  },
  {
   "id": "c19",
   "title": "19. Messaging and event-driven systems",
+  "dir": "concepts/async-and-processing/messaging-event-driven/",
   "items": [
    {
-    "n": "Message queue vs pub-sub vs event stream",
-    "p": "X"
+    "n": "Messaging fundamentals",
+    "p": "X",
+    "h": "Covers: Message queue vs pub-sub vs event stream; Point-to-point vs fan-out; Push vs pull consumers; Delivery guarantees; Ordering guarantees.",
+    "d": "concepts/async-and-processing/messaging-event-driven/messaging-fundamentals.md"
    },
    {
-    "n": "Point-to-point vs fan-out",
-    "p": "X"
+    "n": "Consumer mechanics and reliability",
+    "p": "X",
+    "h": "Covers: Consumer groups, rebalancing; Offsets, commit strategies; Acknowledgements, visibility timeout; Dead-letter queues, poison messages; Retries with backoff; Backpressure; Message deduplication.",
+    "d": "concepts/async-and-processing/messaging-event-driven/consumer-mechanics-and-reliability.md"
    },
    {
-    "n": "Push vs pull consumers",
-    "p": "X"
+    "n": "Kafka, RabbitMQ and cloud queues",
+    "p": "X",
+    "h": "Covers: Kafka in depth; RabbitMQ; AWS SQS / SNS, Google Pub/Sub.",
+    "d": "concepts/async-and-processing/messaging-event-driven/kafka-rabbitmq-and-cloud-queues.md"
    },
    {
-    "n": "Delivery guarantees: at-most-once, at-least-once, exactly-once",
-    "p": "X"
-   },
-   {
-    "n": "Ordering guarantees: global vs per-partition",
-    "p": "X"
-   },
-   {
-    "n": "Consumer groups, rebalancing",
-    "p": "X"
-   },
-   {
-    "n": "Offsets, commit strategies",
-    "p": "X"
-   },
-   {
-    "n": "Acknowledgements, visibility timeout",
-    "p": "X"
-   },
-   {
-    "n": "Dead-letter queues, poison messages",
-    "p": "X"
-   },
-   {
-    "n": "Retries with backoff",
-    "p": "X"
-   },
-   {
-    "n": "Backpressure",
-    "p": "X"
-   },
-   {
-    "n": "Message deduplication",
-    "p": "X"
-   },
-   {
-    "n": "Kafka in depth: topics, partitions, brokers, replication factor, ISR, leader/follower, producer acks, idempotent producer, transactions, log compaction, retention, ZooKeeper vs KRaft",
-    "p": "X"
-   },
-   {
-    "n": "RabbitMQ: exchanges (direct, topic, fanout, headers), queues, bindings",
-    "p": "X"
-   },
-   {
-    "n": "AWS SQS / SNS, Google Pub/Sub",
-    "p": "X"
-   },
-   {
-    "n": "Event-driven architecture",
-    "p": "X"
-   },
-   {
-    "n": "Event sourcing",
-    "p": "X"
-   },
-   {
-    "n": "CQRS",
-    "p": "X"
-   },
-   {
-    "n": "Event schema registry",
-    "p": "X"
+    "n": "Event-driven patterns",
+    "p": "X",
+    "h": "Covers: Event-driven architecture; Event sourcing; CQRS; Event schema registry.",
+    "d": "concepts/async-and-processing/messaging-event-driven/event-driven-patterns.md"
    }
   ]
  },
  {
   "id": "c20",
   "title": "20. Batch and stream processing",
+  "dir": "concepts/async-and-processing/batch-stream-processing/",
   "items": [
    {
-    "n": "Batch vs stream vs micro-batch",
-    "p": "X"
+    "n": "Batch processing and engines",
+    "p": "X",
+    "h": "Covers: Batch vs stream vs micro-batch; MapReduce; Spark (RDDs, DataFrames, lazy evaluation); Stream processing.",
+    "d": "concepts/async-and-processing/batch-stream-processing/batch-and-engines.md"
    },
    {
-    "n": "MapReduce",
-    "p": "X"
+    "n": "Stream processing semantics",
+    "p": "X",
+    "h": "Covers: Windowing; Event time vs processing time, watermarks, late data; Stateful stream processing, checkpointing; Lambda architecture vs Kappa architecture.",
+    "d": "concepts/async-and-processing/batch-stream-processing/stream-semantics.md"
    },
    {
-    "n": "Spark (RDDs, DataFrames, lazy evaluation)",
-    "p": "X"
-   },
-   {
-    "n": "Stream processing: Flink, Kafka Streams, Spark Streaming",
-    "p": "X"
-   },
-   {
-    "n": "Windowing: tumbling, sliding, session",
-    "p": "X"
-   },
-   {
-    "n": "Event time vs processing time, watermarks, late data",
-    "p": "X"
-   },
-   {
-    "n": "Stateful stream processing, checkpointing",
-    "p": "X"
-   },
-   {
-    "n": "Lambda architecture vs Kappa architecture",
-    "p": "X"
-   },
-   {
-    "n": "ETL vs ELT",
-    "p": "X"
-   },
-   {
-    "n": "Data pipelines and orchestration (Airflow)",
-    "p": "X"
-   },
-   {
-    "n": "Data lake, data warehouse, lakehouse (Delta Lake, Iceberg, Hudi)",
-    "p": "X"
-   },
-   {
-    "n": "File formats: Parquet, ORC, Avro, CSV, JSON",
-    "p": "X"
-   },
-   {
-    "n": "Pre-aggregation, rollups, materialized views for analytics",
-    "p": "X"
+    "n": "Pipelines, lakes and formats",
+    "p": "X",
+    "h": "Covers: ETL vs ELT; Data pipelines and orchestration (Airflow); Data lake, data warehouse, lakehouse (Delta Lake, Iceberg, Hudi); File formats; Pre-aggregation, rollups, materialized views for analytics.",
+    "d": "concepts/async-and-processing/batch-stream-processing/pipelines-lakes-and-formats.md"
    }
   ]
  },
  {
   "id": "c21",
   "title": "21. Storage systems",
+  "dir": "concepts/specialised-systems/storage-systems/",
   "items": [
    {
-    "n": "Block vs file vs object storage",
-    "p": "X"
+    "n": "Storage types and object storage",
+    "p": "X",
+    "h": "Covers: Block vs file vs object storage; Object storage (S3); Metadata service + blob store pattern.",
+    "d": "concepts/specialised-systems/storage-systems/storage-types-and-object-storage.md"
    },
    {
-    "n": "Object storage (S3): buckets, keys, multipart upload, pre-signed URLs, storage classes, lifecycle policies",
-    "p": "X"
+    "n": "Distributed file systems and durability",
+    "p": "X",
+    "h": "Covers: Distributed file systems; RAID levels (awareness); Erasure coding vs replication; Data deduplication, chunking (fixed vs content-defined).",
+    "d": "concepts/specialised-systems/storage-systems/distributed-fs-and-durability.md"
    },
    {
-    "n": "Distributed file systems: GFS, HDFS",
-    "p": "X"
-   },
-   {
-    "n": "RAID levels (awareness)",
-    "p": "X"
-   },
-   {
-    "n": "Erasure coding vs replication",
-    "p": "X"
-   },
-   {
-    "n": "Data deduplication, chunking (fixed vs content-defined)",
-    "p": "X"
-   },
-   {
-    "n": "Hot / warm / cold storage tiers",
-    "p": "X"
-   },
-   {
-    "n": "Metadata service + blob store pattern",
-    "p": "X"
-   },
-   {
-    "n": "Backups: full, incremental, differential; snapshots",
-    "p": "X"
+    "n": "Tiers and backups",
+    "p": "X",
+    "h": "Covers: Hot / warm / cold storage tiers; Backups.",
+    "d": "concepts/specialised-systems/storage-systems/tiers-and-backups.md"
    }
   ]
  },
  {
   "id": "c22",
   "title": "22. Search systems",
+  "dir": "concepts/specialised-systems/search-systems/",
   "items": [
    {
-    "n": "Inverted index construction",
-    "p": "X"
+    "n": "Indexing and text analysis",
+    "p": "X",
+    "h": "Covers: Inverted index construction; Tokenisation, stemming, lemmatisation, stop words; Ranking; Fuzzy search, n-grams.",
+    "d": "concepts/specialised-systems/search-systems/indexing-and-text-analysis.md"
    },
    {
-    "n": "Tokenisation, stemming, lemmatisation, stop words",
-    "p": "X"
-   },
-   {
-    "n": "Ranking: TF-IDF, BM25",
-    "p": "X"
-   },
-   {
-    "n": "Elasticsearch: index, shard, replica, segment, near-real-time refresh",
-    "p": "X"
-   },
-   {
-    "n": "Fuzzy search, n-grams",
-    "p": "X"
-   },
-   {
-    "n": "Typeahead / autocomplete",
-    "p": "X"
-   },
-   {
-    "n": "Search relevance and personalisation (awareness)",
-    "p": "X"
-   },
-   {
-    "n": "Keeping search in sync with the primary DB (CDC, dual writes)",
-    "p": "X"
+    "n": "Elasticsearch, typeahead and sync",
+    "p": "X",
+    "h": "Covers: Elasticsearch; Typeahead / autocomplete; Search relevance and personalisation (awareness); Keeping search in sync with the primary DB (CDC, dual writes).",
+    "d": "concepts/specialised-systems/search-systems/elasticsearch-typeahead-and-sync.md"
    }
   ]
  },
  {
   "id": "c23",
   "title": "23. Geospatial",
+  "dir": "concepts/specialised-systems/geospatial/",
   "items": [
    {
-    "n": "Geohash",
-    "p": "X"
+    "n": "Spatial indexes",
+    "p": "X",
+    "h": "Covers: Geohash; Quadtree; R-tree; Google S2, Uber H3.",
+    "d": "concepts/specialised-systems/geospatial/spatial-indexes.md"
    },
    {
-    "n": "Quadtree",
-    "p": "X"
-   },
-   {
-    "n": "R-tree",
-    "p": "X"
-   },
-   {
-    "n": "Google S2, Uber H3",
-    "p": "X"
-   },
-   {
-    "n": "Proximity / radius search",
-    "p": "X"
-   },
-   {
-    "n": "Real-time location updates at scale",
-    "p": "X"
-   },
-   {
-    "n": "Map tiling",
-    "p": "X"
-   },
-   {
-    "n": "Routing algorithms: Dijkstra, A*, contraction hierarchies",
-    "p": "X"
+    "n": "Location services and routing",
+    "p": "X",
+    "h": "Covers: Proximity / radius search; Real-time location updates at scale; Map tiling; Routing algorithms.",
+    "d": "concepts/specialised-systems/geospatial/location-services-and-routing.md"
    }
   ]
  },
  {
   "id": "c24",
   "title": "24. Real-time systems",
+  "dir": "concepts/specialised-systems/real-time-systems/",
   "items": [
    {
-    "n": "WebSocket connection management at scale",
-    "p": "X"
+    "n": "Connections, presence and fan-out",
+    "p": "X",
+    "h": "Covers: WebSocket connection management at scale; Connection servers / gateways, sticky routing; Presence (online/offline); Fan-out to many connections; Pub/sub backbone for real-time messaging.",
+    "d": "concepts/specialised-systems/real-time-systems/connections-and-presence.md"
    },
    {
-    "n": "Connection servers / gateways, sticky routing",
-    "p": "X"
-   },
-   {
-    "n": "Presence (online/offline)",
-    "p": "X"
-   },
-   {
-    "n": "Fan-out to many connections",
-    "p": "X"
-   },
-   {
-    "n": "Pub/sub backbone for real-time messaging",
-    "p": "X"
-   },
-   {
-    "n": "Live streaming protocols: RTMP, HLS, DASH, WebRTC",
-    "p": "X"
-   },
-   {
-    "n": "Collaborative editing: operational transformation (OT) vs CRDT",
-    "p": "X"
+    "n": "Live streaming and collaboration",
+    "p": "X",
+    "h": "Covers: Live streaming protocols; Collaborative editing.",
+    "d": "concepts/specialised-systems/real-time-systems/live-streaming-and-collaboration.md"
    }
   ]
  },
  {
   "id": "c25",
   "title": "25. Media handling",
+  "dir": "concepts/specialised-systems/media-handling/",
   "items": [
    {
-    "n": "Upload flow: direct-to-S3, resumable / chunked upload",
-    "p": "X"
+    "n": "Upload and processing",
+    "p": "X",
+    "h": "Covers: Upload flow; Video transcoding pipeline, DAG of tasks; Thumbnails, image resizing on the fly.",
+    "d": "concepts/specialised-systems/media-handling/upload-and-processing.md"
    },
    {
-    "n": "Video transcoding pipeline, DAG of tasks",
-    "p": "X"
-   },
-   {
-    "n": "Adaptive bitrate streaming (HLS / DASH)",
-    "p": "X"
-   },
-   {
-    "n": "Thumbnails, image resizing on the fly",
-    "p": "X"
-   },
-   {
-    "n": "Media CDN",
-    "p": "X"
+    "n": "Streaming and delivery",
+    "p": "X",
+    "h": "Covers: Adaptive bitrate streaming (HLS / DASH); Media CDN.",
+    "d": "concepts/specialised-systems/media-handling/streaming-and-delivery.md"
    }
   ]
  },
  {
   "id": "c26",
   "title": "26. Architecture styles",
+  "dir": "concepts/architecture/architecture-styles/",
   "items": [
    {
-    "n": "Monolith, modular monolith",
-    "p": "X"
+    "n": "Monolith, SOA, microservices, DDD",
+    "p": "X",
+    "h": "Covers: Monolith, modular monolith; Service-oriented architecture (SOA); Microservices; Domain-driven design.",
+    "d": "concepts/architecture/architecture-styles/monolith-soa-microservices-ddd.md"
    },
    {
-    "n": "Service-oriented architecture (SOA)",
-    "p": "X"
-   },
-   {
-    "n": "Microservices: benefits, costs, when not to use them",
-    "p": "X"
-   },
-   {
-    "n": "Domain-driven design: bounded contexts, aggregates",
-    "p": "X"
-   },
-   {
-    "n": "Event-driven architecture",
-    "p": "X"
-   },
-   {
-    "n": "Serverless (FaaS): cold starts, limits",
-    "p": "X"
-   },
-   {
-    "n": "Layered / hexagonal (ports and adapters) / clean architecture",
-    "p": "X"
-   },
-   {
-    "n": "Peer-to-peer",
-    "p": "X"
-   },
-   {
-    "n": "Client-server, n-tier",
-    "p": "X"
-   },
-   {
-    "n": "Multi-tenant architecture: shared vs isolated (database per tenant, schema per tenant, shared schema)",
-    "p": "X"
-   },
-   {
-    "n": "Cell-based architecture",
-    "p": "X"
+    "n": "Other styles, multi-tenancy and cells",
+    "p": "X",
+    "h": "Covers: Event-driven architecture; Serverless (FaaS); Layered / hexagonal (ports and adapters) / clean architecture; Peer-to-peer; Client-server, n-tier; Multi-tenant architecture; Cell-based architecture.",
+    "d": "concepts/architecture/architecture-styles/other-styles-and-multi-tenancy.md"
    }
   ]
  },
  {
   "id": "c27",
   "title": "27. Microservice patterns",
+  "dir": "concepts/architecture/microservice-patterns/",
   "items": [
    {
-    "n": "Service discovery: client-side vs server-side, service registry",
-    "p": "X"
+    "n": "Discovery, gateway and mesh",
+    "p": "X",
+    "h": "Covers: Service discovery; API gateway, backend-for-frontend (BFF); Service mesh (Istio, Linkerd), sidecar pattern; Inter-service communication.",
+    "d": "concepts/architecture/microservice-patterns/discovery-gateway-and-mesh.md"
    },
    {
-    "n": "API gateway, backend-for-frontend (BFF)",
-    "p": "X"
+    "n": "Migration and data patterns",
+    "p": "X",
+    "h": "Covers: Strangler fig pattern (migration); Anti-corruption layer; Database per service, shared database anti-pattern; API composition, CQRS for queries across services.",
+    "d": "concepts/architecture/microservice-patterns/migration-and-data-patterns.md"
    },
    {
-    "n": "Service mesh (Istio, Linkerd), sidecar pattern",
-    "p": "X"
-   },
-   {
-    "n": "Inter-service communication: sync vs async",
-    "p": "X"
-   },
-   {
-    "n": "Strangler fig pattern (migration)",
-    "p": "X"
-   },
-   {
-    "n": "Anti-corruption layer",
-    "p": "X"
-   },
-   {
-    "n": "Database per service, shared database anti-pattern",
-    "p": "X"
-   },
-   {
-    "n": "API composition, CQRS for queries across services",
-    "p": "X"
-   },
-   {
-    "n": "Distributed tracing",
-    "p": "X"
-   },
-   {
-    "n": "Configuration management, externalised config",
-    "p": "X"
-   },
-   {
-    "n": "Ambassador pattern",
-    "p": "X"
+    "n": "Tracing, config and ambassador",
+    "p": "X",
+    "h": "Covers: Distributed tracing; Configuration management, externalised config; Ambassador pattern.",
+    "d": "concepts/architecture/microservice-patterns/tracing-config-and-ambassador.md"
    }
   ]
  },
  {
   "id": "c28",
   "title": "28. Reliability and resilience",
+  "dir": "concepts/operations/reliability-resilience/",
   "items": [
    {
-    "n": "Timeouts",
-    "p": "X"
+    "n": "Timeouts, retries and circuit breakers",
+    "p": "X",
+    "h": "Covers: Timeouts; Retries with exponential backoff and jitter; Circuit breaker (closed, open, half-open); Bulkhead pattern.",
+    "d": "concepts/operations/reliability-resilience/timeouts-retries-circuit-breakers.md"
    },
    {
-    "n": "Retries with exponential backoff and jitter",
-    "p": "X"
+    "n": "Overload protection",
+    "p": "X",
+    "h": "Covers: Rate limiting and throttling (per user, per IP, global, distributed); Load shedding; Graceful degradation, fallbacks; Backpressure; Idempotent operations.",
+    "d": "concepts/operations/reliability-resilience/overload-protection.md"
    },
    {
-    "n": "Circuit breaker (closed, open, half-open)",
-    "p": "X"
+    "n": "Availability and disaster recovery",
+    "p": "X",
+    "h": "Covers: Health checks; Redundancy and failover; Multi-AZ, multi-region deployment; Disaster recovery.",
+    "d": "concepts/operations/reliability-resilience/availability-and-disaster-recovery.md"
    },
    {
-    "n": "Bulkhead pattern",
-    "p": "X"
-   },
-   {
-    "n": "Rate limiting and throttling (per user, per IP, global, distributed)",
-    "p": "X"
-   },
-   {
-    "n": "Load shedding",
-    "p": "X"
-   },
-   {
-    "n": "Graceful degradation, fallbacks",
-    "p": "X"
-   },
-   {
-    "n": "Backpressure",
-    "p": "X"
-   },
-   {
-    "n": "Idempotent operations",
-    "p": "X"
-   },
-   {
-    "n": "Health checks: liveness vs readiness",
-    "p": "X"
-   },
-   {
-    "n": "Redundancy and failover: active-active, active-passive",
-    "p": "X"
-   },
-   {
-    "n": "Multi-AZ, multi-region deployment",
-    "p": "X"
-   },
-   {
-    "n": "Disaster recovery: RPO, RTO; backup and restore, pilot light, warm standby, multi-site",
-    "p": "X"
-   },
-   {
-    "n": "Chaos engineering",
-    "p": "X"
-   },
-   {
-    "n": "Retry storms, cascading failures, metastable failures",
-    "p": "X"
+    "n": "Failure modes and chaos",
+    "p": "X",
+    "h": "Covers: Chaos engineering; Retry storms, cascading failures, metastable failures.",
+    "d": "concepts/operations/reliability-resilience/failure-modes-and-chaos.md"
    }
   ]
  },
  {
   "id": "c29",
   "title": "29. Scalability patterns",
+  "dir": "concepts/operations/scalability-patterns/",
   "items": [
    {
-    "n": "Horizontal scaling of stateless services",
-    "p": "X"
+    "n": "Scaling compute and data",
+    "p": "X",
+    "h": "Covers: Horizontal scaling of stateless services; Autoscaling; Read replicas; Sharding; Connection pooling, keep-alive.",
+    "d": "concepts/operations/scalability-patterns/scaling-compute-and-data.md"
    },
    {
-    "n": "Autoscaling: reactive vs predictive, scaling metrics",
-    "p": "X"
-   },
-   {
-    "n": "Read replicas",
-    "p": "X"
-   },
-   {
-    "n": "Caching at every layer",
-    "p": "X"
-   },
-   {
-    "n": "Async processing with queues",
-    "p": "X"
-   },
-   {
-    "n": "Sharding",
-    "p": "X"
-   },
-   {
-    "n": "CDN offloading",
-    "p": "X"
-   },
-   {
-    "n": "Precomputation (for example, fan-out on write)",
-    "p": "X"
-   },
-   {
-    "n": "Fan-out on write vs fan-out on read (hybrid)",
-    "p": "X"
-   },
-   {
-    "n": "Batching and buffering writes",
-    "p": "X"
-   },
-   {
-    "n": "Denormalised read models",
-    "p": "X"
-   },
-   {
-    "n": "Connection pooling, keep-alive",
-    "p": "X"
+    "n": "Caching, async and precomputation",
+    "p": "X",
+    "h": "Covers: Caching at every layer; Async processing with queues; CDN offloading; Precomputation (for example, fan-out on write); Fan-out on write vs fan-out on read (hybrid); Batching and buffering writes; Denormalised read models.",
+    "d": "concepts/operations/scalability-patterns/caching-async-and-precompute.md"
    }
   ]
  },
  {
   "id": "c30",
   "title": "30. Observability",
+  "dir": "concepts/operations/observability/",
   "items": [
    {
-    "n": "Logging: structured logs, log levels, centralised logging (ELK, Loki)",
-    "p": "X"
+    "n": "Logs, metrics and traces",
+    "p": "X",
+    "h": "Covers: Logging; Metrics; Distributed tracing.",
+    "d": "concepts/operations/observability/logs-metrics-traces.md"
    },
    {
-    "n": "Metrics: counters, gauges, histograms, percentiles (p50, p95, p99), RED and USE methods",
-    "p": "X"
-   },
-   {
-    "n": "Distributed tracing: spans, trace IDs, OpenTelemetry, Jaeger, Zipkin",
-    "p": "X"
-   },
-   {
-    "n": "Monitoring and alerting, on-call, runbooks",
-    "p": "X"
-   },
-   {
-    "n": "Dashboards",
-    "p": "X"
-   },
-   {
-    "n": "Golden signals: latency, traffic, errors, saturation",
-    "p": "X"
-   },
-   {
-    "n": "Anomaly detection",
-    "p": "X"
+    "n": "Monitoring and alerting",
+    "p": "X",
+    "h": "Covers: Monitoring and alerting, on-call, runbooks; Dashboards; Golden signals; Anomaly detection.",
+    "d": "concepts/operations/observability/monitoring-and-alerting.md"
    }
   ]
  },
  {
   "id": "c31",
   "title": "31. Deployment and infrastructure",
+  "dir": "concepts/operations/deployment-infrastructure/",
   "items": [
    {
-    "n": "Containers (Docker) and orchestration (Kubernetes): pods, deployments, services, ingress, HPA",
-    "p": "X"
+    "n": "Containers, IaC and CI/CD",
+    "p": "X",
+    "h": "Covers: Containers (Docker) and orchestration (Kubernetes); Infrastructure as code (Terraform); CI/CD pipelines; Cloud basics.",
+    "d": "concepts/operations/deployment-infrastructure/containers-iac-and-cicd.md"
    },
    {
-    "n": "Infrastructure as code (Terraform)",
-    "p": "X"
-   },
-   {
-    "n": "CI/CD pipelines",
-    "p": "X"
-   },
-   {
-    "n": "Deployment strategies: rolling, blue-green, canary, A/B testing, shadow traffic",
-    "p": "X"
-   },
-   {
-    "n": "Feature flags",
-    "p": "X"
-   },
-   {
-    "n": "Database migrations without downtime (expand-contract)",
-    "p": "X"
-   },
-   {
-    "n": "Configuration and secrets management",
-    "p": "X"
-   },
-   {
-    "n": "Cloud basics: regions, availability zones, VPC, managed services",
-    "p": "X"
+    "n": "Releases, config and migrations",
+    "p": "X",
+    "h": "Covers: Deployment strategies; Feature flags; Database migrations without downtime (expand-contract); Configuration and secrets management.",
+    "d": "concepts/operations/deployment-infrastructure/releases-config-and-migrations.md"
    }
   ]
  },
  {
   "id": "c32",
   "title": "32. Security",
+  "dir": "concepts/operations/security/",
   "items": [
    {
-    "n": "Authentication: sessions, tokens, JWT (structure, signing, expiry, refresh tokens)",
-    "p": "X"
+    "n": "Authentication and authorisation",
+    "p": "X",
+    "h": "Covers: Authentication; OAuth 2.0 flows, OpenID Connect, SSO, SAML (awareness); API keys, HMAC request signing; Authorisation.",
+    "d": "concepts/operations/security/authn-and-authz.md"
    },
    {
-    "n": "OAuth 2.0 flows, OpenID Connect, SSO, SAML (awareness)",
-    "p": "X"
+    "n": "Encryption, secrets and privacy",
+    "p": "X",
+    "h": "Covers: Encryption in transit (TLS) and at rest (KMS, envelope encryption); Hashing passwords; Secrets management (Vault); PII handling, data privacy, compliance (GDPR, PCI-DSS awareness); Audit logging.",
+    "d": "concepts/operations/security/crypto-secrets-and-privacy.md"
    },
    {
-    "n": "API keys, HMAC request signing",
-    "p": "X"
-   },
-   {
-    "n": "Authorisation: RBAC, ABAC, ACLs",
-    "p": "X"
-   },
-   {
-    "n": "Encryption in transit (TLS) and at rest (KMS, envelope encryption)",
-    "p": "X"
-   },
-   {
-    "n": "Hashing passwords: bcrypt, scrypt, Argon2, salting",
-    "p": "X"
-   },
-   {
-    "n": "Common attacks: SQL injection, XSS, CSRF, SSRF, replay attacks, DDoS",
-    "p": "X"
-   },
-   {
-    "n": "WAF, DDoS protection",
-    "p": "X"
-   },
-   {
-    "n": "Zero-trust networking, mTLS",
-    "p": "X"
-   },
-   {
-    "n": "Secrets management (Vault)",
-    "p": "X"
-   },
-   {
-    "n": "PII handling, data privacy, compliance (GDPR, PCI-DSS awareness)",
-    "p": "X"
-   },
-   {
-    "n": "Audit logging",
-    "p": "X"
+    "n": "Attacks and network defence",
+    "p": "X",
+    "h": "Covers: Common attacks; WAF, DDoS protection; Zero-trust networking, mTLS.",
+    "d": "concepts/operations/security/attacks-and-network-defence.md"
    }
   ]
  },
  {
   "id": "c33",
   "title": "33. Concurrency at system level",
+  "dir": "concepts/operations/system-level-concurrency/",
   "items": [
    {
-    "n": "Race conditions across services",
-    "p": "X"
+    "n": "Races and locking",
+    "p": "X",
+    "h": "Covers: Race conditions across services; Distributed locking vs optimistic concurrency; Ordering guarantees in distributed systems.",
+    "d": "concepts/operations/system-level-concurrency/races-and-locking.md"
    },
    {
-    "n": "Distributed locking vs optimistic concurrency",
-    "p": "X"
-   },
-   {
-    "n": "Double-booking and overselling prevention",
-    "p": "X"
-   },
-   {
-    "n": "Inventory reservation with TTL",
-    "p": "X"
-   },
-   {
-    "n": "Idempotent consumers",
-    "p": "X"
-   },
-   {
-    "n": "Ordering guarantees in distributed systems",
-    "p": "X"
+    "n": "Booking and idempotent consumers",
+    "p": "X",
+    "h": "Covers: Double-booking and overselling prevention; Inventory reservation with TTL; Idempotent consumers.",
+    "d": "concepts/operations/system-level-concurrency/booking-and-idempotency.md"
    }
   ]
  },
  {
   "id": "c34",
   "title": "34. Interview framework and soft skills",
+  "dir": "concepts/interview/interview-framework/",
   "items": [
    {
-    "n": "Clarifying requirements and scope",
-    "p": "X"
+    "n": "Framework steps",
+    "p": "X",
+    "h": "Covers: Clarifying requirements and scope; Defining the API first; Data model and schema; High-level diagram; Deep dive into one or two components.",
+    "d": "concepts/interview/interview-framework/framework-steps.md"
    },
    {
-    "n": "Defining the API first",
-    "p": "X"
-   },
-   {
-    "n": "Data model and schema",
-    "p": "X"
-   },
-   {
-    "n": "High-level diagram",
-    "p": "X"
-   },
-   {
-    "n": "Deep dive into one or two components",
-    "p": "X"
-   },
-   {
-    "n": "Identifying bottlenecks and single points of failure",
-    "p": "X"
-   },
-   {
-    "n": "Discussing trade-offs explicitly",
-    "p": "X"
-   },
-   {
-    "n": "Scaling the design step by step (1 user → 1M → 100M)",
-    "p": "X"
-   },
-   {
-    "n": "Time management in a 45–60 minute round",
-    "p": "X"
+    "n": "Analysis and delivery",
+    "p": "X",
+    "h": "Covers: Identifying bottlenecks and single points of failure; Discussing trade-offs explicitly; Scaling the design step by step (1 user → 1M → 100M); Time management in a 45–60 minute round.",
+    "d": "concepts/interview/interview-framework/analysis-and-delivery.md"
    }
   ]
  },
  {
   "id": "q35",
   "title": "Questions: Core building blocks",
+  "dir": "",
   "items": [
    {
     "n": "URL Shortener (TinyURL / bit.ly)",
     "p": "P0",
-    "h": "Tests: ID generation, base62, read-heavy caching, redirects (301 vs 302), analytics. Also covers: Pastebin."
+    "h": "Tests: ID generation, base62, read-heavy caching, redirects (301 vs 302), analytics. Also covers: Pastebin.",
+    "d": "designs/core-building-blocks/url-shortener/"
    },
    {
     "n": "Distributed Rate Limiter",
     "p": "P0",
-    "h": "Tests: Token bucket, sliding window, Redis + Lua, distributed counters. Also covers: API throttling."
+    "h": "Tests: Token bucket, sliding window, Redis + Lua, distributed counters. Also covers: API throttling.",
+    "d": "designs/core-building-blocks/distributed-rate-limiter/"
    },
    {
     "n": "Distributed Cache (Redis / Memcached)",
     "p": "P0",
-    "h": "Tests: Consistent hashing, eviction, replication, hot keys. Also covers: CDN edge cache."
+    "h": "Tests: Consistent hashing, eviction, replication, hot keys. Also covers: CDN edge cache.",
+    "d": "designs/core-building-blocks/distributed-cache/"
    },
    {
     "n": "Distributed Key-Value Store (DynamoDB / Cassandra)",
     "p": "P0",
-    "h": "Tests: Partitioning, quorum, vector clocks, gossip, Merkle trees, hinted handoff. Also covers: Riak."
+    "h": "Tests: Partitioning, quorum, vector clocks, gossip, Merkle trees, hinted handoff. Also covers: Riak.",
+    "d": "designs/core-building-blocks/distributed-key-value-store/"
    },
    {
     "n": "Unique ID Generator (Snowflake)",
     "p": "P1",
-    "h": "Tests: Clock skew, coordination-free IDs, ordering. Also covers: Ticket server."
+    "h": "Tests: Clock skew, coordination-free IDs, ordering. Also covers: Ticket server.",
+    "d": "designs/core-building-blocks/unique-id-generator/"
    },
    {
     "n": "Distributed Counter (likes / views)",
     "p": "P1",
-    "h": "Tests: Sharded counters, eventual consistency, batching writes. Also covers: YouTube view count."
+    "h": "Tests: Sharded counters, eventual consistency, batching writes. Also covers: YouTube view count.",
+    "d": "designs/core-building-blocks/distributed-counter/"
    },
    {
     "n": "Distributed Lock Service",
     "p": "P2",
-    "h": "Tests: ZooKeeper / etcd, leases, fencing tokens. Also covers: Chubby."
+    "h": "Tests: ZooKeeper / etcd, leases, fencing tokens. Also covers: Chubby.",
+    "d": "designs/core-building-blocks/distributed-lock-service/"
    },
    {
     "n": "Configuration / Feature Flag Service",
     "p": "P2",
-    "h": "Tests: Push vs pull config, consistency, caching. Also covers: LaunchDarkly."
+    "h": "Tests: Push vs pull config, consistency, caching. Also covers: LaunchDarkly.",
+    "d": "designs/core-building-blocks/config-feature-flag-service/"
    }
   ]
  },
  {
   "id": "q36",
   "title": "Questions: Social and communication",
+  "dir": "",
   "items": [
    {
     "n": "Twitter / News Feed",
     "p": "P0",
-    "h": "Tests: Fan-out on write vs read, celebrity problem, timeline cache. Also covers: Facebook feed, LinkedIn feed."
+    "h": "Tests: Fan-out on write vs read, celebrity problem, timeline cache. Also covers: Facebook feed, LinkedIn feed.",
+    "d": "designs/social-and-communication/twitter-news-feed/"
    },
    {
     "n": "Instagram (photo sharing)",
     "p": "P0",
-    "h": "Tests: Blob storage, CDN, feed generation, image processing. Also covers: Pinterest, Flickr."
+    "h": "Tests: Blob storage, CDN, feed generation, image processing. Also covers: Pinterest, Flickr.",
+    "d": "designs/social-and-communication/instagram/"
    },
    {
     "n": "Chat System (WhatsApp / Messenger)",
     "p": "P0",
-    "h": "Tests: WebSockets, presence, message ordering, delivery receipts, group chat, offline sync. Also covers: Slack, Discord."
+    "h": "Tests: WebSockets, presence, message ordering, delivery receipts, group chat, offline sync. Also covers: Slack, Discord.",
+    "d": "designs/social-and-communication/chat-system/"
    },
    {
     "n": "Notification System",
     "p": "P0",
-    "h": "Tests: Multi-channel (push / SMS / email), queues, retries, preferences, templates. Also covers: Alert system."
+    "h": "Tests: Multi-channel (push / SMS / email), queues, retries, preferences, templates. Also covers: Alert system.",
+    "d": "designs/social-and-communication/notification-system/"
    },
    {
     "n": "Search Autocomplete (Typeahead)",
     "p": "P0",
-    "h": "Tests: Trie, top-K suggestions, prefix caching, offline aggregation. Also covers: Google suggestions."
+    "h": "Tests: Trie, top-K suggestions, prefix caching, offline aggregation. Also covers: Google suggestions.",
+    "d": "designs/social-and-communication/search-autocomplete/"
    },
    {
     "n": "Email Service (Gmail)",
     "p": "P2",
-    "h": "Tests: SMTP, storage, search, spam filtering. Also covers: Outlook."
+    "h": "Tests: SMTP, storage, search, spam filtering. Also covers: Outlook.",
+    "d": "designs/social-and-communication/email-service/"
    },
    {
     "n": "Reddit / Quora / Stack Overflow",
     "p": "P2",
-    "h": "Tests: Voting, ranking algorithms, nested comments. Also covers: Hacker News."
+    "h": "Tests: Voting, ranking algorithms, nested comments. Also covers: Hacker News.",
+    "d": "designs/social-and-communication/reddit-quora/"
    },
    {
     "n": "Social Graph (LinkedIn connections)",
     "p": "P2",
-    "h": "Tests: Graph storage, degrees of separation, friend suggestions. Also covers: Facebook friends."
+    "h": "Tests: Graph storage, degrees of separation, friend suggestions. Also covers: Facebook friends.",
+    "d": "designs/social-and-communication/social-graph/"
    },
    {
     "n": "Dating App (Tinder)",
     "p": "P2",
-    "h": "Tests: Geo-matching, swipe storage, recommendation queue. Also covers: Bumble."
+    "h": "Tests: Geo-matching, swipe storage, recommendation queue. Also covers: Bumble.",
+    "d": "designs/social-and-communication/dating-app/"
    }
   ]
  },
  {
   "id": "q37",
   "title": "Questions: Media and content",
+  "dir": "",
   "items": [
    {
     "n": "YouTube / Netflix",
     "p": "P0",
-    "h": "Tests: Upload pipeline, transcoding, adaptive bitrate streaming, CDN. Also covers: Hotstar, Prime Video."
+    "h": "Tests: Upload pipeline, transcoding, adaptive bitrate streaming, CDN. Also covers: Hotstar, Prime Video.",
+    "d": "designs/media-and-content/youtube-netflix/"
    },
    {
     "n": "Google Drive / Dropbox",
     "p": "P0",
-    "h": "Tests: Chunking, dedup, sync, conflict resolution, metadata DB. Also covers: OneDrive, iCloud."
+    "h": "Tests: Chunking, dedup, sync, conflict resolution, metadata DB. Also covers: OneDrive, iCloud.",
+    "d": "designs/media-and-content/google-drive-dropbox/"
    },
    {
     "n": "Google Docs (collaborative editing)",
     "p": "P1",
-    "h": "Tests: OT vs CRDT, real-time sync, versioning. Also covers: Notion, Figma multiplayer."
+    "h": "Tests: OT vs CRDT, real-time sync, versioning. Also covers: Notion, Figma multiplayer.",
+    "d": "designs/media-and-content/google-docs/"
    },
    {
     "n": "Live Streaming / Live Comments",
     "p": "P1",
-    "h": "Tests: Low-latency fan-out, RTMP / HLS, comment broadcast. Also covers: Twitch, YouTube Live."
+    "h": "Tests: Low-latency fan-out, RTMP / HLS, comment broadcast. Also covers: Twitch, YouTube Live.",
+    "d": "designs/media-and-content/live-streaming-comments/"
    },
    {
     "n": "Spotify (music streaming)",
     "p": "P2",
-    "h": "Tests: Audio streaming, playlists, offline downloads. Also covers: Podcasts."
+    "h": "Tests: Audio streaming, playlists, offline downloads. Also covers: Podcasts.",
+    "d": "designs/media-and-content/spotify/"
    },
    {
     "n": "Video Conferencing (Zoom)",
     "p": "P2",
-    "h": "Tests: WebRTC, SFU vs MCU, signalling. Also covers: Google Meet."
+    "h": "Tests: WebRTC, SFU vs MCU, signalling. Also covers: Google Meet.",
+    "d": "designs/media-and-content/video-conferencing/"
    },
    {
     "n": "Image / Media Processing Service",
     "p": "P2",
-    "h": "Tests: Async pipelines, on-the-fly resizing, caching. Also covers: Thumbnail service."
+    "h": "Tests: Async pipelines, on-the-fly resizing, caching. Also covers: Thumbnail service.",
+    "d": "designs/media-and-content/media-processing-service/"
    }
   ]
  },
  {
   "id": "q38",
   "title": "Questions: Location-based",
+  "dir": "",
   "items": [
    {
     "n": "Uber / Ola",
     "p": "P0",
-    "h": "Tests: Geohash / quadtree, live location updates, matching, surge, trip state. Also covers: Rapido, Lyft."
+    "h": "Tests: Geohash / quadtree, live location updates, matching, surge, trip state. Also covers: Rapido, Lyft.",
+    "d": "designs/location-based/uber-ola/"
    },
    {
     "n": "Food Delivery (Swiggy / Zomato)",
     "p": "P0",
-    "h": "Tests: Order lifecycle, delivery-partner assignment, ETA, restaurant search. Also covers: Zepto, Blinkit."
+    "h": "Tests: Order lifecycle, delivery-partner assignment, ETA, restaurant search. Also covers: Zepto, Blinkit.",
+    "d": "designs/location-based/food-delivery/"
    },
    {
     "n": "Proximity Service (Yelp / nearby places)",
     "p": "P1",
-    "h": "Tests: Geospatial index, radius search, read-heavy caching. Also covers: Google Places."
+    "h": "Tests: Geospatial index, radius search, read-heavy caching. Also covers: Google Places.",
+    "d": "designs/location-based/proximity-service/"
    },
    {
     "n": "Nearby Friends",
     "p": "P2",
-    "h": "Tests: Real-time location, pub/sub per user. Also covers: Snap Map."
+    "h": "Tests: Real-time location, pub/sub per user. Also covers: Snap Map.",
+    "d": "designs/location-based/nearby-friends/"
    },
    {
     "n": "Google Maps",
     "p": "P2",
-    "h": "Tests: Graph routing, map tiles, traffic-aware ETA. Also covers: Route planner."
+    "h": "Tests: Graph routing, map tiles, traffic-aware ETA. Also covers: Route planner.",
+    "d": "designs/location-based/google-maps/"
    }
   ]
  },
  {
   "id": "q39",
   "title": "Questions: E-commerce and booking",
+  "dir": "",
   "items": [
    {
     "n": "E-commerce Platform (Amazon / Flipkart)",
     "p": "P0",
-    "h": "Tests: Catalog, search, cart, inventory, order service, microservices. Also covers: Myntra, Meesho."
+    "h": "Tests: Catalog, search, cart, inventory, order service, microservices. Also covers: Myntra, Meesho.",
+    "d": "designs/ecommerce-and-booking/ecommerce-platform/"
    },
    {
     "n": "Ticket Booking (BookMyShow / Ticketmaster)",
     "p": "P0",
-    "h": "Tests: Seat locking, distributed locks, concurrency, high-demand drops. Also covers: IRCTC, flight booking."
+    "h": "Tests: Seat locking, distributed locks, concurrency, high-demand drops. Also covers: IRCTC, flight booking.",
+    "d": "designs/ecommerce-and-booking/ticket-booking/"
    },
    {
     "n": "Flash Sale (Big Billion Day)",
     "p": "P1",
-    "h": "Tests: Inventory contention, queueing users, preventing overselling. Also covers: Limited drops."
+    "h": "Tests: Inventory contention, queueing users, preventing overselling. Also covers: Limited drops.",
+    "d": "designs/ecommerce-and-booking/flash-sale/"
    },
    {
     "n": "Hotel Booking (Airbnb / OYO)",
     "p": "P1",
-    "h": "Tests: Availability search, double-booking prevention. Also covers: MakeMyTrip."
+    "h": "Tests: Availability search, double-booking prevention. Also covers: MakeMyTrip.",
+    "d": "designs/ecommerce-and-booking/hotel-booking/"
    },
    {
     "n": "Online Auction (eBay)",
     "p": "P2",
-    "h": "Tests: Real-time bidding, consistency, auction close. Also covers: Bidding systems."
+    "h": "Tests: Real-time bidding, consistency, auction close. Also covers: Bidding systems.",
+    "d": "designs/ecommerce-and-booking/online-auction/"
    },
    {
     "n": "Price Tracker / Price Alerts",
     "p": "P2",
-    "h": "Tests: Crawling, scheduling, notifications. Also covers: Keepa."
+    "h": "Tests: Crawling, scheduling, notifications. Also covers: Keepa.",
+    "d": "designs/ecommerce-and-booking/price-tracker/"
    },
    {
     "n": "Recommendation System",
     "p": "P2",
-    "h": "Tests: Offline + online pipelines, feature store, candidate ranking. Also covers: \"Customers also bought\"."
+    "h": "Tests: Offline + online pipelines, feature store, candidate ranking. Also covers: \"Customers also bought\".",
+    "d": "designs/ecommerce-and-booking/recommendation-system/"
    }
   ]
  },
  {
   "id": "q40",
   "title": "Questions: Fintech",
+  "dir": "",
   "items": [
    {
     "n": "Payment System (Razorpay / Stripe)",
     "p": "P0",
-    "h": "Tests: Idempotency, ledger, PSP integration, reconciliation, retries. Also covers: UPI flow, refunds."
+    "h": "Tests: Idempotency, ledger, PSP integration, reconciliation, retries. Also covers: UPI flow, refunds.",
+    "d": "designs/fintech/payment-system/"
    },
    {
     "n": "Digital Wallet (Paytm / PhonePe)",
     "p": "P1",
-    "h": "Tests: Double-entry ledger, Saga, balance consistency. Also covers: Bank transfers."
+    "h": "Tests: Double-entry ledger, Saga, balance consistency. Also covers: Bank transfers.",
+    "d": "designs/fintech/digital-wallet/"
    },
    {
     "n": "Stock Exchange / Trading Platform",
     "p": "P1",
-    "h": "Tests: Order matching engine, low latency, sequencing, market data fan-out. Also covers: Zerodha, Robinhood, crypto exchange."
+    "h": "Tests: Order matching engine, low latency, sequencing, market data fan-out. Also covers: Zerodha, Robinhood, crypto exchange.",
+    "d": "designs/fintech/stock-exchange/"
    },
    {
     "n": "Splitwise at scale",
     "p": "P2",
-    "h": "Tests: Ledger, balance simplification, eventual consistency. Also covers: Group payments."
+    "h": "Tests: Ledger, balance simplification, eventual consistency. Also covers: Group payments.",
+    "d": "designs/fintech/splitwise-at-scale/"
    }
   ]
  },
  {
   "id": "q41",
   "title": "Questions: Developer platforms",
+  "dir": "",
   "items": [
    {
     "n": "Online Judge (LeetCode / Codeforces)",
     "p": "P0",
-    "h": "Tests: Sandboxed code execution, submission queue, autoscaling workers, contests and leaderboard. Also covers: HackerRank, online code runner."
+    "h": "Tests: Sandboxed code execution, submission queue, autoscaling workers, contests and leaderboard. Also covers: HackerRank, online code runner.",
+    "d": "designs/developer-platforms/online-judge/"
    },
    {
     "n": "Code Deployment / CI-CD System",
     "p": "P2",
-    "h": "Tests: Build pipelines, artifact storage, rollout strategies. Also covers: Jenkins, GitHub Actions."
+    "h": "Tests: Build pipelines, artifact storage, rollout strategies. Also covers: Jenkins, GitHub Actions.",
+    "d": "designs/developer-platforms/ci-cd-system/"
    },
    {
     "n": "GitHub (code hosting)",
     "p": "P2",
-    "h": "Tests: Git storage, PRs, webhooks. Also covers: GitLab."
+    "h": "Tests: Git storage, PRs, webhooks. Also covers: GitLab.",
+    "d": "designs/developer-platforms/code-hosting/"
    }
   ]
  },
  {
   "id": "q42",
   "title": "Questions: Infrastructure and data platforms",
+  "dir": "",
   "items": [
    {
     "n": "Distributed Message Queue (Kafka)",
     "p": "P0",
-    "h": "Tests: Partitions, replication, ISR, offsets, ordering, retention. Also covers: RabbitMQ, SQS."
+    "h": "Tests: Partitions, replication, ISR, offsets, ordering, retention. Also covers: RabbitMQ, SQS.",
+    "d": "designs/infra-and-data-platforms/distributed-message-queue/"
    },
    {
     "n": "Distributed Job Scheduler",
     "p": "P0",
-    "h": "Tests: Cron at scale, leader election, exactly-once execution, retries. Also covers: Airflow, delayed jobs."
+    "h": "Tests: Cron at scale, leader election, exactly-once execution, retries. Also covers: Airflow, delayed jobs.",
+    "d": "designs/infra-and-data-platforms/distributed-job-scheduler/"
    },
    {
     "n": "Metrics / Monitoring System",
     "p": "P0",
-    "h": "Tests: Time-series DB, ingestion, downsampling, alerting. Also covers: Datadog, Prometheus."
+    "h": "Tests: Time-series DB, ingestion, downsampling, alerting. Also covers: Datadog, Prometheus.",
+    "d": "designs/infra-and-data-platforms/metrics-monitoring-system/"
    },
    {
     "n": "Ad Click Aggregation / Real-time Analytics",
     "p": "P0",
-    "h": "Tests: Stream processing, windowing, dedup, OLAP storage, reconciliation. Also covers: ClickHouse dashboards."
+    "h": "Tests: Stream processing, windowing, dedup, OLAP storage, reconciliation. Also covers: ClickHouse dashboards.",
+    "d": "designs/infra-and-data-platforms/ad-click-aggregation/"
    },
    {
     "n": "Web Crawler",
     "p": "P0",
-    "h": "Tests: URL frontier, politeness, Bloom-filter dedup, distributed workers. Also covers: Search indexer."
+    "h": "Tests: URL frontier, politeness, Bloom-filter dedup, distributed workers. Also covers: Search indexer.",
+    "d": "designs/infra-and-data-platforms/web-crawler/"
    },
    {
     "n": "Top-K / Trending (Heavy Hitters)",
     "p": "P1",
-    "h": "Tests: Count-min sketch, sliding windows, streaming aggregation. Also covers: Trending hashtags."
+    "h": "Tests: Count-min sketch, sliding windows, streaming aggregation. Also covers: Trending hashtags.",
+    "d": "designs/infra-and-data-platforms/top-k-trending/"
    },
    {
     "n": "Distributed Logging System",
     "p": "P1",
-    "h": "Tests: Log ingestion, indexing, retention tiers. Also covers: ELK, Splunk."
+    "h": "Tests: Log ingestion, indexing, retention tiers. Also covers: ELK, Splunk.",
+    "d": "designs/infra-and-data-platforms/distributed-logging/"
    },
    {
     "n": "Search Engine",
     "p": "P1",
-    "h": "Tests: Inverted index, sharded index, ranking. Also covers: Google search, product search."
+    "h": "Tests: Inverted index, sharded index, ranking. Also covers: Google search, product search.",
+    "d": "designs/infra-and-data-platforms/search-engine/"
    },
    {
     "n": "Object Storage (S3)",
     "p": "P1",
-    "h": "Tests: Metadata service, data nodes, erasure coding, durability. Also covers: GFS, HDFS."
+    "h": "Tests: Metadata service, data nodes, erasure coding, durability. Also covers: GFS, HDFS.",
+    "d": "designs/infra-and-data-platforms/object-storage/"
    },
    {
     "n": "API Gateway",
     "p": "P2",
-    "h": "Tests: Routing, auth, rate limiting, observability. Also covers: Kong, Envoy edge."
+    "h": "Tests: Routing, auth, rate limiting, observability. Also covers: Kong, Envoy edge.",
+    "d": "designs/infra-and-data-platforms/api-gateway/"
    },
    {
     "n": "Distributed Tracing System",
     "p": "P2",
-    "h": "Tests: Span collection, sampling, storage. Also covers: Jaeger, Zipkin."
+    "h": "Tests: Span collection, sampling, storage. Also covers: Jaeger, Zipkin.",
+    "d": "designs/infra-and-data-platforms/distributed-tracing/"
    },
    {
     "n": "Web Analytics (Google Analytics)",
     "p": "P2",
-    "h": "Tests: Event ingestion, sessionisation, aggregation. Also covers: Mixpanel."
+    "h": "Tests: Event ingestion, sessionisation, aggregation. Also covers: Mixpanel.",
+    "d": "designs/infra-and-data-platforms/web-analytics/"
    },
    {
     "n": "Data Pipeline / ETL Platform",
     "p": "P2",
-    "h": "Tests: Batch vs stream, orchestration, schema evolution. Also covers: Data lake ingestion."
+    "h": "Tests: Batch vs stream, orchestration, schema evolution. Also covers: Data lake ingestion.",
+    "d": "designs/infra-and-data-platforms/data-pipeline-etl/"
    }
   ]
  },
  {
   "id": "q43",
   "title": "Questions: Gaming and misc",
+  "dir": "",
   "items": [
    {
     "n": "Real-time Leaderboard",
     "p": "P1",
-    "h": "Tests: Redis sorted sets, sharded ranking. Also covers: Gaming ranks."
+    "h": "Tests: Redis sorted sets, sharded ranking. Also covers: Gaming ranks.",
+    "d": "designs/gaming-and-misc/real-time-leaderboard/"
    },
    {
     "n": "Fantasy Sports (Dream11)",
     "p": "P2",
-    "h": "Tests: Massive spikes at match start, live scoring, leaderboard. Also covers: MPL."
+    "h": "Tests: Massive spikes at match start, live scoring, leaderboard. Also covers: MPL.",
+    "d": "designs/gaming-and-misc/fantasy-sports/"
    },
    {
     "n": "Multiplayer Game Matchmaking",
     "p": "P2",
-    "h": "Tests: Skill-based matching, lobbies, low-latency state. Also covers: PUBG, Valorant."
+    "h": "Tests: Skill-based matching, lobbies, low-latency state. Also covers: PUBG, Valorant.",
+    "d": "designs/gaming-and-misc/game-matchmaking/"
    },
    {
     "n": "Online Chess (chess.com)",
     "p": "P2",
-    "h": "Tests: Real-time moves, game state, ratings. Also covers: Online board games."
+    "h": "Tests: Real-time moves, game state, ratings. Also covers: Online board games.",
+    "d": "designs/gaming-and-misc/online-chess/"
+   }
+  ]
+ },
+ {
+  "id": "x44",
+  "title": "Cheatsheets (revise the night before)",
+  "dir": "cheatsheets/",
+  "items": [
+   {
+    "n": "Latency numbers",
+    "p": "X",
+    "d": "cheatsheets/latency-numbers.md"
+   },
+   {
+    "n": "Estimation formulas: QPS, storage, bandwidth, powers of two",
+    "p": "X",
+    "d": "cheatsheets/estimation-formulas.md"
+   },
+   {
+    "n": "Database selection: which DB for which use case",
+    "p": "X",
+    "d": "cheatsheets/database-selection.md"
+   },
+   {
+    "n": "Trade-offs: SQL vs NoSQL, push vs pull, and so on",
+    "p": "X",
+    "d": "cheatsheets/trade-offs.md"
+   },
+   {
+    "n": "Interview framework: the 45-minute flow",
+    "p": "X",
+    "d": "cheatsheets/interview-framework.md"
+   }
+  ]
+ },
+ {
+  "id": "x45",
+  "title": "Case studies (real engineering blogs)",
+  "dir": "case-studies/",
+  "items": [
+   {
+    "n": "Discord: how messages are stored",
+    "p": "X"
+   },
+   {
+    "n": "Uber: geo indexing (H3)",
+    "p": "X"
+   },
+   {
+    "n": "Netflix: one engineering blog post, noted",
+    "p": "X"
+   },
+   {
+    "n": "Razorpay: one engineering blog post, noted",
+    "p": "X"
    }
   ]
  }
@@ -2233,7 +1464,7 @@ const TIERS = [
 
 const KEY = "hld-tracker-v1";
 const slug = s => s.replace(/\+/g," plus ").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
-SECTIONS.forEach(s => s.items = s.items.map(x => ({name: x.n, pri: x.p, hint: x.h, id: s.id + ":" + slug(x.n)})));
+SECTIONS.forEach(s => s.items = s.items.map(x => ({name: x.n, pri: x.p, hint: x.h, dir: x.d, id: s.id + ":" + slug(x.n)})));
 const TOTAL = SECTIONS.reduce((n,s)=>n+s.items.length,0);
 
 let state = {done:{}, flag:{}, collapsed:{}};
@@ -2253,13 +1484,9 @@ const secEls = {}, itemEls = {}, tocEls = {};
 function render(){
   const root = $("sections"), toc = $("toc");
   root.innerHTML = ""; toc.innerHTML = "";
-  let addedGapHeading = false;
   const h = document.createElement("h3"); h.textContent = "Sections"; toc.appendChild(h);
 
   SECTIONS.forEach(s => {
-    if(s.gap && !addedGapHeading){
-      const g = document.createElement("h3"); g.textContent = "Gaps"; toc.appendChild(g); addedGapHeading = true;
-    }
     const a = document.createElement("a");
     a.href = "#sec-" + s.id;
     const t = document.createElement("span"); t.textContent = s.title;
@@ -2268,7 +1495,6 @@ function render(){
 
     const sec = document.createElement("section");
     sec.id = "sec-" + s.id;
-    if(s.gap) sec.classList.add("gap");
     if(state.collapsed[s.id]) sec.classList.add("collapsed");
 
     const head = document.createElement("div"); head.className = "sec-head";
@@ -2283,7 +1509,6 @@ function render(){
       tog.setAttribute("aria-expanded", String(!state.collapsed[s.id]));
       save();
     });
-    const pill = document.createElement("span"); pill.className = "pill " + s.pri; pill.textContent = ({P0:"Easy",P1:"Medium",P2:"Hard"})[s.pri] || s.pri;
     const count = document.createElement("span"); count.className = "count";
     head.append(tog, count);
 
@@ -2291,7 +1516,7 @@ function render(){
     const fill = document.createElement("i"); bar.appendChild(fill);
     sec.append(head, bar);
 
-    if(s.note){ const p = document.createElement("p"); p.className = "note"; p.textContent = s.note; sec.appendChild(p); }
+    if(s.dir){ const p = document.createElement("p"); p.className = "note"; p.textContent = s.dir; sec.appendChild(p); }
 
     const ul = document.createElement("ul");
     s.items.forEach(it => {
@@ -2300,6 +1525,7 @@ function render(){
       const cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = !!state.done[it.id];
       const name = document.createElement("span"); name.className = "name"; name.textContent = it.name;
       if(it.hint){ const hh = document.createElement("small"); hh.className = "hint"; hh.textContent = it.hint; name.appendChild(hh); }
+      if(it.dir){ const pp = document.createElement("small"); pp.className = "path"; pp.textContent = it.dir; name.appendChild(pp); }
       const ip = document.createElement("span"); ip.className = "pill " + it.pri; ip.textContent = ({P0:"Tier 1",P1:"Tier 2",P2:"Tier 3",X:""})[it.pri];
       label.append(cb, name, ip);
       const fl = document.createElement("button"); fl.className = "flag"; fl.type = "button";
@@ -2348,7 +1574,7 @@ function update(){
     let d = 0;
     s.items.forEach(it => { const k = state.done[it.id] ? 1 : 0; d += k; byPri[it.pri][0] += k; byPri[it.pri][1]++; });
     done += d;
-    
+
     const e = secEls[s.id];
     e.count.textContent = d + " / " + s.items.length;
     e.fill.style.width = (100 * d / s.items.length) + "%";
@@ -2392,7 +1618,6 @@ function applyFilters(){
   const show = $("show").value, pri = $("pri").value;
   let anyVisible = false;
   SECTIONS.forEach(s => {
-    
     let vis = 0;
     s.items.forEach(it => {
       const e = itemEls[it.id];
@@ -2430,7 +1655,7 @@ $("exportBtn").addEventListener("click", () => {
   const blob = new Blob([JSON.stringify({version:1, exported:new Date().toISOString(), ...state}, null, 2)], {type:"application/json"});
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = "dsa-progress-" + new Date().toISOString().slice(0,10) + ".json";
+  a.download = "hld-progress-" + new Date().toISOString().slice(0,10) + ".json";
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 });
